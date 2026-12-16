@@ -1,6 +1,6 @@
 # SiOneScreen · Lernwerkstatt
 
-[Schulung öffnen](https://dasisteinname-de.github.io/SiOneScreen-Schulung/) · [18 Elemente ausprobieren](https://dasisteinname-de.github.io/SiOneScreen-Schulung/#/elemente/bmk) · [Diskussion](https://dasisteinname-de.github.io/SiOneScreen-Schulung/#/diskussion)
+[Schulung öffnen](https://dasisteinname-de.github.io/SiOneScreen-Schulung/) · [Kurzpräsentation als PDF](https://dasisteinname-de.github.io/SiOneScreen-Schulung/docs/SiOneScreen-Schulung.pdf) · [18 Elemente ausprobieren](https://dasisteinname-de.github.io/SiOneScreen-Schulung/#/elemente/bmk) · [Diskussion](https://dasisteinname-de.github.io/SiOneScreen-Schulung/#/diskussion)
 
 Deutschsprachige Übungen für den Service an SINUMERIK Easy Screen. Die Anleitungen beziehen sich auf die Testversion **SiOneScreen 0.1.3**. Alle Browsermodelle verwenden lokale Übungsdaten. Es besteht keine Verbindung zu einer Steuerung.
 
@@ -41,5 +41,7 @@ Mit Node.js, Playwright und Chromium lässt sich die Schulung ohne Internetzugri
 node tools/check.cjs
 node tools/check.cjs https://dasisteinname-de.github.io/SiOneScreen-Schulung/
 ```
+
+Mit `node tools/slides.cjs` lässt sich die PDF-Präsentation aus neuen Aufnahmen der Browsermodelle und den Bildern unter `assets/` erzeugen. Vor der Veröffentlichung alle acht Folien und Links prüfen.
 
 Der Test prüft die Prüfsummen im lokalen Archiv, die Startübung, die Präsentation, die Suche, die Kapitel, alle 18 Elemente in vier Fensterbreiten und die sieben HTML-Seiten für Diskussion und Archiv.
