@@ -1,0 +1,131 @@
+.praxis {
+  container-type:inline-size;
+  background:#10232f;
+  border:1px solid #304958;
+  border-radius:10px;
+  color:#edf5fa;
+  overflow:hidden;
+  font-size:15px;
+  line-height:1.45;
+  --px-accent:#64e4d3;
+  --px-muted:#b6cbd7;
+  --px-line:#3b5362;
+}
+.praxis *{box-sizing:border-box}
+.praxis [hidden]{display:none!important}
+.praxis .px-head,.praxis .px-options,.praxis .px-controls{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  justify-content:space-between;
+}
+.praxis .px-head{padding:13px 20px;background:#1a3342;border-bottom:1px solid var(--px-line)}
+.praxis .px-head strong{font-size:16px;letter-spacing:-.2px;font-weight:600;color:#f6fafb}
+.praxis .px-head span,.praxis .px-record>span,.praxis .px-task b{
+  color:var(--px-accent);
+  font-size:11px;
+  font-weight:650;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+.praxis .px-model{padding:14px 20px 0}
+.praxis .px-options{margin:0 0 14px}
+.praxis .px-options label{display:flex;align-items:center;gap:8px;font-size:14px;color:#d4e4ee;cursor:pointer}
+.praxis .px-options label:has(:disabled){opacity:.7;cursor:default}
+.praxis input[type=checkbox]{width:17px;height:17px;accent-color:var(--px-accent);margin:0}
+.praxis button{
+  cursor:pointer;
+  min-height:38px;
+  font:inherit;
+  font-size:14px;
+  line-height:1.3;
+  border:1px solid #678799;
+  border-radius:5px;
+  color:#edf7fa;
+  background:#1b3444;
+  padding:8px 13px;
+}
+.praxis button:disabled{opacity:.52;cursor:default}
+.praxis button:enabled:hover{border-color:var(--px-accent);background:#25475b}
+.praxis :is(button,input):focus-visible{outline:2px solid #ffcc80;outline-offset:2px}
+.praxis svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.praxis .px-screen{border-radius:6px;border:1px solid var(--px-line);overflow:hidden;background:#0b1b25}
+.praxis .px-mask{
+  display:flex;
+  min-height:155px;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  background-image:radial-gradient(#294451 1px, transparent 1px);
+  background-size:18px 18px;
+  padding:16px;
+  gap:5px;
+}
+.praxis .px-mask svg{color:var(--px-accent);width:38px;height:38px;stroke-width:1.4}
+.praxis .px-mask strong{font-size:clamp(18px,3cqw,24px);font-weight:600;color:#f5fbff}
+.praxis .px-mask span{color:var(--px-muted);font-size:13px}
+.praxis .px-strip{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;padding:5px;background:#152b39}
+.praxis .px-strip button,.praxis .px-unused{
+  padding:7px 1px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:4px;
+  min-height:74px;
+  border-radius:4px;
+  font-size:clamp(11px,1.42cqw,14px);
+}
+.praxis .px-strip button small{color:#c1d9e8;font-size:11px;font-weight:600}
+.praxis .px-strip button svg{color:var(--px-accent)}
+.praxis .px-strip button[aria-current]{background:#17484d;border-color:#68dace}
+.praxis .px-unused{background:#1a313f}
+.praxis .px-hint{margin:12px 0 14px;color:#d6e8f4;font-size:14px;min-height:1.5em}
+.praxis .px-task{margin:0 -20px;background:#1a3342;border-top:1px solid var(--px-line);padding:13px 20px;color:#d7e5ef;font-size:14px}
+.praxis .px-task b{margin-right:8px;color:#d5e87b}
+.praxis .px-flow{display:grid;grid-template-columns:1fr 30px 1fr;gap:10px;align-items:center;text-align:center}
+.praxis .px-flow>div{
+  min-height:100px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  align-self:stretch;
+  padding:10px;
+  background:#0b1b25;
+  border:1px solid var(--px-line);
+  border-radius:6px;
+}
+.praxis .px-flow svg{color:var(--px-muted);margin:auto}
+.praxis .px-flow span{font-size:14px;color:var(--px-muted)}
+.praxis .px-flow strong{font-size:clamp(19px,4cqw,26px);font-weight:550;color:var(--px-accent);margin-top:4px}
+.praxis .px-flow .px-caution{color:#ffd593}
+.praxis .px-controls{justify-content:flex-start;gap:7px;margin:12px 0}
+.praxis [data-px=request]:enabled{background:var(--px-accent);color:#082031;border-color:transparent;font-weight:600}
+.praxis [data-px=request]:enabled:hover{background:#90f6e8}
+.praxis [data-px=lost]{color:#ffda99}
+.praxis [data-px=ack]:enabled{color:var(--px-accent);border-color:currentColor}
+.praxis .px-record{border-top:1px solid var(--px-line);padding:11px 0}
+.praxis .px-record>span{display:block;color:var(--px-muted)}
+.praxis .px-record ol{margin:6px 0 0;padding:0 0 0 2em;font-size:14px;line-height:1.65;min-height:6.6em;color:var(--px-muted);list-style:decimal-leading-zero}
+.praxis .px-record li{margin:0;padding:0}
+.praxis .px-record li:first-child{color:#fff}
+.praxis .px-record li::marker{font-variant-numeric:tabular-nums;color:var(--px-accent)}
+@container (max-width:760px){
+  .praxis .px-strip{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .praxis .px-strip button{font-size:13px}
+}
+@container (max-width:420px){
+  .praxis .px-model{padding:10px 10px 0}
+  .praxis .px-head,.praxis .px-task{padding:10px}
+  .praxis .px-head{gap:4px}
+  .praxis .px-task{margin:0 -10px}
+  .praxis .px-flow{grid-template-columns:1fr 22px 1fr;gap:4px}
+  .praxis .px-flow>div{padding:8px 4px}
+  .praxis .px-flow span{font-size:12px}
+  .praxis .px-controls button{flex:1 1 auto;padding-inline:8px}
+  .praxis .px-strip button{font-size:11px;hyphens:auto;overflow-wrap:anywhere}
+  .praxis .px-strip button span{max-width:100%}
+}

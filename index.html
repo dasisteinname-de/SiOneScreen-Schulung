@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SiOneScreen · Lernwerkstatt</title>
+  <meta name="description" content="Interaktive Schulung für Servicetechniker. Easy-Screen-Masken im SiOneScreen Editor bearbeiten, 18 Elemente ausprobieren und Signale im lokalen Twin Player prüfen.">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="content/elemente.css">
+  <link rel="stylesheet" href="content/praxis.css">
+  <script src="content/elemente.js" defer></script>
+  <script src="content/praxis.js" defer></script>
+  <script src="content/werkstatt.js" defer></script>
+  <script src="content/kurs.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt</a>
+<div id="shade" hidden></div>
+<aside id="sidebar" aria-label="Kursmenü" hidden>
+  <div class="row"><a class="brand" href="#/start"><img src="assets/logo.svg" alt="" width="43" height="43"><span>SiOneScreen<small>Lernwerkstatt</small></span></a><button type="button" class="icon" id="close" aria-label="Menü schließen">×</button></div>
+  <label for="search">Kurs durchsuchen</label>
+  <div class="find"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="search" type="search" placeholder="Nummer, Text oder Element" autocomplete="off"></div>
+  <nav id="chapters" aria-label="Kurskapitel"></nav>
+  <div class="sidefoot">SiOneScreen · Testversion 0.1.3<br>Alle Übungen laufen lokal.</div>
+</aside>
+<div id="workspace">
+  <header id="top">
+    <button class="plain" id="menu" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 20 20" height="19" width="19"><path d="M2 5h16M2 10h16M2 15h16"/></svg>Kursmenü</button>
+    <a class="brand" href="#/start" aria-label="SiOneScreen · zur Übersicht"><img src="assets/logo.svg" alt="" width="37" height="37"><span>SiOneScreen<small>Lernwerkstatt</small></span></a>
+    <span id="crumb"></span>
+    <button class="plain" id="present" aria-pressed="false" title="Präsentation starten · Folien mit den Pfeiltasten wechseln"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M2 4h20M4 4v13h16V4M12 17v4M8 21h8M9 8l5 2.5L9 13Z"/></svg><span>Präsentation</span></button>
+    <button class="plain" id="print" title="Diese Seite drucken oder als PDF speichern"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H2V9h20v8h-4M6 14h12v7H6Z"/></svg>Drucken</button>
+    <span class="version">Stand 0.1.3</span>
+  </header>
+  <main id="main" tabindex="-1"></main>
+  <nav id="pager" aria-label="Seite wechseln"></nav>
+</div>
+<dialog id="zoom"><form method="dialog"><div class="row"><span id="caption"></span><button>Schließen ×</button></div><img id="large" alt=""></form></dialog>
+<noscript>Bitte JavaScript aktivieren. <a href="README.md">Hinweise zur Schulung</a></noscript>
+</body></html>

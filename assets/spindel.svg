@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="70 0 290 540"><title>Modell einer Spindel im Halbschnitt</title><defs>
+<pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="0.9" fill="#284252"/></pattern>
+<linearGradient id="steel"><stop stop-color="#4f6577"/><stop offset=".12" stop-color="#a8bdce"/><stop offset=".34" stop-color="#e4ecf1"/><stop offset=".57" stop-color="#a3b8c5"/><stop offset=".83" stop-color="#617889"/><stop offset="1" stop-color="#384e61"/></linearGradient>
+<linearGradient id="turned"><stop stop-color="#314757"/><stop offset=".26" stop-color="#728b9f"/><stop offset=".58" stop-color="#435b6c"/><stop offset="1" stop-color="#2b4353"/></linearGradient>
+<linearGradient id="copper"><stop stop-color="#90563e"/><stop offset=".5" stop-color="#ecad7a"/><stop offset="1" stop-color="#ae6e45"/></linearGradient>
+<pattern id="winding" width="40" height="8" patternUnits="userSpaceOnUse"><rect width="40" height="8" fill="url(#copper)"/><path d="M0 0H40" stroke="#533a30" stroke-width="2"/></pattern>
+<pattern id="fin" width="200" height="10" x="130" patternUnits="userSpaceOnUse"><rect width="200" height="10" fill="url(#turned)"/><path d="M0 1H200" stroke="#829aab"/><path d="M0 9H200" stroke="#162b39" stroke-width="3"/></pattern>
+<pattern id="section" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#617b8e"/><path d="M0 8L8 0" stroke="#a1b7c8" stroke-width="1"/></pattern>
+<g id="ball"><circle r="9" fill="#b9cbd6" stroke="#152938" stroke-width="2"/><circle cx="-2" cy="-2" r="4" fill="#e1ecf3"/></g>
+<g id="bolt"><circle r="6" fill="#233e52" stroke="#96abba"/><path d="M-3 -1.5L0 -3 3 -1.5 3 1.5 0 3 -3 1.5Z" fill="#8095a2"/></g>
+</defs>
+
+<g stroke="#142a39" stroke-width="1.2">
+<path d="M215 17V523" stroke="#59768a" stroke-dasharray="16 4 3 4"/>
+<rect x="179" y="24" width="72" height="34" rx="4" fill="url(#steel)"/>
+<path d="M151 28h19v31h-19zM260 28h19v31h-19z" fill="url(#turned)"/>
+<path d="M158 30v-9h-41v18M270 30v-9h40v15" fill="none" stroke="#7793a4" stroke-width="5"/>
+<path fill="url(#steel)" d="M134 56l10-9h142l10 9v49H134Z"/>
+<rect x="117" y="80" width="196" height="26" rx="3" fill="url(#steel)"/>
+<use href="#bolt" x="134" y="93"/><use href="#bolt" x="296" y="93"/>
+<rect x="126" y="105" width="178" height="219" fill="url(#turned)"/>
+<path d="M126 116h178v150H126Z" fill="url(#fin)"/>
+<rect x="115" y="271" width="200" height="36" rx="3" fill="url(#steel)"/>
+<use href="#bolt" x="130" y="289"/><use href="#bolt" x="300" y="289"/>
+<path d="M136 312h158v49l-20 21H156l-20-21Z" fill="url(#steel)"/>
+<rect x="130" y="363" width="170" height="18" rx="2" fill="url(#turned)"/>
+<path d="M151 381h128v46l-17 13h-94l-17-13Z" fill="url(#steel)"/>
+<path d="M168 438h94v20l-5 7h-84l-5-7Z" fill="url(#turned)"/>
+<path d="M180 463h70v13h-70zM187 476h56l-13 25h-30z" fill="url(#steel)"/>
+<path d="M215 50h53l13 22v47h8v145h-10v67l-23 42v45l-13 23h-28Z" fill="url(#section)"/>
+<path d="M215 68h41v40h-6v15h27v132h-14v73l-16 31v62h-32Z" fill="#182e3d"/>
+<rect x="243" y="121" width="32" height="133" rx="7" fill="url(#winding)"/>
+<path d="M215 109h19v173h-19z" fill="url(#steel)"/>
+<path d="M215 265h28v64l-12 33h-16zM215 366h26l-3 53h-23z" fill="url(#steel)"/>
+<path d="M213 91V454" stroke="#2f4757" stroke-width="5"/>
+<use href="#ball" x="245" y="78"/><use href="#ball" x="245" y="97"/>
+<use href="#ball" x="253" y="286"/><use href="#ball" x="253" y="307"/>
+<path d="M228 344l18 11-11 38h-8z" fill="#88a5b8"/>
+<path d="M147 332h46m-46 6h46m-46 6h46" stroke="#7d99ac" stroke-width="2"/>
+<path d="M159 392h37m-37 5h37m-37 5h37M179 450h68" stroke="#466071" stroke-width="2"/>
+</g>
+</svg>
