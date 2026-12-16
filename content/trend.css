@@ -1,0 +1,45 @@
+.trend-lab{margin-bottom:14px;container-type:inline-size;background:#112534;color:#f3f8fc;font-size:14px;line-height:1.35;border:1px solid #264352;border-radius:11px;overflow:hidden;font-variant-numeric:tabular-nums}
+.tr-top,.tr-channels,.tr-sliders,.tr-tools,.tr-bottom{display:flex;align-items:center;gap:12px;padding:14px 20px;flex-wrap:wrap}
+.tr-top{background:#192f40}.tr-top strong{font-size:17px}
+.tr-top span{color:#55e3cf}.tr-top small{margin-left:auto;color:#bfd0dc;letter-spacing:.3px}
+.tr-channels{display:grid;grid-template-columns:1fr 1.15fr .75fr;gap:22px}
+.tr-channels label{display:flex;align-items:center;gap:9px;min-width:0}
+.tr-channels label:first-child,.tr-sliders label:first-child{color:#55e3cf}
+.tr-channels label:nth-child(2),.tr-sliders label+label{color:#ffc16a}
+.tr-channels output{font-size:16px;min-width:4ch}
+.trend-lab select,.tr-tools button{border:1px solid #466579;border-radius:5px;background:#1a3344;color:#edf4fa;padding:7px 10px;min-height:37px;cursor:pointer;font-size:14px}
+.trend-lab button[aria-pressed=true]{border-color:#65decd;color:#65decd}
+.trend-lab select:disabled{opacity:.52}
+.tr-channels select{min-width:0;flex:1}
+.tr-chart{position:relative;margin:0 10px}
+.tr-chart svg{display:block;width:100%;height:clamp(212px,31cqw,350px);cursor:crosshair}
+.tr-tooltip{position:absolute;top:17px;background:#233f52;padding:6px 12px;color:#edfcff;border-radius:4px;pointer-events:none}
+.tr-sliders{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.tr-sliders input{display:block;margin:6px 0 0;width:100%;height:22px;accent-color:#55e3cf;min-width:0}
+.tr-sliders label+label input{accent-color:#ffc16a}
+.tr-sliders output{float:right;font-weight:650}
+.tr-tools{border-top:1px solid #354e5c;gap:8px}
+.tr-tools label{cursor:pointer;display:flex;align-items:center;gap:7px;margin-right:6px}
+.tr-tools input{accent-color:#55e3cf;width:16px;height:16px;margin:0}
+.tr-tools button:hover,.tr-channels select:hover{border-color:white}
+.tr-tools [data-tr=csv]{margin-left:auto;background:#55e3cf;color:#0c2433;font-weight:bold;border-color:transparent}
+.tr-bottom{padding-top:0;font-size:13px;color:#bcd3de;justify-content:space-between}
+@container(max-width:820px){
+  .tr-channels{grid-template-columns:1fr 1fr;gap:8px}
+  .tr-channels label:last-child{grid-column:span 2}
+  .tr-channels label:last-child select{max-width:180px}
+  .tr-tools [data-tr=csv]{margin-left:0}
+  .tr-top,.tr-channels,.tr-sliders,.tr-tools,.tr-bottom{padding-inline:13px}
+}
+@container(max-width:555px){
+  .tr-top small{display:none}
+  .tr-channels,.tr-sliders{grid-template-columns:1fr;gap:9px}
+  .tr-channels label:last-child{grid-column:auto}
+  .tr-channels output{text-align:right;min-width:6ch}
+  .tr-tools{display:grid;grid-template-columns:1fr 1fr}
+  .tr-tools button,.trend-lab select,.tr-tools label{font-size:13px;padding:6px 4px}
+  .tr-sliders label{font-size:13px}
+  .tr-chart{margin:0 5px}
+  .tr-tooltip{font-size:11px}
+  .tr-bottom{gap:4px;font-size:12px}
+}

@@ -126,10 +126,10 @@ code,kbd{font:92% Consolas,monospace;background:#e4e9e7;border-radius:4px;paddin
 .binding{display:flex;align-items:center;font-size:18px;gap:10px;max-width:480px;margin:28px auto}
 .binding output{margin-left:auto;display:inline-block;min-width:100px;padding:10px 14px;font-weight:600;background:white;color:#1c3845;text-align:right}
 .file-options{margin:20px 0;flex-wrap:wrap}.file-options label{border:1px solid #587380;border-radius:6px;padding:10px 13px;cursor:pointer;font-size:14px}
-.experiment p{color:#92e7d7}
+.experiment p{color:#92e7d7}.experiment p.file-intro{font-size:15px;color:#d9e7ed;margin-top:8px}
 dl{display:grid;grid-template-columns:minmax(115px,26%) 1fr;font-size:15px}
 dt,dd{padding:13px 10px;margin:0;border-top:1px solid var(--line)}dt{font-weight:600}
-.studies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.studies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
 .study{display:flex;flex-direction:column;padding:23px;border:1px solid var(--line);background:white;border-radius:11px;text-decoration:none;color:var(--ink)}
 .study:hover{border-color:#77974a;box-shadow:0 7px 19px #35472b0f}
 .study-top{margin-bottom:20px;color:#647758}
@@ -146,9 +146,10 @@ dt,dd{padding:13px 10px;margin:0;border-top:1px solid var(--line)}dt{font-weight
 .show article{max-width:1260px}
 .show #present{color:#17664b;font-weight:700}
 @media(min-width:966px) and (max-height:820px){
-  :root{--top:54px}.opening{padding-block:7px 10px}.heading{min-height:32px;margin-bottom:5px}.labtop,.labbottom{padding:10px 18px}.under{padding-top:10px}.under p{font-size:13px}.chooser a{padding:5px 9px;min-height:45px}.chooser strong{font-size:14px}.chooser small{font-size:11px}.symbol{width:34px;height:34px}.signals{gap:6px}.machine svg{max-height:56vh}
+  :root{--top:54px}.opening{padding-block:7px 10px}.heading{min-height:32px;margin-bottom:5px}.labtop,.labbottom{padding:10px 18px}.under{padding-top:10px}.under p{font-size:13px}.chooser a{padding:4px 9px;min-height:44px}.chooser strong{font-size:14px}.chooser small{font-size:11px}.symbol{width:34px;height:34px}.signals{gap:6px}.machine svg{max-height:56vh}
 }
 @media(max-width:1180px){
+  .studies{grid-template-columns:1fr}.study{padding:18px}.study-top{margin-bottom:10px}
   .opening{gap:18px;grid-template-columns:minmax(0,1fr) 278px;padding-inline:20px}.chooser a{gap:10px;padding:7px}.chooser strong{font-size:14px}.chooser small{font-size:11px}.heading span{font-size:11px}.signals{padding:16px}.under{display:block;padding-top:9px}.labgrid{grid-template-columns:1.25fr 1fr}#top{gap:19px}
 }
 @media(max-width:965px){

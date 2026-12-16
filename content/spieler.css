@@ -1,0 +1,64 @@
+/* Werkstatt im Kurs, einschließlich der festen HS- und VS-Leisten. */
+.tp{container-type:inline-size;line-height:1.35;font-size:15px}
+.tp-frame{background:#10232e;border:1px solid #203641;border-radius:10px;overflow:hidden;color:#f4f9ff}
+.tp-tools,.tp-mode,.tp-info,.tp-measure,.tp-scale,.tp-output,.tp-sensor{display:flex;align-items:center;gap:8px}
+.tp-tools{padding:10px 16px;background:#0a1922}
+.tp-tools>span{font-size:13px;margin-left:10px;color:#b1c9d6}
+.tp button{line-height:1.3}
+.tp [data-tp=start]{margin-left:auto;background:#55e0cc;color:#0b2836;padding:10px 16px;border:0;border-radius:5px;font-weight:650}
+.tp-playing [data-tp=start]{background:#ffe5c5}
+.tp button:not(:disabled):hover{filter:brightness(.91)}
+.tp-mode,.tp-info{padding:9px 16px;background:#192e3c;color:#c2d7e2;font-size:13px;gap:16px}
+.tp-mode{justify-content:space-between}
+.tp-mode strong,.tp-info b{color:#65dfd6;font-weight:600}
+.tp-info b{border-bottom:2px solid #52cfca;padding:4px 0}
+.tp-mask{display:grid;grid-template-columns:1fr 7%;grid-template-rows:auto auto;background:#dde3eb;color:#172d39;line-height:1.26}
+.tp-work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));min-width:0;background:#edf0f5;padding:clamp(12px,2.4cqw,26px);gap:clamp(10px,2cqw,22px)}
+.tp-work section{background:#e2ebf0;min-width:0;display:flex;flex-direction:column;justify-content:space-between}
+.tp-work h3{text-align:center;background:#126678;color:#fff;font-size:14px;padding:7px 3px;margin:0;font-weight:550}
+.tp-measure,.tp-scale,.tp-sensor,.tp-output{justify-content:space-between}
+.tp-measure{padding:13px 15px 4px;flex-wrap:wrap;font-size:14px}
+.tp-measure output,.tp-pos button{background:white;font-weight:600;font-variant-numeric:tabular-nums;color:#112630;padding:7px 12px}
+.tp-work input{margin:5px 15px 2px;min-width:0;height:24px;accent-color:#007d7a;opacity:1}
+.tp-scale{padding:0 15px 10px;font-size:13px;color:#405865}
+.tp-plot{background:#112635;position:relative;display:grid;place-items:center;flex:1}
+.tp-plot svg{width:100%;height:100%;min-height:110px;position:absolute;inset:0}
+.tp-plot span{position:relative;color:#c6d8df;background:#112635;padding:4px 8px;font-size:13px}
+.tp-pos{display:grid;grid-template-columns:minmax(0,1.58fr) minmax(0,1fr);align-items:center;gap:5%;padding:10px 13px;flex:1}
+.tp-pos>div+div{text-align:center;font-size:13px}
+.tp-pos button{display:block;width:100%;margin-top:5px;border:1px solid #9aaeb8;font-size:14px;opacity:1}
+.tp-playing .tp-pos button{border-color:#007d79;box-shadow:inset 0 -2px #007d79}
+.tp-sensor,.tp-output{background:#1b3947;color:#fff;font-size:14px;padding:10px}
+.tp-sensor+.tp-sensor{margin-top:7px}
+.tp-sensor:after{content:"";width:20px;height:20px;border-radius:50%;border:2px solid #90acbc;flex:none}
+.tp-sensor.tp-on:after{border:6px solid #5ae1b8}
+.tp-gauge{height:20px;background:#cad9e2;margin:13px 15px 5px}
+.tp-gauge div{height:100%}
+.tp-output{margin:0 15px 11px;padding:7px 10px}
+.tp-output span{color:#6be9cd;min-width:32%;border:1px solid #55d5b9;padding:3px 7px;text-align:right;font-size:16px;font-variant-numeric:tabular-nums}
+.tp-hs,.tp-vs{display:grid;color:#556c7e;font-size:13px}
+.tp-vs{grid-template-rows:repeat(8,1fr)}
+.tp-hs{grid-template-columns:repeat(8,1fr)}
+.tp-hs span,.tp-hs button,.tp-vs span{display:grid;place-content:center;min-height:32px;text-align:center;border:1px solid #b1bfcc;border-width:1px 1px 0 0;padding:5px 0}
+.tp-vs span{border-width:0 0 1px 1px}
+.tp-hs button{opacity:1;font-size:12px;background:#dce4ec;color:#405869}
+.tp-hs button b{font-size:13px;font-weight:550}
+.tp-hs button:enabled{color:#fff;background:#126678}
+.tp-original{border:0;background:none;color:#196643;font-size:14px;padding:12px 0;text-align:left}
+.tp-original:hover{text-decoration:underline}
+@container(max-width:600px){
+  .tp-tools{padding:8px 10px;font-size:14px}.tp-tools>span{display:none}
+  .tp-tools img{width:22px;height:22px}.tp [data-tp=start]{padding:10px;font-size:13px}
+  .tp-mask{grid-template-columns:1fr 10%}
+  .tp-work{grid-template-columns:1fr;padding:9px;gap:8px}
+  .tp-plot{min-height:92px}.tp-plot svg{min-height:0}
+  .tp-work h3,.tp-sensor,.tp-output,.tp-pos button,.tp-measure,.tp-plot span{font-size:12px}
+  .tp-work h3{padding:5px 1px}
+  .tp-mode,.tp-info{font-size:12px;gap:8px;padding:8px 10px}
+  .tp-hs,.tp-vs,.tp-hs button,.tp-hs button b{font-size:clamp(9px,2.9cqw,12px)}
+  .tp-measure{padding:7px 9px 0;gap:2px}.tp-measure output{padding:5px 6px}
+  .tp-pos{gap:4%;padding:7px}.tp-sensor{padding:6px;gap:4px}
+  .tp-gauge{margin:8px 10px 2px;height:14px}.tp-scale{font-size:11px;padding:0 10px 5px}
+  .tp-output{padding:4px 6px;margin:0 10px 8px}
+}
+@media print{.tp-original{display:none}.tp-frame{break-inside:avoid}}

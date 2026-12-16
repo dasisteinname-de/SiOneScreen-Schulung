@@ -5,27 +5,28 @@
   const narrow=matchMedia('(max-width: 965px)');
   const main=$('main'), search=$('search');
   let current=0, slide=false, drawer=false;
-  const icons=[
-    'M3 4h18v14H3z M9 21h6 M12 18v3 M7 12l3-3 3 3 4-5',
-    'M3 5h7l2 2h9v12H3z M7 11h10M7 15h6',
-    'M3 4h18v16H3z M8 4v16 M8 9h13 M12 12h5v4h-5z',
-    'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
-    'M3 5h5v5H3z M16 14h5v5h-5z M8 7h3l3 9h2 M4 17h4M16 6h4',
-    'M3 4h18v16H3z M3 15h18 M16 4v11 M8 15v5 M13 15v5',
-    'M8 5l11 7-11 7z M3 5v14',
-    'M3 3v17h18 M6 13l4-5 4 7 6-10',
-    'M4 13v7h16v-7 M12 3v12 M7 10l5 5 5-5',
-    'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14',
-    'M3 4h18v13H10l-6 4v-4H3z M7 9h10M7 13h6'
-  ];
+  let stopModel;
+  const icons={
+    start:'M3 4h18v14H3z M9 21h6 M12 18v3 M7 12l3-3 3 3 4-5',
+    einstieg:'M3 5h7l2 2h9v12H3z M7 11h10M7 15h6',
+    editor:'M3 4h18v16H3z M8 4v16 M8 9h13 M12 12h5v4h-5z',
+    elemente:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+    signale:'M3 5h5v5H3z M16 14h5v5h-5z M8 7h3l3 9h2 M4 17h4M16 6h4',
+    softkeys:'M3 4h18v16H3z M3 15h18 M16 4v11 M8 15v5 M13 15v5',
+    twin:'M8 5l11 7-11 7z M3 5v14',
+    trend:'M3 3v17h18 M6 13l4-5 4 7 6-10',
+    export:'M4 13v7h16v-7 M12 3v12 M7 10l5 5 5-5',
+    referenz:'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14',
+    diskussion:'M3 4h18v13H10l-6 4v-4H3z M7 9h10M7 13h6',
+    rueckmeldung:'M2 12h4l3-8 5 16 3-8h5'
+  };
   const icon=i=>'<span class="symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[i]+'"/></svg></span>';
   const idNum=i=>('0'+i).slice(-2);
   const fold=s=>s.toLocaleLowerCase('de').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'ss');
   const modelLinks=[
-    ['navigation','Navigation vergleichen','Sechs Wege zur selben Sensorseite. Welche Variante ist beim ersten Versuch verständlich?','Sechs Varianten',5],
-    ['linien','BMK · Verbindungslinien','Sensoren tauschen, Knicke ziehen und Leitungen um eine Karte führen. Wo bleibt die Zuordnung klar?','Geometrie',7],
-    ['doppelanzeige','BMK · Doppelte Anzeige','Vier Temperaturen und ein Schaltzustand. Welche Werte helfen direkt am Messpunkt?','Anzeige',4],
-    ['stile','Stile und persönliche Profile','Fünf Paletten, Rahmen und Eckenradien vergleichen. Der simulierte RFID-Wechsel ist eine spätere Idee.','Gestaltung',3]
+    ['linien','BMK · Verbindungslinien','Sensoren tauschen, Knicke ziehen und Leitungen um eine Karte führen. Wo bleibt die Zuordnung klar?','Geometrie','trend'],
+    ['doppelanzeige','BMK · Doppelte Anzeige','Vier Temperaturen und ein Schaltzustand. Welche Werte helfen direkt am Messpunkt?','Anzeige','signale'],
+    ['stile','Stile und persönliche Profile','Fünf Paletten, Rahmen und Eckenradien vergleichen. Der simulierte RFID-Wechsel ist eine spätere Idee.','Gestaltung','elemente']
   ];
   function menuResults(){
     const term=fold(search.value.trim());
@@ -33,8 +34,8 @@
     let group='';
     for(const [i,p] of chapters.entries()){
       const match=term===String(i)||term===idNum(i)||fold([p.title,p.short,p.keys,p.lead,...(p.steps||[]).flat()].join(' ')).includes(term);
-      const extras=i===3?elements.map((e,j)=>['#/elemente/'+e.id,e.title,e.keywords,'3.'+(j+1)]):i===10?modelLinks.map(([id,t,text],j)=>['diskussion/'+id+'.html',t,text,'10.'+(j+1)]):[];
-      const results=term?extras.filter(a=>a[3]===term||fold(a[1]+' '+a[2]).includes(term)):i===10?extras:[];
+      const extras=p.id==='elemente'?elements.map((e,j)=>['#/elemente/'+e.id,e.title,e.keywords,i+'.'+(j+1)]):p.id==='diskussion'?modelLinks.map(([id,t,text],j)=>['diskussion/'+id+'.html',t,text,i+'.'+(j+1)]):[];
+      const results=term?extras.filter(a=>a[3]===term||fold(a[1]+' '+a[2]).includes(term)):p.id==='diskussion'?extras:[];
       if(!match&&!results.length)continue;
       if(p.group!==group){group=p.group;html.push('<h2>'+group+'</h2>')}
       if(match)html.push('<a href="#/'+p.id+'" '+(current===i?'aria-current="page"':'')+'><span>'+idNum(i)+'</span>'+p.title+'</a>');
@@ -67,13 +68,13 @@
         <div id="lab"></div>
         <div class="under"><div><h2>Ein Signal, vier Anzeigen</h2><p>Schieben Sie den Regler über 70 und 90. Beobachten Sie den Messwert, die BMK-Karte, den Balken und den Verlauf. Was ändert sich bei „Messwert unbekannt“?</p></div><a href="#/elemente/bmk">BMK ausprobieren →</a></div>
       </div>
-      <nav class="chooser" aria-label="Lernweg"><div class="row heading"><h2>Entdecken und üben</h2><span>10 Kapitel</span></div>
-        ${chapters.slice(1).map((c,k)=>`<a href="#/${c.id}"><span class="number">${idNum(k+1)}</span>${icon(k+1)}<span><strong>${c.title}</strong><small>${c.short}</small></span><i>›</i></a>`).join('')}
+      <nav class="chooser" aria-label="Lernweg"><div class="row heading"><h2>Entdecken und üben</h2><span>${chapters.length-1} Kapitel</span></div>
+        ${chapters.slice(1).map((c,k)=>`<a href="#/${c.id}"><span class="number">${idNum(k+1)}</span>${icon(c.id)}<span><strong>${c.title}</strong><small>${c.short}</small></span><i>›</i></a>`).join('')}
       </nav></div>`;
     window.sioWerkstatt($('lab'));
   }
   function discussion(){
-    return `<div class="studies">${modelLinks.map(([id,title,desc,t,i],k)=>`<a class="study" href="diskussion/${id}.html"><div class="study-top">${icon(i)}<b>10.${k+1}　${t}</b></div><h2>${title}</h2><p>${desc}</p><strong>Entwurf ausprobieren <span>→</span></strong></a>`).join('')}</div>
+    return `<div class="studies">${modelLinks.map(([id,title,desc,t,i],k)=>`<a class="study" href="diskussion/${id}.html"><div class="study-top">${icon(i)}<b>${current}.${k+1}　${t}</b></div><h2>${title}</h2><p>${desc}</p><strong>Entwurf ausprobieren <span>→</span></strong></a>`).join('')}</div>
     <section class="after"><h2>Weitere Ideen für den Service</h2>
       <p>Für die nächste Besprechung sammeln wir drei Fragen. Was spart im täglichen Einsatz am meisten Zeit?</p>
       <dl><dt>Interface Editor</dt><dd>Wie lassen sich Signale aus einer freigegebenen Liste auswählen, prüfen und mehreren Feldern zuordnen? In 0.1.3 gibt es bereits die <a href="#/signale">VAR-Auswahl</a>.</dd>
@@ -91,7 +92,9 @@
       ['VAR · VAL','VAR gibt die Adresse an. VAL ist ein Startwert. Bei gebundenen Feldern die Wirkung einer Vorbelegung vorab prüfen.'],
       ['WR','0 zeigt den Kurztext. 1 erlaubt Lesen, 2 Eingabe, 3 Lesen mit Fokus. 4 blendet das Feld aus. Zugriff und Ablauf können die tatsächlich wirksame Einstellung beeinflussen.'],
       ['VLD','Gültigkeit eines Werts. Unbekannt, veraltet und der gültige Zahlenwert 0 sind unterschiedliche Zustände.'],
-      ['HS · VS','Horizontale und vertikale Softkeys. PRESS beschreibt die Reaktion. Eine Taste auf der Arbeitsfläche verwendet ein Ereignis wie clicked.'],
+      ['HMI','Human Machine Interface · die Bedienoberfläche einer Maschine. In der Kühlmittel-Demo enthält das exportierte Paket die Ordner proj, lng und ico.'],
+      ['CSV','Textdatei für Messreihen. Beim Trend sind die Spalten durch Semikola getrennt. „unknown“ kennzeichnet einen fehlenden Wert.'],
+      ['HS · VS','HS1–HS8 liegen unten, VS1–VS8 rechts. PRESS beschreibt die Reaktion. Eine Taste auf der Arbeitsfläche verwendet ein Ereignis wie clicked.'],
       ['LOAD · CHANGE','LOAD initialisiert die Maske. CHANGE reagiert auf eine Änderung. Auch beim Öffnen, Schließen oder Wiederaufnehmen können vorhandene Skripte Aktionen auslösen.'],
       ['Editor und Twin','Z-Reihenfolge und Schieberegler sind Vorschaufunktionen. In Operate bleibt beim Regler ein Zahlenfeld mit Grenzen.'],
       ['Vor Ort prüfen','Überdeckungen, tatsächliche Schreibrechte, Bildgrößen und optionale Widgets auf der Zielumgebung prüfen. Der lokale Twin simuliert nur einen Teil von Run MyScreens.']
@@ -111,12 +114,19 @@
     lang.onchange=field.oninput=update;
   }
   function files(node){
-    node.innerHTML='<div class="experiment"><h2>Ein Paket zusammenstellen</h2><div class="file-options">'+[['proj','5 COM-Dateien',5],['lng','2 Sprachdateien',2],['ico','20 Bilder',20]].map(([k,t,n])=>'<label><input type="checkbox" value="'+n+'" '+(k==='proj'?'checked':'')+'> <b>'+k+'/</b> · '+t+'</label>').join('')+'</div><p role="status"></p></div>';
+    node.innerHTML='<div class="experiment"><h2>Welche Ordner gehören zum Kühlmittel-Paket?</h2><p class="file-intro">Stellen Sie die vierseitige Demo für einen Kollegen zusammen. Der Dateizähler gilt für die unveränderte Demo in 0.1.3.</p><div class="file-options">'+[['proj','5 COM-Dateien',5],['lng','2 Sprachdateien',2],['ico','20 Bilder',20]].map(([k,t,n])=>'<label><input type="checkbox" value="'+n+'" '+(k==='proj'?'checked':'')+'> <b>'+k+'/</b> · '+t+'</label>').join('')+'</div><p role="status"></p></div>';
     function update(){
       const n=[...node.querySelectorAll('input:checked')].reduce((v,e)=>v+Number(e.value),0);
-      node.querySelector('p').textContent=n+' von 27 Dateien · '+(n===27?'Alle drei Ordner der Demo sind berücksichtigt.':'Prüfen Sie, welche Ordner noch fehlen.');
+      const missing=['Masken und Skripte','Übersetzungen','Bilder'].filter((_,i)=>!node.querySelectorAll('input')[i].checked);
+      node.querySelector('[role=status]').textContent=n+' von 27 Dateien · '+(missing.length?'Noch offen · '+missing.join(', '):'Alle drei Ordner sind vollständig.');
     }
     node.onchange=update;update();
+  }
+  function showImage(file,caption){
+    $('caption').textContent=caption;
+    $('large').src='assets/'+file+'.png';
+    $('large').alt=caption;
+    $('zoom').showModal();
   }
   function article(p,sub){
     const isEls=p.id==='elemente';
@@ -124,7 +134,7 @@
       <p class="lead">${p.lead}</p>
       <div id="interactive"></div>
       ${p.id==='referenz'?reference():p.id==='diskussion'?discussion():''}
-      ${p.image?`<figure class="screen"><button aria-label="Aufnahme vergrößern"><img src="assets/${p.image[0]}.png" alt="${p.image[1]}"><span>Vergrößern ↗</span></button><figcaption>${p.image[1]}</figcaption></figure>`:''}
+      ${p.image?`<figure class="screen"><button aria-label="Aufnahme vergrößern"><img src="assets/${p.image[0]}.png" alt="${p.image[1]}"><span>Vergrößern</span></button><figcaption>${p.image[1]}</figcaption></figure>`:''}
       ${p.link?`<a class="go" href="${p.link[0]}">${p.link[1]} →</a>`:''}
       ${p.steps?`<ol class="steps">${p.steps.map(([name,t])=>'<li><h2>'+name+'</h2><p>'+t+'</p></li>').join('')}</ol>`:''}
       ${p.tip?`<div class="note"><b>Praxishinweis</b><p>${p.tip}</p></div>`:''}
@@ -132,12 +142,17 @@
     </article>`;
     const root=$('interactive');
     if(isEls)window.SioElements.render(root,sub);
-    if(p.widget==='twin'||p.widget==='softkeys')window.sioPraxis(root,p.widget);
-    if(p.widget==='files')files(root);
+    if(p.widget==='player')stopModel=window.sioSpieler(root,showImage);
+    if(p.widget==='feedback'||p.widget==='softkeys')window.sioPraxis(root,p.widget);
+    if(p.widget==='trend')stopModel=window.sioTrend(root);
+    if(p.widget==='files'){
+      window.sioOrdner(root);
+      const exercise=document.createElement('div');
+      main.querySelector('.steps').after(exercise);
+      files(exercise);
+    }
     if(p.widget==='binding')binding(root);
-    if(p.image)main.querySelector('.screen button').onclick=()=>{
-      $('caption').textContent=p.image[1];$('large').src='assets/'+p.image[0]+'.png';$('large').alt=p.image[1];$('zoom').showModal()
-    };
+    if(p.image)main.querySelector('.screen button').onclick=()=>showImage(...p.image);
     if(p.quiz){
       const quiz=main.querySelector('.quiz');
       quiz.querySelectorAll('button').forEach(b=>b.onclick=()=>{
@@ -149,6 +164,9 @@
     }
   }
   function route(){
+    stopModel?.();
+    stopModel=undefined;
+    if($('zoom').open)$('zoom').close();
     const [,id,sub]=location.hash.split('/');
     current=Math.max(0,chapters.findIndex(c=>c.id===id));
     const p=chapters[current];

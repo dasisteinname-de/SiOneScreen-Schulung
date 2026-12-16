@@ -14,6 +14,169 @@ for (const row of original('SHA256SUMS').toString().trim().split(/\r?\n/)) {
   assert.equal(createHash('sha256').update(original(name)).digest('hex'), hash, name);
 }
 
+async function checkPlayer(page) {
+  const tp = key => page.locator('[data-tp="' + key + '"]');
+  async function checkPhoto(name) {
+    await tp('photo').click();
+    await page.waitForSelector('#zoom[open]');
+    const photo = page.locator('#large');
+    assert.equal(await photo.getAttribute('src'), 'assets/' + name + '.png');
+    await photo.evaluate(image => image.decode());
+    await page.keyboard.press('Escape');
+    await page.waitForSelector('#zoom', {state:'hidden'});
+    assert.equal(await page.getAttribute('#present', 'aria-pressed'), 'true');
+  }
+  await page.waitForSelector('.tp');
+  assert.match(await page.textContent('.kicker'), /03.*Grundlagen/);
+  assert.equal(await page.locator('[data-px=auto]').count(), 0);
+  assert.equal(await tp('mode').textContent(), 'Entwurf');
+  assert(await tp('flow').isDisabled());
+  assert(await tp('exit').isDisabled());
+  await checkPhoto('werkstatt');
+  await tp('start').click();
+  assert.match(await tp('start').textContent(), /Stopp/);
+  assert.equal(await tp('mode').textContent(), 'Simulation');
+  assert.equal(await tp('tab').textContent(), 'Ablauf');
+  await checkPhoto('twin');
+  await tp('flow').fill('75');
+  // Pfeiltasten müssen im Präsentationsmodus den aktiven Regler bedienen.
+  await tp('flow').press('ArrowRight');
+  assert.equal(await tp('value').textContent(), '75,50 l/min');
+  assert.equal(await tp('numeric').textContent(), '75,50');
+  assert.equal(await tp('bar').evaluate(el => el.style.width), '75.5%');
+  await tp('position').click();
+  assert.equal(await tp('position').textContent(), 'Unten');
+  assert(await page.isVisible('[data-tp=lower].tp-on'));
+  await page.waitForFunction(() => document.querySelector('[data-tp=trend]').points.length > 1);
+  await tp('start').click();
+  assert.equal(await tp('mode').textContent(), 'Entwurf');
+  assert.match(await tp('start').textContent(), /Twin Player/);
+  await tp('start').click();
+  assert.equal(await tp('flow').inputValue(), '42.5');
+  assert.equal(await tp('position').textContent(), 'Oben');
+  await tp('exit').click();
+  assert.equal(await tp('mode').textContent(), 'Entwurf');
+  assert(await tp('flow').isDisabled());
+}
+
+async function checkFeedback(page) {
+  const px = key => page.locator('[data-px="' + key + '"]');
+  assert.match(await page.textContent('.kicker'), /06.*Praxis/);
+  assert.equal(await page.textContent('main h1'), 'Anforderung und Rückmeldung');
+  assert.equal(await page.locator('main .screen, main .tp, main img').count(), 0);
+  await px('auto').uncheck();
+  await px('request').click();
+  assert.equal(await px('wish').textContent(), 'Ein · 1');
+  assert.equal(await px('actual').textContent(), 'Aus · 0');
+  await px('ack').click();
+  assert.equal(await px('actual').textContent(), 'Ein · 1');
+  await px('lost').click();
+  assert.match(await px('actualLabel').textContent(), /Veraltet/);
+  assert(await px('request').isDisabled());
+  await px('reset').click();
+  assert(await px('auto').isChecked());
+  assert.equal(await px('actual').textContent(), 'Aus · 0');
+  await px('request').click();
+  await px('actual').filter({hasText:'Ein · 1'}).waitFor();
+}
+
+async function checkSoftkeys(page) {
+  assert.match(await page.textContent('.kicker'), /07.*Praxis/);
+  const caption = page.locator('[data-px=caption]');
+  const vs8 = page.locator('[data-vs="8"]');
+  await vs8.click();
+  assert.equal(await vs8.getAttribute('aria-pressed'), 'true');
+  assert.equal(await page.textContent('[data-px=flag]'), '1');
+  await vs8.click();
+  assert.equal(await page.textContent('[data-px=flag]'), '0');
+  await page.uncheck('[data-px=available]');
+  assert(await page.isDisabled('[data-hs="3"]'));
+  await page.check('[data-px=available]');
+  for (const [key, title] of [[2,'Parameter'],[4,'Historie'],[3,'Spülpistole']]) {
+    await page.click('[data-hs="' + key + '"]');
+    assert.equal(await caption.textContent(), title);
+    assert(await vs8.isDisabled());
+    await page.click('[data-hs="8"]');
+    assert.equal(await caption.textContent(), 'Kühlmittel · Übersicht');
+  }
+  await page.click('[data-hs="8"]');
+  assert.equal(await caption.textContent(), 'Simulation beendet');
+  await page.click('[data-px=reset]');
+  assert(await vs8.isEnabled());
+}
+
+async function checkTrend(page) {
+  const tr = id => page.locator('[data-tr="'+id+'"]');
+  assert.equal(await page.locator('figure.screen').count(),0);
+  assert.equal(await page.locator('.trend-lab input[type="range"]').count(),2);
+  assert.equal(await page.locator('[data-line]').count(),2);
+  assert.match(await page.getAttribute('[data-line="1"]','d'), /M.+M/);
+  await page.fill('#tr-flow','83.5');
+  await page.fill('#tr-amp','0');
+  await page.waitForFunction(()=>document.querySelector('[data-tr=v1]').value==='83,50');
+  assert.equal(await tr('v2').textContent(),'10,00');
+  await tr('hold').click();
+  const frozen=await tr('plot').innerHTML;
+  const count=await tr('count').textContent();
+  await tr('lost').check();
+  await page.waitForFunction(c=>document.querySelector('[data-tr=count]').textContent!==c,count);
+  assert.equal(await tr('plot').innerHTML, frozen);
+  assert.equal(await tr('v1').textContent(),'83,50');
+  await tr('hold').click();
+  assert.equal(await tr('v1').textContent(),'?');
+  assert.equal(await tr('v2').textContent(),'10,00');
+  await tr('pause').click();
+  const paused=await tr('count').textContent();
+  await tr('lost').uncheck();
+  await page.fill('#tr-flow','0');
+  await page.waitForTimeout(1100);
+  assert.equal(await tr('count').textContent(),paused);
+  await tr('pause').click();
+  assert.equal(await tr('v1').textContent(),'0,00');
+  await tr('x').selectOption('FLOW');
+  await tr('y1').selectOption('TEST.SINE');
+  await tr('y2').selectOption('');
+  assert(await tr('span').isDisabled());
+  await tr('pause').click();
+  const [download]=await Promise.all([page.waitForEvent('download'),tr('csv').click()]);
+  assert.equal(download.suggestedFilename(),'SiOneScreen-Trend.csv');
+  const csv=fs.readFileSync(await download.path(),'utf8');
+  assert(csv.startsWith('\uFEFFUTC;elapsed_s;mask;new_segment;X_source;X;X_quality;Y1_source;Y1;Y1_quality;Y2_source;Y2;Y2_quality\r\n'));
+  const rows=csv.trim().split('\r\n').slice(1).map(l=>l.split(';'));
+  assert(rows.every(a=>a.length===13 && a[2]==='SIO_WORKSHOP'));
+  assert(rows.some(a=>a[7]==='FLOW' && a[8]==='' && a[9]==='unknown' && a[12]==='ok'));
+  assert(rows.some(a=>a[3]==='1' && a[7]==='FLOW' && Number(a[8])===0 && a[9]==='ok'));
+  assert.deepEqual(rows.at(-1).slice(7),['TEST.SINE','10.0','ok','','','']);
+  assert.equal(rows.at(-1)[4],'FLOW');
+  await tr('reset').click();
+  assert(await tr('span').isEnabled());
+  assert.equal(await page.inputValue('#tr-amp'),'3');
+  assert.equal(await tr('v1').textContent(),'42,50');
+}
+async function checkProjectTree(page) {
+  const find=name=>page.locator('[data-path="'+name+'"]');
+  const nodes=page.locator('.sio-folders');
+  assert(await page.evaluate(()=>['.sio-folders','.steps','.file-options','.quiz'].map(s=>document.querySelector(s).getBoundingClientRect().y).every((n,i,a)=>i===0||n>a[i-1])));
+  for(const [suffix,expected] of [['.com',5],['.txt',2],['.png',20]]) {
+    assert.equal(await nodes.locator('[data-path$="'+suffix+'" i]').count(), expected);
+  }
+  await find('dmg_kuehlmittel_hmi/ico/ico1280/').click();
+  await find('dmg_kuehlmittel_hmi/ico/ico1280/machine_head.png').click();
+  assert.match(await nodes.locator('.sf-info').textContent(),/Maschinenbild/);
+  await nodes.locator('[data-tree=concept]').click();
+  await find('DMU75/Project/styles.json').click();
+  assert.match(await nodes.locator('.sf-info').textContent(),/Konzept.*Stile/);
+  assert(await find('DMU75/HMI/ico/ico1920/').isVisible());
+  await nodes.locator('[data-tree=demo]').click();
+  assert.equal(await nodes.locator('[data-path$=".json"]').count(),0);
+  const result=page.locator('.experiment [role=status]');
+  assert.match(await result.textContent(),/5 von 27/);
+  await page.check('.file-options input[value="2"]');
+  await page.check('.file-options input[value="20"]');
+  assert.match(await result.textContent(),/27 von 27/);
+}
+
+
 async function check(browser) {
   const page = await browser.newPage({ viewport: {width: 1440, height: 900} });
   page.setDefaultTimeout(4500);
@@ -37,6 +200,7 @@ async function check(browser) {
     items: window.SioElements.items.map(p => p.id)
   }));
   assert.equal(new Set(paths.items).size, 18);
+  assert.deepEqual(paths.chapters.slice(2, 8), ['editor','twin','elemente','signale','rueckmeldung','softkeys']);
   assert.equal(paths.chapters.at(-1), 'diskussion');
   assert.equal(await page.locator('.chooser a').count(), paths.chapters.length - 1);
   const visit = async route => page.evaluate(async route => {
@@ -59,14 +223,33 @@ async function check(browser) {
   await page.click('#present');
   await page.keyboard.press('ArrowRight');
   await page.waitForURL(/#\/einstieg$/);
+  await page.waitForSelector('main .screen');
   await page.keyboard.press('ArrowLeft');
   await page.waitForURL(/#\/start$/);
+  await page.waitForSelector('#lab');
   await page.keyboard.press('Escape');
   assert.equal(await page.getAttribute('#present', 'aria-pressed'), 'false');
   await page.click('#menu');
   await page.fill('#search', 'BMK LED');
   await page.click('#chapters a[href="#/elemente/bmk"]');
   await page.waitForSelector('.elab');
+  await visit('editor');
+  await page.click('#present');
+  await page.keyboard.press('ArrowRight');
+  await page.waitForURL(/#\/twin$/);
+  await checkPlayer(page);
+  await page.keyboard.press('Escape');
+  await page.click('main a[href="#/softkeys"]');
+  await page.waitForSelector('[data-vs="8"]');
+  await checkSoftkeys(page);
+  await page.fill('#search', '06');
+  await page.click('#chapters a[href="#/rueckmeldung"]');
+  await page.waitForSelector('[data-px=auto]');
+  await checkFeedback(page);
+  await visit('trend');
+  await checkTrend(page);
+  await visit('export');
+  await checkProjectTree(page);
   for (const width of [1440, 1024, 390, 320]) {
     await page.setViewportSize({width, height: 840});
     for (const route of [...paths.chapters, ...paths.items.map(id => 'elemente/' + id)]) {
@@ -75,6 +258,24 @@ async function check(browser) {
         const list = [];
         if (document.documentElement.scrollWidth > innerWidth + 1) list.push('Seite zu breit');
         if (!document.querySelector('main h1')) list.push('Überschrift fehlt');
+        if (['#/softkeys','#/twin'].includes(location.hash)) {
+          const twin = location.hash === '#/twin';
+          const mask = document.querySelector(twin ? '.tp-work' : '.px-mask').getBoundingClientRect();
+          for (const side of ['hs','vs']) {
+            const keys = document.querySelectorAll(twin ? '.tp-' + side + ' > *' : '[data-' + side + ']');
+            const row = side === 'hs';
+            if (keys.length !== 8) list.push(side + ' unvollständig');
+            let end = 0;
+            keys.forEach((key, i) => {
+              const rect = key.getBoundingClientRect();
+              const name = side.toUpperCase() + (i + 1);
+              if (!key.innerText.startsWith(name) || !rect.width || !rect.height ||
+                  (row ? rect.top < mask.bottom - 1 : rect.left < mask.right - 1) ||
+                  (row ? rect.left : rect.top) < end - 1) list.push(name + ' falsch angeordnet');
+              end = row ? rect.right : rect.bottom;
+            });
+          }
+        }
         const el = document.querySelector('.elab');
         if (location.hash.startsWith('#/elemente/') && el?.querySelector('[aria-current]')?.hash !== location.hash)
           list.push('Falsches Element');
@@ -91,15 +292,21 @@ async function check(browser) {
     }
   }
   await visit('diskussion');
+  assert.equal(await page.locator('.study').count(), 3);
+  assert.equal(await page.locator('.archive a').count(), 3);
   const pages = await page.locator('.study, .archive a').evaluateAll(nodes => nodes.map(n => n.href));
-  assert.equal(pages.length, 7);
+  assert.equal(new Set(pages).size, 6);
+  assert(!pages.some(link => link.includes('navigation.html')));
   for (const url of pages) {
     await page.goto(url);
     assert(await page.title(), url);
     if (url.includes('/diskussion/')) assert(await page.locator('a[href*="#/diskussion"]').count(), url);
   }
+  await page.goto(new URL('diskussion/navigation.html#bild', start).href);
+  await page.waitForURL(/#\/softkeys$/);
+  await page.waitForSelector('[data-vs="8"]');
   assert.deepEqual(errors, []);
-  console.log('OK · ' + paths.chapters.length + ' Kursseiten · 18 Elemente · 4 Breiten · 7 Entwürfe und Originale');
+  console.log('OK · ' + paths.chapters.length + ' Kursseiten · 18 Elemente · 4 Breiten · Trend/CSV · Projektbaum · 3 Entwürfe und 3 Originale');
 }
 (async () => {
   const browser = await chromium.launch({executablePath: process.env.CHROMIUM || undefined});

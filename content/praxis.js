@@ -13,53 +13,106 @@
       8: '<path d="M10 5L3 12l7 7m-7-7h18"/>'
     };
     const icon = key => '<svg aria-hidden="true" viewBox="0 0 24 24">' + icons[key] + '</svg>';
+    const get = id => actions(box, id);
+    // Die beiden Leisten behalten alle 16 Plätze, auch bei einer leeren Beschriftung.
+    const keys = axis => Array.from({length:8}, (_, i) =>
+      '<button type="button" data-' + axis + '="' + (i+1) + '"><small>' +
+      axis.toUpperCase() + (i+1) + '</small></button>').join('');
     box.innerHTML = `
       <div class="px-options">
         <label><input data-px="available" type="checkbox" checked> Spülpistole verfügbar</label>
         <button type="button" data-px="reset">Neustart</button>
       </div>
       <div class="px-screen">
-        <div data-px="mask" class="px-mask" role="status"></div>
-        <div data-px="strip" class="px-strip" role="group" aria-label="Horizontale Softkeys"></div>
+        <div class="px-caption" data-px="caption"></div>
+        <div data-px="mask" class="px-mask">
+          <div class="px-overview" data-px="overview">
+            <svg class="px-spindle" viewBox="0 0 300 290" aria-hidden="true">
+              <image href="assets/spindel.svg" x="85" y="0" width="130" height="242"/>
+              <g fill="#758e9c" stroke="#516c7d">
+                <path d="M37 241h226v9H37z M43 250h214v12H43z M120 241v-7l10-6h40l10 6v7z"/>
+                <path d="M81 127v31l16 16-6 6-20-19v-34ZM219 127v31l-16 16 6 6 20-19v-34Z"/>
+              </g>
+              <path d="M125 187h50" stroke="#293e54" stroke-width="1" stroke-dasharray="4 4"/>
+              <g class="px-spray" fill="#33bade" stroke="none">
+                <path opacity=".3" d="M93 177 149 219 123 227Z M207 177 151 219 177 227Z"/>
+                <path d="M93 177 139 221 132 223Z M207 177 161 221 168 223Z"/>
+                <circle cx="116" cy="218" r="2"/><circle cx="176" cy="203" r="2"/>
+                <circle cx="119" cy="199" r="2"/><circle cx="183" cy="222" r="2"/>
+              </g>
+            </svg>
+            <div class="px-condition">
+              <span>Kühlmittel</span><strong data-px="condition"></strong>
+              <div>SUPPRESS_COOLANT <b data-px="flag"></b></div>
+            </div>
+            <div class="px-action" data-px="action"></div>
+          </div>
+          <div class="px-placeholder" data-px="placeholder" hidden></div>
+        </div>
+        <div data-px="strip" class="px-keys px-strip" role="group" aria-label="Horizontale Softkeys">${keys('hs')}</div>
+        <div class="px-keys px-vertical" role="group" aria-label="Vertikale Softkeys">${keys('vs')}</div>
       </div>
       <div class="px-hint" data-px="hint" role="status"></div>
-      <div class="px-task"><b>Übung</b> Öffne die Spülpistole und drücke zweimal nacheinander HS8. Beobachte, wann der Twin stoppt.</div>`;
-    const available = actions(box, 'available');
-    const strip = actions(box, 'strip');
-    const reset = actions(box, 'reset');
+      <div class="px-task"><b>Übung</b> Schalten Sie mit VS8 die Kühlmittelsperre um. Öffnen Sie mit HS3 die Spülpistole und drücken Sie zweimal HS8. Wann stoppt der Twin?</div>`;
+    const available = get('available');
+    const horizontal = [...box.querySelectorAll('[data-hs]')];
+    const vertical = [...box.querySelectorAll('[data-vs]')];
+    const vs8 = vertical[7];
+    for (const key of vertical.slice(0,7)) nameKey(key, '');
     let page = 1;
     let last = 0;
+    let suppressed = false;
+
+    function nameKey(button, label, glyph = '', showLabel = false) {
+      const id = button.firstElementChild.textContent;
+      const title = id + ' · ' + (label || 'nicht belegt');
+      button.disabled = !label;
+      button.title = title;
+      button.setAttribute('aria-label', title);
+      button.innerHTML = '<small>' + id + '</small>' + glyph +
+        (showLabel ? '<span>' + label + '</span>' : '');
+    }
+
     function draw() {
       const home = page === 1;
       const ended = page === 0;
-      const target = home ? 'Dialog verlassen' : 'Übersicht öffnen';
+      const action = suppressed ? 'Kühlmittel erlauben' : 'Kühlmittel unterdrücken';
       available.disabled = !home;
-      actions(box, 'mask').innerHTML = ended
+      get('caption').textContent = ended ? 'Simulation beendet' : titles[page];
+      get('overview').hidden = !home;
+      get('overview').classList.toggle('px-blocked', suppressed);
+      get('condition').textContent = suppressed ? 'Unterdrückt' : 'Freigegeben';
+      get('flag').textContent = suppressed ? '1' : '0';
+      get('action').textContent = action + ' →';
+      get('placeholder').hidden = home;
+      get('placeholder').innerHTML = ended
         ? '<strong>Twin gestoppt</strong><span>Zum Wiederholen „Neustart“ wählen.</span>'
-        : icon(page) + '<strong>' + titles[page] + '</strong><span>' +
-          (home ? 'Kühlmittel · 4 Seiten' : 'Platzhalter · keine Maschinenwerte') + '</span>';
-      const keys = home ? ['', 'Übersicht', 'Parameter', available.checked ? 'Spülpistole' : '', 'Historie'] : [];
-      keys[8] = 'Zurück';
-      strip.hidden = ended;
-      strip.innerHTML = ended ? '' : Array.from({length: 8}, (_, i) => {
-        const n = i + 1;
-        const key = keys[n];
-        if (!key) return '<span class="px-unused" aria-hidden="true"></span>';
-        return '<button type="button" data-hs="' + n + '" ' +
-          (n === 1 ? 'aria-current="page" ' : '') +
-          (n === 8 ? 'aria-label="HS8 Zurück · ' + target + '" ' : '') +
-          '><small>HS' + n + '</small>' + icon(n) + '<span>' + key + '</span></button>';
-      }).join('');
-      actions(box, 'hint').textContent = ended
+        : icon(page) + '<strong>' + titles[page] + '</strong><span>Platzhalter · keine Maschinenwerte</span>';
+      const labels = home ? ['', 'Übersicht', 'Parameter', available.checked ? 'Spülpistole' : '', 'Historie'] : [];
+      if (!ended) labels[8] = 'Zurück';
+      horizontal.forEach((key, i) => {
+        const label = labels[i+1];
+        nameKey(key, label, label ? icon(i+1) : '', !!label);
+      });
+      if (home) horizontal[0].setAttribute('aria-current','page');
+      else horizontal[0].removeAttribute('aria-current');
+      if (home) {
+        nameKey(vs8, action, icon(1));
+        vs8.setAttribute('aria-pressed', String(suppressed));
+      } else {
+        nameKey(vs8, '');
+        vs8.removeAttribute('aria-pressed');
+      }
+      get('hint').textContent = ended
         ? (last === 3 ? '✓ Geschafft. ' : '') + 'HS8 in der Übersicht löst EXIT aus und beendet die lokale Simulation.'
         : !home ? 'HS8 öffnet hier die Übersicht. Der Twin läuft weiter.'
-        : !available.checked ? 'HS3 ist ausgeblendet. Aktiviere „Spülpistole verfügbar“, um die Taste einzublenden.'
+        : !available.checked ? 'HS3 ist ausgeblendet. Wählen Sie „Spülpistole verfügbar“, um die Taste einzublenden.'
         : last ? 'Zurück von „' + titles[last] + '“. HS8 beendet jetzt den Twin.'
-        : 'HS2, HS3 und HS4 öffnen Testseiten. HS8 beendet hier den Twin.';
+        : 'HS1 bis HS8 liegen unten, VS1 bis VS8 rechts. Graue Nummern markieren freie Plätze.';
     }
-    strip.addEventListener('click', event => {
+    get('strip').addEventListener('click', event => {
       const key = event.target.closest('button[data-hs]');
-      if (!key) return;
+      if (!key || key.disabled) return;
       const hs = Number(key.dataset.hs);
       if (hs === 8 && page !== 1) {
         last = page;
@@ -69,19 +122,26 @@
         if (page) last = 0;
       }
       draw();
-      if (event.detail === 0) (strip.querySelector('[data-hs="8"]') || reset).focus();
+      if (event.detail === 0) (page ? horizontal[7] : get('reset')).focus();
     });
+    vs8.onclick = () => {
+      suppressed = !suppressed;
+      draw();
+      get('hint').textContent = 'VS8 · SUPPRESS_COOLANT = ' + Number(suppressed) +
+        ' · Kühlmittel ' + (suppressed ? 'unterdrückt' : 'freigegeben') + '. Die Übersicht bleibt geöffnet.';
+    };
     available.onchange = draw;
-    reset.onclick = () => {
+    get('reset').onclick = () => {
       available.checked = true;
       page = 1;
       last = 0;
+      suppressed = false;
       draw();
     };
     draw();
   }
 
-  function twin(box) {
+  function feedback(box) {
     box.innerHTML = `
       <div class="px-options">
         <label><input type="checkbox" data-px="auto" checked> Rückmeldung nach 1 s</label>
@@ -99,7 +159,7 @@
       </div>
       <div class="px-hint" data-px="hint" role="status"></div>
       <div class="px-record"><span>Ablauf · letzte vier Ereignisse</span><ol data-px="log" reversed></ol></div>
-      <div class="px-task"><b>Übung</b> Deaktiviere die automatische Rückmeldung, fordere eine Änderung an und bestätige sie von Hand. Prüfe danach „Ausfall“.</div>`;
+      <div class="px-task"><b>Übung</b> Deaktivieren Sie die automatische Rückmeldung, fordern Sie eine Änderung an und bestätigen Sie sie von Hand. Prüfen Sie danach „Ausfall“.</div>`;
     const get = id => actions(box, id);
     const auto = get('auto');
     const log = get('log');
@@ -128,7 +188,7 @@
       auto.disabled = lost || waiting;
       get('hint').textContent = lost
         ? 'Keine aktuellen Daten. Der letzte Wert bleibt sichtbar. „Neustart“ lädt die Startwerte.'
-        : waiting ? 'Der Istwert bleibt ' + state(actual) + '. ' + (auto.checked ? 'Die Rückmeldung folgt nach einer Sekunde.' : 'Wähle „Bestätigen“, um die Rückmeldung zu simulieren.')
+        : waiting ? 'Der Istwert bleibt ' + state(actual) + '. ' + (auto.checked ? 'Die Rückmeldung folgt nach einer Sekunde.' : 'Wählen Sie „Bestätigen“, um die Rückmeldung zu simulieren.')
         : 'Arbeitsraumspülung · Rückmeldung ' + state(actual) + '. Kein Bedienwunsch offen.';
     }
     function confirm() {
@@ -175,11 +235,11 @@
   window.sioPraxis = (root, kind) => {
     const box = document.createElement('div');
     box.className = 'praxis';
-    const title = kind === 'softkeys' ? 'Kühlmittel · Navigation' : 'Arbeitsraumspülung';
+    const title = kind === 'softkeys' ? 'Kühlmittel · Softkeys' : 'Anforderung und Rückmeldung';
     box.innerHTML = '<div class="px-head"><strong>' + title + '</strong><span>Übung · Offline</span></div><div class="px-model"></div>';
     root.replaceChildren(box);
     const model = box.querySelector('.px-model');
     if (kind === 'softkeys') softkeys(model);
-    else twin(model);
+    else feedback(model);
   };
 })();
