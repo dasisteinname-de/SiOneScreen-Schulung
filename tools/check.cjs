@@ -43,10 +43,13 @@ async function checkPlayer(page) {
   await tp('flow').press('ArrowRight');
   assert.equal(await tp('value').textContent(), '75,50 l/min');
   assert.equal(await tp('numeric').textContent(), '75,50');
+  assert.equal(await tp('reading').textContent(), '75,50');
   assert.equal(await tp('bar').evaluate(el => el.style.width), '75.5%');
   await tp('position').click();
   assert.equal(await tp('position').textContent(), 'Unten');
   assert(await page.isVisible('[data-tp=lower].tp-on'));
+  assert.equal(await tp('lower-point').textContent(),'1');
+  assert.equal(await tp('upper-point').textContent(),'0');
   await page.waitForFunction(() => document.querySelector('[data-tp=trend]').points.length > 1);
   await tp('start').click();
   assert.equal(await tp('mode').textContent(), 'Entwurf');
@@ -92,6 +95,13 @@ async function checkSoftkeys(page) {
   await page.uncheck('[data-px=available]');
   assert(await page.isDisabled('[data-hs="3"]'));
   await page.check('[data-px=available]');
+  await page.check('[data-px=subdialog]');
+  await page.click('[data-hs="5"]');
+  assert.equal(await caption.textContent(),'Testdialog');
+  assert.match(await page.textContent('[data-hs="8"]'),/EXIT/);
+  await page.click('[data-hs="8"]');
+  assert.equal(await caption.textContent(),'Kühlmittel · Übersicht');
+  await page.uncheck('[data-px=subdialog]');
   for (const [key, title] of [[2,'Parameter'],[4,'Historie'],[3,'Spülpistole']]) {
     await page.click('[data-hs="' + key + '"]');
     assert.equal(await caption.textContent(), title);
@@ -153,10 +163,105 @@ async function checkTrend(page) {
   assert.equal(await page.inputValue('#tr-amp'),'3');
   assert.equal(await tr('v1').textContent(),'42,50');
 }
+async function checkSignals(page) {
+  const sg = id => page.locator('[data-sg="'+id+'"]');
+  await sg('example').click();
+  await page.waitForSelector('#zoom[open]');
+  assert.equal(await page.getAttribute('#large','src'),'assets/lokal.png');
+  await page.locator('#large').evaluate(image => image.decode());
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('#zoom', {state:'hidden'});
+  assert(await sg('temperature').isDisabled());
+  await sg('initial').fill('x');
+  await sg('create').click();
+  assert.match(await sg('hint').textContent(), /Nachkommastellen/);
+  await sg('initial').fill('21,5');
+  await sg('create').click();
+  assert(await sg('create').isDisabled());
+  await sg('source0').selectOption({index:1});
+  assert.equal(await sg('value0').textContent(),'21,50 °C');
+  assert.equal(await sg('value1').textContent(),'0,00 °C');
+  await sg('source1').selectOption({index:1});
+  await sg('wr').selectOption('2');
+  await sg('temperature').fill('37.2');
+  for(const field of ['value0','value1'])assert.equal(await sg(field).textContent(),'37,20 °C');
+  await page.click('.sg-script summary');
+  assert.match(await sg('script').textContent(),/VAL=21.5/);
+  assert.equal((await sg('script').textContent()).match(/LOCAL=TEMP/g).length,2);
+  await sg('wr').selectOption('3');
+  assert(await sg('temperature').isDisabled());
+  await sg('source1').selectOption({index:0});
+  assert.equal(await sg('value1').textContent(),'0,00 °C');
+  await sg('address').click();
+  await sg('flow').fill('52.5');
+  assert.equal(await sg('flowValue').textContent(),'52,50');
+  await sg('language').selectOption('EN');
+  assert.equal(await sg('caption').textContent(),'Flow');
+  assert.equal(await sg('flowValue').textContent(),'52.50');
+  await sg('db').click();
+  assert(await sg('commit').isDisabled());
+  const selection=page.locator('.sg-blocks input');
+  await selection.first().check();
+  await sg('commit').click();
+  assert.equal(await sg('preview').textContent(),'DEF DB_KUEHLUNG_FLOW = {TYP="R2", WR=4, VAR="DB_Kuehlung.Flow"}');
+  await selection.last().check();
+  await sg('commit').click();
+  const script=await sg('preview').textContent();
+  assert.match(script,/DB_Spindel.Temperature/);
+  assert.doesNotMatch(script,/Ready|VAL=/);
+  const [file]=await Promise.all([page.waitForEvent('download'),sg('csv').click()]);
+  assert.equal(file.suggestedFilename(),'SiOneScreen-Beispiel.csv');
+  const csvData=fs.readFileSync(await file.path(),'utf8');
+  assert.match(csvData,/Name;Type;Address/);
+  assert.match(csvData,/DB_KUEHLUNG_FLOW;Real;DB_Kuehlung.Flow/);
+  await sg('local').click();
+  await sg('reset').click();
+  assert.equal(await sg('value0').textContent(),'10,00 °C');
+  assert(await sg('create').isEnabled());
+}
+
+async function checkElements(page,visit) {
+  await visit('elemente/bmk');
+  const tip=page.locator('.el-drawing text[x="92"]');
+  assert.deepEqual(await tip.allTextContents(),['1','0']);
+  await page.check('[name=stage][value="2"]');
+  assert.deepEqual(await tip.allTextContents(),['?','?']);
+  await page.selectOption('[name=tip]','1');
+  assert.equal(await tip.count(),0);
+  await visit('elemente/field');
+  await page.selectOption('[name=radius]','1');
+  assert.equal(await page.locator('.el-input').evaluate(node=>node.style.borderRadius),'0px');
+  await page.selectOption('[name=border]','3');
+  assert.match(await page.textContent('.el-status'),/#ffbf6a/);
+  await page.check('[name=bound]');
+  assert(await page.isDisabled('.el-controls [name=value]'));
+  await visit('elemente/toggle');
+  await page.selectOption('[name=entry]','1');
+  assert.match(await page.textContent('.el-status'),/88009/);
+  await page.selectOption('[name=pos]','1');
+  assert.match(await page.textContent('.el-status'),/88010/);
+  await page.selectOption('[name=entry]','2');
+  await page.check('[name=caption]');
+  assert.equal(await page.textContent('.el-canvas .el-tag'),'Position');
+  assert.equal(await page.locator('.el-canvas svg[aria-label="Unten"]').count(),1);
+}
+
 async function checkProjectTree(page) {
   const find=name=>page.locator('[data-path="'+name+'"]');
   const nodes=page.locator('.sio-folders');
   assert(await page.evaluate(()=>['.sio-folders','.steps','.file-options','.quiz'].map(s=>document.querySelector(s).getBoundingClientRect().y).every((n,i,a)=>i===0||n>a[i-1])));
+  await find('Werkstatt/proj/werkstatt.com').click();
+  assert.match(await nodes.locator('.sf-info').textContent(),/Arbeitsdatei/);
+  assert.equal(await nodes.locator('[data-path$=".png"]').count(),2);
+  const path=nodes.locator('.sf-result');
+  for(const [index,target] of ['Archiv/proj/werkstatt.com','Kopie/werkstatt.com','Anlage/HMI/proj/werkstatt.com','Fehlt im Ziel'].entries()){
+    await nodes.locator('.sf-paths select').selectOption({index});
+    await nodes.locator('[data-action=compare]').click();
+    assert((await path.textContent()).includes(target));
+    await nodes.locator('[data-action=save]').click();
+    assert((await path.textContent()).includes('Werkstatt/proj/werkstatt.com'));
+  }
+  await nodes.locator('[data-tree=demo]').click();
   for(const [suffix,expected] of [['.com',5],['.txt',2],['.png',20]]) {
     assert.equal(await nodes.locator('[data-path$="'+suffix+'" i]').count(), expected);
   }
@@ -200,6 +305,7 @@ async function check(browser) {
     items: window.SioElements.items.map(p => p.id)
   }));
   assert.equal(new Set(paths.items).size, 18);
+  assert.equal(await page.textContent('.version'),'Stand 0.1.4');
   assert.deepEqual(paths.chapters.slice(2, 8), ['editor','twin','elemente','signale','rueckmeldung','softkeys']);
   assert.equal(paths.chapters.at(-1), 'diskussion');
   assert.equal(await page.locator('.chooser a').count(), paths.chapters.length - 1);
@@ -222,8 +328,13 @@ async function check(browser) {
   }
   await page.check('#unknown');
   assert.equal(await page.textContent('#flow'), '?');
+  assert.equal(await page.textContent('#reading'), '?');
   await page.click('#restore');
   assert.equal(await page.textContent('#flow'), '42,00');
+  assert.equal(await page.textContent('#reading'), '42,00');
+  await page.click('#down');
+  assert.equal(await page.textContent('#state1'),'0');
+  assert.equal(await page.textContent('#state2'),'1');
   await page.click('#present');
   await page.keyboard.press('ArrowRight');
   await page.waitForURL(/#\/einstieg$/);
@@ -237,6 +348,9 @@ async function check(browser) {
   await page.fill('#search', 'BMK LED');
   await page.click('#chapters a[href="#/elemente/bmk"]');
   await page.waitForSelector('.elab');
+  await checkElements(page,visit);
+  await visit('signale');
+  await checkSignals(page);
   await visit('editor');
   await page.click('#present');
   await page.keyboard.press('ArrowRight');
@@ -356,7 +470,7 @@ async function check(browser) {
   await page.waitForURL(/#\/softkeys$/);
   await page.waitForSelector('[data-vs="8"]');
   assert.deepEqual(errors, []);
-  console.log('OK · ' + paths.chapters.length + ' Kursseiten · 18 Elemente · 4 Breiten · Trend/CSV · Projektbaum · 3 Entwürfe und 3 Originale');
+  console.log('OK · ' + paths.chapters.length + ' Kursseiten · 18 Elemente · 4 Breiten · lokale Variable/DB · Trend/CSV · Zielordner und Projektbaum · 3 Entwürfe und 3 Originale');
 }
 (async () => {
   const browser = await chromium.launch({executablePath: process.env.CHROMIUM || undefined});

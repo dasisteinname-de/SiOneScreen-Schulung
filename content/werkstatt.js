@@ -8,10 +8,16 @@ window.sioWerkstatt = function(root) {
       <svg viewBox="0 0 432 405" role="img" aria-label="Spindel im Halbschnitt mit zwei Positionsmeldungen und Durchfluss">
         <image x="0" y="12" width="207" height="381" href="assets/spindel.svg"/>
         <g fill="none" stroke="#90abba" stroke-width="1.7" stroke-linejoin="round">
-          <path d="M142 77H233M135 213H192V180H233M131 300H199V321H233"/>
+          <path d="M142 77H233M135 213L201 180H233M131 300L202 321H233"/>
         </g>
-        <g stroke="#10222c" stroke-width="2" fill="#c6dae3">
-          <circle cx="142" cy="77" r="5"/><circle cx="135" cy="213" r="5"/><circle cx="131" cy="300" r="5"/>
+        <g stroke="#10222c" stroke-width="2">
+          <circle id="tip1" cx="142" cy="77" r="14"/><circle id="tip2" cx="135" cy="213" r="14"/>
+          <circle cx="131" cy="300" r="5" fill="#c6dae3"/>
+          <rect x="64" y="285" width="62" height="30" fill="#10222c" rx="3" stroke="#4cd7c2"/>
+        </g>
+        <g font-size="17" font-weight="bold" fill="#081d28" text-anchor="middle">
+          <text id="state1" x="142" y="83"></text><text id="state2" x="135" y="219"></text>
+          <text id="reading" x="95" y="306" fill="#eafcfc" font-size="15"></text>
         </g>
         <g fill="#203946" stroke="#516e80" stroke-width="1.3">
           <rect x="233" y="46" width="186" height="62" rx="4"/><rect x="233" y="149" width="186" height="62" rx="4"/><rect x="233" y="280" width="186" height="82" rx="4"/>
@@ -48,6 +54,7 @@ window.sioWerkstatt = function(root) {
     const label=value===null?'?':value.toFixed(2).replace('.',',');
     q('measure').value=label;
     q('flow').textContent=label;
+    q('reading').textContent=label;
     q('bar').style.width=(value||0)+'%';
     q('bar').style.background=value>=90?'#ff8b89':value>=70?'#ffc775':'#63e6d3';
     q('range').textContent=value===null?'Kein Wert':value>=90?'Ab 90 · rot':value>=70?'Ab 70 · orange':'Unter 70';
@@ -58,6 +65,8 @@ window.sioWerkstatt = function(root) {
   }
   function position(n){
     for(let i=1;i<=2;i++){
+      q('state'+i).textContent=n===i?'1':'0';
+      q('tip'+i).setAttribute('fill',n===i?'#62efce':'#a2b9c9');
       q('led'+i).setAttribute('stroke',n===i?'#62efce':'#7994a6');
       q('led'+i).setAttribute('stroke-width',n===i?6:1.6);
       q(i===1?'up':'down').setAttribute('aria-pressed',String(n===i));

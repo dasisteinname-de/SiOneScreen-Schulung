@@ -24,7 +24,7 @@ p{color:#bdd1dc;margin:10px 0;min-height:44px}footer{border-top:1px solid #30455
 <div class="sio-bar">
   <div class="sio-bar-inner">
     <a class="sio-return" lang="de" href="../index.html#/diskussion">Zurück zur Diskussion</a>
-    <span>Konzept · kein Serienstand</span>
+    <span>BMK · Linienführung in 0.1.4</span>
     <a class="sio-language" href="../archiv/SiOneScreen-BMK-Leaders.html?lang=ru" title="Russisches Original im Archiv öffnen">Original (RU)</a>
   </div>
 </div>
@@ -51,7 +51,7 @@ p{color:#bdd1dc;margin:10px 0;min-height:44px}footer{border-top:1px solid #30455
 </main>
 <script>
 const $=s=>document.querySelector(s), rev=$('#reverse'), drawing=$('#drawing'), axes=[90,250];
-let mode='classic', bends=[348,244], select=-1, drag=null;
+let mode='angle', bends=[348,244], select=-1, drag=null;
 function routes(i) {
   let y=axes[i], ty=(i===Number(rev.checked))?146:194;
   let x=mode==='manual'?bends[i]:294;
@@ -101,7 +101,7 @@ function render(){
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;render()});
 rev.onchange=render;
 $('#bypass').onclick=()=>{mode='manual';bends=[104,244];render()};
-$('#reset').onclick=()=>{mode='classic';select=-1;rev.checked=true;bends=[348,244];render()};
+$('#reset').onclick=()=>{mode='angle';select=-1;rev.checked=true;bends=[348,244];render()};
 const svg=$('svg');
 function move(i,x){bends[i]=Math.max(28,Math.min(396,Math.round(x/2)*2));render()}
 svg.onpointerdown=e=>{

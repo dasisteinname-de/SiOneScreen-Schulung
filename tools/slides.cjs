@@ -14,14 +14,14 @@ const texts = [
     ['Twin Player starten', 'Oben rechts „Twin Player“ anklicken oder im Editor F5 drücken. In der Simulation den Regler ziehen und die Kurve beobachten.'],
     ['Zum Entwurf zurückkehren', 'Im Bild läuft der Twin. Oben rechts auf „Stopp“ klicken oder erneut F5 drücken.']
   ]],
-  ['02', 'Editor', 'Woher kommt der Messwert?', 'assets/text-id.png', '#/signale', 'Signal und Sprache testen', [
-    ['VAR · Signalquelle', 'MEASURE zeigt den Durchfluss aus DEMO_ONLY.Flow. Verschieben Sie den Regler und lesen Sie den Wert ab.'],
-    ['ST · Kurztext', 'Die Text-ID $88007 liefert die Beschriftung. Beim Umschalten auf EN wird aus „Durchfluss“ das Wort „Flow“.'],
-    ['UT · Einheit', 'Der Wert bleibt gleich. Die Einheit l/min steht rechts daneben.']
+  ['02', 'Interface Editor', 'Wie verbinden Sie zwei Felder ohne PLC?', 'signals', '#/signale', 'Lokale Variable anlegen', [
+    ['Variable anlegen', 'Unter „Signale“ den Interface Editor öffnen. TEMP als lokale Variable mit Typ R2 und Startwert 21,5 anlegen.'],
+    ['Beide Felder zuordnen', 'Für jedes Feld @TEMP als Quelle wählen. WR 2 erlaubt die Eingabe, WR 1 und WR 3 erlauben nur Lesen.'],
+    ['Im Twin prüfen', 'Im ersten Feld 37,2 eingeben. Die zweite Anzeige folgt. Diese lokale Zuordnung gilt für Editor und Twin.']
   ]],
   ['03', 'Bibliothek', 'Was melden die beiden Sensoren?', 'elemente', '#/elemente/bmk', 'Alle 18 Elemente öffnen', [
-    ['Position wechseln', 'Beide BMK-Karten lesen dieselbe Quelle. Bei 1 ist „Oben“ aktiv, bei 2 ist es „Unten“.'],
-    ['Signal fehlt', 'Wählen Sie „Unbekannt“. Ein Fragezeichen signalisiert, dass sich die Position gerade nicht bestimmen lässt.']
+    ['Position wechseln', 'Bei 1 ist „Oben“ aktiv, bei 2 „Unten“. Vergleichen Sie die LED der Karte mit dem Zustand am Messpunkt.'],
+    ['Signal fehlt', 'Wählen Sie „Unbekannt“. Beide Messpunkte zeigen ein Fragezeichen. Mit „Nur Punkt“ entfällt die Anzeige am Sensor.']
   ]],
   ['04', 'Anforderung und Rückmeldung', 'Ist die Spülung schon eingeschaltet?', 'feedback', '#/rueckmeldung', 'Rückmeldung simulieren', [
     ['Anfordern', 'Schalten Sie die automatische Rückmeldung aus und wählen Sie „Ein anfordern“.'],
@@ -38,15 +38,15 @@ const texts = [
     ['Y2 · Vergleichskanal', 'Das orange Testsignal läuft weiter. Die Aufzeichnung war also aktiv.'],
     ['Messreihe sichern', 'Für eine ruhige Ansicht „Bild halten“ wählen. Vor dem Schließen über „CSV speichern…“ beide Kanäle sichern.']
   ]],
-  ['07', 'Speichern und Export', 'Welche Dateien braucht die Kühlmittel-Demo?', 'folders', '#/export', 'Projektbaum erkunden', [
-    ['proj · 5 COM-Dateien', 'Starten Sie mit dmg_kuehlmittel.com. Drei Unterseiten und KONFIG.COM ergänzen die Übersicht.'],
-    ['lng · 2 Textdateien', 'Die deutsche und englische Textliste stellen die Übersetzungen zu den IDs bereit.'],
-    ['ico · 20 Bilder', 'Für die Demo liegen die PNG-Dateien unter ico1280. Der Export in einen neuen Ordner umfasst insgesamt 27 Dateien.']
+  ['07', 'Speichern und Export', 'Wo landen die Änderungen an der Werkstatt?', 'folders', '#/export', 'Pfad im Projektbaum prüfen', [
+    ['Speichern', 'Eine Arbeitskopie anlegen und werkstatt.com öffnen. Strg + S speichert Änderungen am selben Ort.'],
+    ['Vergleichen', '„Zielordner“ wählt den Vergleichsordner. Die geöffnete Arbeitskopie behält ihren Pfad.'],
+    ['Exportieren', 'Ein neues Paket mit proj und den benötigten Dateien in lng und ico erstellen. Vorher die Dateiliste prüfen.']
   ]],
-  ['08', 'Diskussion · Entwurf', 'Wo lässt sich die Temperatur sicher ablesen?', 'dual', 'diskussion/doppelanzeige.html', 'BMK-Entwurf vergleichen', [
+  ['08', 'Diskussion · BMK LED', 'Wo lässt sich die Temperatur sicher ablesen?', 'dual', 'diskussion/doppelanzeige.html', 'Doppelanzeige ausprobieren', [
     ['Aufgabe', 'Welche Temperatur hat der Motor? Finden Sie den Wert zuerst auf der BMK-Karte und dann direkt an der Spindel.'],
     ['Doppelte Anzeige', 'Blenden Sie die Werte am Messpunkt aus und wieder ein. Wo hilft die zusätzliche Zahl? Wo verdeckt sie die Zeichnung?'],
-    ['Weitere Entwürfe', '<a href="'+site+'diskussion/linien.html">Linienführung</a>　 <a href="'+site+'diskussion/stile.html">Farbstile</a>']
+    ['Weitere Modelle', '<a href="'+site+'diskussion/linien.html">Linienführung</a>　 <a href="'+site+'diskussion/stile.html">Farbstile</a>']
   ]]
 ];
 
@@ -65,6 +65,13 @@ async function render(browser) {
   }
   await page.goto(site);
   await grab('front','#lab');
+  await page.goto(site+'#/signale');
+  await page.click('[data-sg=create]');
+  for (const id of ['source0','source1','wr']) {
+    await page.selectOption('[data-sg='+id+']',{index:1});
+  }
+  await page.fill('[data-sg=temperature]','37.2');
+  await grab('signals','.sg');
   await page.goto(site+'#/elemente/bmk');
   await grab('elemente','.el-demo');
   await page.goto(site+'#/rueckmeldung');
@@ -77,6 +84,8 @@ async function render(browser) {
   await page.goto(site+'#/trend');
   await grab('trend','.trend-lab');
   await page.goto(site+'#/export');
+  await page.click('[data-path="Werkstatt/proj/werkstatt.com"]');
+  await page.click('[data-action=save]');
   await grab('folders','.sio-folders');
   await page.goto(site+'diskussion/doppelanzeige.html');
   await grab('dual','.scene');
@@ -126,7 +135,7 @@ async function render(browser) {
     .cover figure img{max-height:559px;border:1px solid #426070;border-radius:12px}
     .cover .open{background:#56e0c8;color:#0a1922}
   </style></head><body>
-    <section class="cover">${header('00','Lernwerkstatt · Version 0.1.3')}
+    <section class="cover">${header('00','Lernwerkstatt · Version 0.1.4')}
     <main><div><b class="eyebrow">SINUMERIK</b><h1>Easy Screen<br><span>für den Service</span></h1>
     <p>Im Twin Player eine Maske testen, Signale prüfen und Softkeys bedienen. Alle Übungen laufen mit lokalen Testdaten.</p></div>
     <figure><img src="${pics.front}"></figure></main>${footer('','Lernwerkstatt starten')}</section>

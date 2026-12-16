@@ -103,7 +103,7 @@ aside .spread{flex-wrap:wrap}
 <div class="sio-bar">
   <div class="sio-bar-inner">
     <a class="sio-return" lang="de" href="../index.html#/diskussion">Zurück zur Diskussion</a>
-    <span>Konzept · kein Serienstand</span>
+    <span>Maskenstil in 0.1.4 · Profile als Entwurf</span>
     <a class="sio-language" href="../archiv/SiOneScreen-Styles.html?lang=ru" title="Russisches Original im Archiv öffnen">Original (RU)</a>
   </div>
 </div>
@@ -321,7 +321,7 @@ function showPage(n){
   $('l'+i).textContent=m[i+2][0];el.value=inputs[n][i];$('u'+i).textContent=m[i+2][2];
  });
  for(let b of $('masks').children)buttonState(b,+b.dataset.page===n);
- $('explain').textContent=(n===2?'Das Testprofil hat Zugriff auf den Servicebereich. ':'Wechseln Sie den Stil oder die Seite. Ihre Eingaben bleiben erhalten. ')+'Die abgerundeten Ecken sind ein Entwurf. Die Darstellung am HMI steht noch aus.';
+ $('explain').textContent=(n===2?'Das Testprofil hat Zugriff auf den Servicebereich. ':'Wechseln Sie den Stil oder die Seite. Ihre Eingaben bleiben erhalten. ')+'Im Editor 0.1.4 gilt der Maskenstil für das Projekt. Die Anmeldung ist hier simuliert. Prüfen Sie die Darstellung separat am HMI.';
 }
 function login(id){
  current=id;$('who').value=id;profile=read(id);

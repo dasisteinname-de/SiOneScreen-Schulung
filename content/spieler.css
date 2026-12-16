@@ -29,12 +29,19 @@
 .tp-pos button{display:block;width:100%;margin-top:5px;border:1px solid #9aaeb8;font-size:14px;opacity:1}
 .tp-playing .tp-pos button{border-color:var(--teal);box-shadow:inset 0 -2px var(--teal)}
 .tp-sensor,.tp-output{background:#1b3947;color:#fff;font-size:14px;padding:10px}
-.tp-sensor+.tp-sensor{margin-top:7px}
-.tp-sensor:after{content:"";width:20px;height:20px;border-radius:50%;border:2px solid #90acbc;flex:none}
+.tp-strip{display:flex;align-items:center}
+.tp-strip+.tp-strip{margin-top:7px}
+.tp-strip::before{content:"";order:1;width:8%;height:2px;background:#486573}
+.tp-strip b{order:2;display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:#a5bcca;color:#0b2836;font-size:13px;font-variant-numeric:tabular-nums}
+.tp-strip .tp-on+b{background:#5ae1b8;border:1px solid #14735b}
+.tp-strip .tp-sensor,.tp-strip .tp-output{flex:1}
+.tp-double{margin:0 15px 11px}
+.tp-double b{border-radius:3px;height:auto;width:auto;padding:5px 9px;background:#102634;color:#6be9cd;font-size:16px}
+.tp-sensor:after{content:"";box-sizing:border-box;width:22px;height:22px;border-radius:50%;border:2px solid #90acbc;flex:none}
 .tp-sensor.tp-on:after{border:6px solid #5ae1b8}
 .tp-gauge{height:20px;background:#cad9e2;margin:13px 15px 5px}
 .tp-gauge div{height:100%}
-.tp-output{margin:0 15px 11px;padding:7px 10px}
+.tp-output{padding:7px 10px}
 .tp-output span{color:#6be9cd;min-width:32%;border:1px solid #55d5b9;padding:3px 7px;text-align:right;font-size:16px;font-variant-numeric:tabular-nums}
 .tp-hs,.tp-vs{display:grid;color:#556c7e;font-size:13px}
 .tp-vs{grid-template-rows:repeat(8,1fr)}
@@ -59,6 +66,6 @@
   .tp-measure{padding:7px 9px 0;gap:2px}.tp-measure output{padding:5px 6px}
   .tp-pos{gap:4%;padding:7px}.tp-sensor{padding:6px;gap:4px}
   .tp-gauge{margin:8px 10px 2px;height:14px}.tp-scale{font-size:11px;padding:0 10px 5px}
-  .tp-output{padding:4px 6px;margin:0 10px 8px}
+  .tp-output{padding:4px 6px}.tp-double{margin:0 10px 8px}.tp-output span,.tp-double b{font-size:13px;padding:4px 5px}
 }
 @media print{.tp-original{display:none}.tp-frame{break-inside:avoid}}

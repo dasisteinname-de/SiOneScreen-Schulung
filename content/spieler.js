@@ -1,4 +1,4 @@
-/* Werkstatt 0.1.3. Die Startwerte gehören nur zum lokalen Browsermodell. */
+/* Werkstatt 0.1.4. Die Startwerte gehören nur zum lokalen Browsermodell. */
 'use strict';
 window.sioSpieler = (root, showImage) => {
   function slots(side) {
@@ -45,8 +45,8 @@ window.sioSpieler = (root, showImage) => {
               <h3>03　Position und Rückmeldung</h3>
               <div class="tp-pos">
                 <div>
-                  <div class="tp-sensor" data-tp="upper"><span>Magazin oben</span></div>
-                  <div class="tp-sensor" data-tp="lower"><span>Magazin unten</span></div>
+                  <div class="tp-strip"><div class="tp-sensor" data-tp="upper"><span>Magazin oben</span></div><b data-tp="upper-point"></b></div>
+                  <div class="tp-strip"><div class="tp-sensor" data-tp="lower"><span>Magazin unten</span></div><b data-tp="lower-point"></b></div>
                 </div>
                 <div>Position<button data-tp="position" title="Position wechseln" disabled></button></div>
               </div>
@@ -55,7 +55,7 @@ window.sioSpieler = (root, showImage) => {
               <h3>04　Anzeige und Grenzwerte</h3>
               <div class="tp-gauge"><div data-tp="bar"></div></div>
               <div class="tp-scale"><span>0 – 70</span><span>70 – 90</span><span>90 – 100</span></div>
-              <div class="tp-output">FLOW_01 <span data-tp="numeric"></span></div>
+              <div class="tp-strip tp-double"><div class="tp-output">FLOW_01 <span data-tp="numeric"></span></div><b data-tp="reading"></b></div>
             </section>
           </div>
           <div class="tp-vs" aria-label="Vertikale Softkeys, alle frei">${slots('VS')}</div>
@@ -75,6 +75,7 @@ window.sioSpieler = (root, showImage) => {
     const n = Number(slider.value);
     el('value').value = number() + ' l/min';
     el('numeric').textContent = number();
+    el('reading').textContent = number();
     el('bar').style.width = n + '%';
     el('bar').style.background = n >= 90 ? '#bf392e' : n >= 70 ? '#cd7909' : '#00847d';
     slider.setAttribute('aria-valuetext', number() + ' Liter pro Minute');
@@ -84,6 +85,8 @@ window.sioSpieler = (root, showImage) => {
     el('position').textContent = top ? 'Oben' : 'Unten';
     el('upper').classList.toggle('tp-on', top);
     el('lower').classList.toggle('tp-on', !top);
+    el('upper-point').textContent = top?'1':'0';
+    el('lower-point').textContent = top?'0':'1';
   }
   function plot() {
     if (running) samples.push(Number(slider.value));
@@ -103,7 +106,7 @@ window.sioSpieler = (root, showImage) => {
     el('tab').textContent = active ? 'Ablauf' : 'Skript';
     el('status').textContent = active
       ? 'Simulation läuft. Bewegen Sie den Regler oder wechseln Sie die Position.'
-      : initial ? 'Starten Sie oben rechts mit „Twin Player“.' : 'Simulation beendet. Die Maske steht wieder im Entwurf.';
+      : initial ? 'Starten Sie oben rechts mit „Twin Player“.' : 'Simulation beendet. Im Editor öffnet sich links wieder der vorherige Reiter.';
     el('photo').textContent = 'Originalansicht im Editor öffnen · ' + el('mode').textContent;
     el('chart').textContent = initial ? 'Start mit „Twin Player“' : 'Aufnahme gestoppt';
     for (const item of [slider, el('position'), el('exit')]) item.disabled = !active;

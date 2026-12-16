@@ -41,3 +41,15 @@
   .sf-info h3{font-size:19px}
 }
 @media print{.sf-tree{max-height:none;overflow:visible}.sf-tree li>button,.sf-info{break-inside:avoid}.sf-switch button[aria-pressed=false]{display:none}}
+.sf-paths{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;padding:20px;background:#e4f5f4;color:var(--ink);font-size:14px}
+.sf-paths label,.sf-file{display:grid;align-content:space-between;font-weight:600;gap:5px;min-width:0}
+.sf-paths code{font:14px/1.5 Consolas,monospace;color:var(--teal-ink);padding:8px 0;overflow-wrap:anywhere}
+.sf-paths select,.sf-paths button{border:1px solid var(--teal);color:var(--teal-ink);background:white;border-radius:6px;padding:8px;min-width:0;max-width:100%}
+.sf-paths button{font-weight:600;padding:8px 14px}
+.sf-paths button:hover{background:var(--teal-deep);color:var(--on-teal)}
+.sf-commands{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sf-result{overflow-wrap:anywhere;align-self:center}
+@container(max-width:680px){
+  .sf-paths{grid-template-columns:1fr;padding:15px;gap:10px}
+  .sf-paths button{padding:9px;flex:auto}
+}

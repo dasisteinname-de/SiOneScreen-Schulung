@@ -1,5 +1,5 @@
-/* Die Dateiliste entspricht dem unveränderten Export der Kühlmittel-Demo 0.1.3.
-   Der zweite Baum ist ein Strukturvorschlag. Die Übung greift auf keine Dateien zu. */
+/* Die Dateiliste entspricht dem unveränderten Export der Kühlmittel-Demo 0.1.4.
+   Der dritte Baum ist ein Strukturvorschlag. Die Übung greift auf keine Dateien zu. */
 (() => {
   'use strict';
   const file = (name, title, text, tip) => ({name, title, text, tip, count:1});
@@ -21,6 +21,49 @@
       'Suchen Sie dieselbe ID in beiden Dateien.', ['deu','eng'].map((lang,i) => file('easysh_'+lang+'.txt',
         i ? 'Englische Texte' : 'Deutsche Texte', 'Diese Datei enthält die Texte für die Maskensprache '+(i?'EN.':'DE.'),
         'Wählen Sie die Maskensprache neben der Auflösung. Die Flaggen oben rechts ändern die Sprache des Editors.')));
+  }
+  const workshop=folder('Werkstatt','Arbeitskopie der Werkstatt',
+    'Dieses Beispiel zeigt die Kopie in einem eigenen Ordner mit der Hauptdatei unter proj.',
+    'Wählen Sie werkstatt.com. Wechseln Sie dann unten den Zielordner und testen Sie beide Aktionen.', [
+      folder('proj','Maske','Hier liegt die geöffnete Arbeitsdatei.',
+        'Auch ein flacher Ordner mit der COM-Datei direkt neben lng und ico ist möglich.', [
+        file('werkstatt.com','Geöffnete Arbeitsdatei',
+          'Strg + S speichert Ihre Änderungen in dieser Datei. Der Zielordner bleibt beim Speichern unberührt.',
+          'Öffnen Sie die COM-Datei über „Öffnen“ im Editor. Windows kann sie bei einem Doppelklick als Programm behandeln.')
+      ]),
+      languages(),
+      folder('ico','Bilder der Übung','Die Bildauswahl zeigt verfügbare Projektbilder.',
+        'Im Export erscheinen die von der Maske verwendeten Bilder.', [
+        folder('ico1280','Symbole','Zwei Übungssymbole für die Auswahlliste.',
+          'Ordnen Sie den Werten 0 und 1 je ein Bild zu.', ['off','on'].map((state,i)=>
+            file('icon_indicator_'+state+'.png',i?'Eingeschaltet':'Ausgeschaltet','Dieses Bild können Sie dem Wert '+i+' zuordnen.',
+              'Unter „Einträge bearbeiten“ die Zeile auswählen und „Bild …“ anklicken.')))
+      ])
+    ]);
+  // Der Benutzer probiert nur Pfade aus. Keine Dateizugriffe im Browser.
+  function pathExercise(node) {
+    node.innerHTML = `
+      <div class="sf-file"><b>Geöffnete Arbeitskopie</b><code>Werkstatt/proj/werkstatt.com</code></div>
+      <label>Zielordner<select>
+        <option value="Archiv/proj/werkstatt.com">Archiv/ · mit proj</option>
+        <option value="Kopie/werkstatt.com">Kopie/ · flache Ablage</option>
+        <option value="Anlage/HMI/proj/werkstatt.com">Anlage/ · mit HMI/proj</option>
+        <option value="">Leer/ · ohne Maske</option>
+      </select></label>
+      <div class="sf-commands"><button type="button" data-action="save">Speichern</button>
+        <button type="button" data-action="compare">Vergleichen</button></div>
+      <div class="sf-result" role="status"></div>`;
+    const select=node.querySelector('select');
+    const status=node.querySelector('[role=status]');
+    select.onchange=() => status.textContent='Wählen Sie eine Aktion. Diese Übung verwendet nur Beispielpfade.';
+    node.querySelector('[data-action=save]').onclick=() => {
+      status.textContent='Speichern → Werkstatt/proj/werkstatt.com · Die Arbeitskopie behält ihren Pfad.';
+    };
+    node.querySelector('[data-action=compare]').onclick=() => {
+      status.textContent=select.value ? 'Vergleichen → '+select.value+' · Der Vergleich liest die Datei und meldet Abweichungen.'
+        : 'Fehlt im Ziel · Der Ordner Leer/ enthält keine Maske. Prüfen Sie den Zielordner oder erstellen Sie ein neues Exportpaket.';
+    };
+    select.onchange();
   }
   const mainName = 'dmg_kuehlmittel.com';
   const demo = folder('dmg_kuehlmittel_hmi', 'Das exportierte Paket',
@@ -46,15 +89,15 @@
     ]);
   const concept = folder('DMU75', 'Vorschlag für eine Projektablage',
     'Project enthält im Konzept die Arbeitsdaten des Editors. HMI bündelt die Dateien für die Bedienoberfläche.',
-    'SiOneScreen 0.1.3 erzeugt diese zusätzliche Projektstruktur noch nicht.', [
+    'Dieser Entwurf ist keine Vorgabe für Speichern oder Vergleichen.', [
       folder('Project', 'Arbeitsdaten des Editors', 'Hier könnten Projektangaben, Stile und Bausteine zentral gepflegt werden.',
         'Diese JSON-Dateien gehören im Vorschlag zur Bearbeitung am PC.', [
           file('project.json','Projektbeschreibung','Könnte Angaben zum Projekt und zu den zugehörigen Masken bündeln.'),
-          file('styles.json','Stile','Könnte gemeinsame Farbpaletten und Darstellungsvorgaben enthalten.'),
+          file('styles.json','Stile','Der Vorschlag sieht hier Stilvorgaben vor. Aktuell speichert der Editor den Maskenstil als Kommentar in der Hauptdatei.'),
           file('components.json','Bausteine','Könnte wiederverwendbare Elemente und ihre Eigenschaften beschreiben.')
         ]),
       folder('HMI', 'Bedienoberfläche', 'HMI steht für Human Machine Interface. Hier wären die Dateien für SINUMERIK Operate zusammengefasst.',
-        'In Version 0.1.3 liegen proj, lng und ico direkt im Paketordner.', [
+        'In Version 0.1.4 liegen proj, lng und ico direkt im Paketordner.', [
           folder('proj', 'Skripte der Bedienoberfläche', 'Der Vorschlag gruppiert Masken nach Maschinenbereichen.',
             'Die Dateien illustrieren eine mögliche Aufteilung.', [
               file(mainName,'Kühlmittel','Vorgesehene Maske für die Kühlmittelversorgung.'),
@@ -79,29 +122,35 @@
     box.setAttribute('aria-label','Ordner und Dateien erkunden');
     box.innerHTML = `
       <div class="sf-switch" role="group" aria-label="Ordnerstruktur auswählen">
-        <button type="button" data-tree="demo">Kühlmittel · 0.1.3</button>
+        <button type="button" data-tree="workshop">Werkstatt · Arbeitskopie</button>
+        <button type="button" data-tree="demo">Kühlmittel · Export</button>
         <button type="button" data-tree="concept">DMU75 · Konzept</button>
       </div>
       <div class="sf-heading"><strong></strong><span></span></div>
       <div class="sf-columns">
         <div class="sf-tree"></div>
         <div class="sf-info" role="status" aria-atomic="true"></div>
-      </div>`;
+      </div>
+      <div class="sf-paths"></div>`;
     root.appendChild(box);
+    const paths = box.querySelector('.sf-paths');
+    pathExercise(paths);
     const tree = box.querySelector('.sf-tree');
     const info = box.querySelector('.sf-info');
     function show(item, path, button, idea) {
       tree.querySelector('[aria-current]')?.removeAttribute('aria-current');
       button.setAttribute('aria-current','true');
-      info.innerHTML = '<div class="sf-kind">'+(idea?'Konzept · kein Export von 0.1.3':item.children?'Ordner':'Datei')+'</div>'+
+      info.innerHTML = '<div class="sf-kind">'+(idea?'Konzept · kein Export von 0.1.4':item.children?'Ordner':'Datei')+'</div>'+
         '<h3>'+item.title+'</h3><code>'+path+'</code><p>'+item.text+'</p>'+
         (item.tip ? '<p class="sf-tip">'+item.tip+'</p>' : '');
     }
     function load(mode) {
       const idea = mode === 'concept';
+      const rootNode = {concept, demo, workshop}[mode];
+      paths.hidden = mode !== 'workshop';
       box.dataset.mode = mode;
       box.querySelectorAll('[data-tree]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tree===mode)));
-      box.querySelector('.sf-heading strong').textContent = idea ? 'Konzept · kein Export von 0.1.3' : 'Kühlmittel · '+demo.count+' Dateien';
+      box.querySelector('.sf-heading strong').textContent = idea ? 'Konzept · kein Export von 0.1.4' : (mode==='demo'?'Kühlmittel':'Werkstatt')+' · '+rootNode.count+' Dateien';
       box.querySelector('.sf-heading span').textContent = 'Ordner oder Datei auswählen';
       tree.replaceChildren();
       function add(item, parent, base) {
@@ -131,10 +180,10 @@
       }
       const top = document.createElement('ul');
       tree.appendChild(top);
-      add(idea ? concept : demo, top, '');
+      add(rootNode, top, '');
       tree.scrollTop = 0;
     }
     box.querySelectorAll('[data-tree]').forEach(b=>b.onclick=()=>load(b.dataset.tree));
-    load('demo');
+    load('workshop');
   };
 })();

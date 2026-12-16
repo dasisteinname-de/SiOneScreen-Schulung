@@ -6,19 +6,19 @@
     ['label','Text','ST Kurztext Text-ID Übersetzung AL FS Schrift Ausrichtung Beschriftung',
       'Wechseln Sie die Maskensprache. Die gleiche Text-ID liefert zwei Beschriftungen.',
       'Text auf die Seite ziehen. Unter „Kurztext oder Text-ID · ST“ die Suche „$ID …“ öffnen. In der Werkstatt $88007 wählen und die Vorschau für DE und EN prüfen.',
-      'Die Auswahl neben der Auflösung wechselt die Maskensprache. Die Flaggen oben rechts ändern die Sprache des Editors. Ein fest eingetippter Text bleibt in beiden Maskensprachen gleich.'],
-    ['field','Eingabefeld','EditField VAR VAL WR MIN MAX Adresse ST UT Einheit lesen schreiben',
-      'Testen Sie einen lokalen Wert zwischen 0 und 100. Wechseln Sie dann zur lesenden Signalbindung.',
-      'In der Werkstatt ein Eingabefeld einfügen. Bei VAR über „…“ das Signal DEMO_ONLY.Flow wählen. Den vollständigen Pfad prüfen und die Bindung ohne VAL übernehmen. Unter UT die Einheit l/min eintragen.',
-      'Beim Verbinden stellt der Editor zunächst Lesen ein. Der alte Startwert VAL entfällt. Bei Bestandsmasken immer prüfen, ob VAL beim Öffnen in die gebundene Variable geschrieben werden könnte.'],
-    ['toggle','Auswahlfeld','TGL Wert Zuordnung Schlüssel Auswahl Umschalten Eingabe',
-      'Wählen Sie eine Position und lesen Sie den dazugehörigen Zahlenwert ab.',
-      'Unter „Auswahlliste · TGL“ auf „Einträge bearbeiten“ klicken. Den Werten 1 und 2 die Texte „Oben“ und „Unten“ zuordnen. In einem lokalen Feld VAL auf 1 setzen und mit F5 prüfen.',
-      'Jeder Schlüssel muss eindeutig sein. Ein Übersetzungstext kann sich ändern, der zugehörige Zahlenwert bleibt gleich.'],
+      'Die Auswahl neben der Auflösung wechselt die Maskensprache. Die Flaggen oben rechts ändern die Sprache des Editors. Ein fester Text bleibt in beiden Sprachen gleich. Für einen alleinstehenden Kurztext wählen Sie unter „Sichtbarkeit“ zwischen sichtbar und unsichtbar.'],
+    ['field','Eingabefeld','EditField VAR VAL WR MIN MAX Adresse ST UT Einheit lesen schreiben Rahmen Rahmenfarbe Eckenradius Auto',
+      'Geben Sie einen Wert ein und schalten Sie dann auf Lesen. Vergleichen Sie einen eckigen Rahmen mit der Vorgabe aus dem Maskenstil.',
+      'In der Werkstatt bei „Signalquelle“ über „…“ das Signal DEMO_ONLY.Flow wählen. Den Pfad prüfen und die Bindung ohne VAL übernehmen. Einheiten wie l/min unter UT eintragen. Im Menü „… → Maskenstil …“ den Rahmen und den Radius vorgeben.',
+      'Bei einer neuen externen Bindung wechselt das Feld auf Lesen und VAL entfällt. Beim Öffnen könnte ein vorhandener Startwert auf die Adresse geschrieben werden. „Auto“ übernimmt die Rahmenvorgaben. Der Eckenradius 0 ergibt rechte Winkel. Den Rahmen in Operate gesondert prüfen.'],
+    ['toggle','Auswahlfeld','TGL Wert Zuordnung Schlüssel Auswahl Umschalten Eingabe Text-ID Bild WR',
+      'Wechseln Sie die Position und die Art des Eintrags. Beobachten Sie den Schlüssel und die Beschriftung „Position“.',
+      'Unter „Auswahlliste · TGL“ auf „Einträge bearbeiten“ klicken. In der Zeile für Wert 1 den Text „Oben“ eingeben oder über „Text-ID …“ die ID $88009 wählen. Bei Wert 2 passt $88010. Für ein Bild die Zeile auswählen und „Bild …“ anklicken. Mit „Übernehmen“ bestätigen.',
+      'Pro Zeile wählen Sie Text, eine Text-ID oder ein Bild. „Mit Kurztext“ ergänzt eine feste Beschriftung für das ganze Feld. Für lokale Eingabe genügt WR 2. WR 1 und WR 3 sind nur zum Lesen. Bei WR 3 markiert der Twin den Fokus gestrichelt.'],
     ['button','Taste','Button Aktion clicked Seitennavigation Zielseite Eigene Logik LM',
       'Öffnen Sie die Detailseite mit der Taste und testen Sie den Rückweg.',
       'Eine zweite Seite anlegen. Die Taste auswählen und in ihren Eigenschaften unter „Aktion“ die Option „Seite öffnen“ mit dieser Zielseite wählen. Auf der Zielseite eine Taste für den Rückweg einrichten.',
-      'Die Taste in der Maske reagiert auf clicked. Die Randtasten HS und VS verwenden PRESS. „Dialog verlassen“ beendet im lokalen Twin die Simulation.'],
+      'Die Taste in der Maske reagiert auf clicked. Die Randtasten HS und VS verwenden PRESS. „Dialog verlassen“ kehrt bei einem Unterdialog zum Aufrufer zurück. Ohne Aufrufer endet der Twin.'],
     ['checkbox','Kontrollkästchen','Checkbox Haken lokal Einrasten Mehrfachauswahl',
       'Markieren Sie beide Punkte. Heben Sie danach nur die erste Markierung auf.',
       'Zwei Kontrollkästchen einfügen. Im Tastendialog Text und TextPressed für den freien und den gesetzten Zustand gestalten. Mit F5 jedes Kästchen einzeln anklicken.',
@@ -31,10 +31,10 @@
       'Ziehen Sie den Regler auf 70. Vergleichen Sie den Wert am Regler mit dem Messfeld.',
       'Über „…“ die Werkstatt öffnen und F5 drücken. Den Regler oben links ziehen. Regler, Messfeld und Balken verwenden dort dieselbe simulierte Adresse DEMO_ONLY.Flow.',
       'Der Schieberegler gehört zum Editor und zum Twin. In Operate bleibt ein Zahlenfeld mit den eingestellten Grenzen MIN und MAX.'],
-    ['bmk','BMK LED','Betriebsmittelkennzeichen Anzeige LED Vergleich Messwert Signal Zielpunkt Verbindungslinie Sensor Faktor Offset',
-      'Schalten Sie zwischen den beiden Positionen um. Was zeigen beide Karten, wenn die Position unbekannt ist?',
-      'In der Werkstatt eine BMK-Karte wählen. Unter „Anzeige“ den Modus „LED · Vergleich“ prüfen. Beide Karten verwenden DEMO_ONLY.Stage. „Aktiv bei“ steht oben auf 1 und unten auf 2. Mit F5 die Position wechseln.',
-      'Ein Fragezeichen kennzeichnet einen unbekannten Wert. Für einen Zahlenwert den Modus „Messwert“ wählen und Faktor, Offset und Dezimalstellen prüfen. Der Zielpunkt bleibt beim Verschieben der Karte verankert.'],
+    ['bmk','BMK LED','Betriebsmittelkennzeichen Anzeige LED Vergleich Messwert Signal Zielpunkt Verbindungslinie Sensor Faktor Offset Doppelanzeige Diagonal Knick X Senkrechte verschieben Messpunkt',
+      'Schalten Sie die Position um. Vergleichen Sie die LED auf der Karte mit dem Messpunkt. Blenden Sie die Anzeige am Messpunkt aus.',
+      'Die beiden Karten in der Werkstatt verwenden „LED · Vergleich“ mit der Quelle DEMO_ONLY.Stage. Oben gilt 1 als aktiv, unten 2. Bei einer neuen Zuordnung wählen boolesche Quellen die LED und numerische Quellen den Messwert. Unter „Anzeige“ können Sie die Auswahl ändern.',
+      'Am Messpunkt zwischen „Zustand / Wert“ und „Nur Punkt“ wechseln. Bei „Messwert“ Faktor, Offset und Dezimalstellen prüfen. Die Punktfarben sind unabhängig von der Linie. Unter „Verlauf“ entweder „Diagonal“ wählen oder bei „Senkrechte verschieben“ den Knick seitlich ziehen. „Knick X → Auto“ zentriert die Senkrechte wieder.'],
     ['progress','Fortschritt','Balken DT DO SC1 SC2 SVAL1 SVAL2 Schwellen MIN MAX Grenzwert',
       'Testen Sie die Übergänge von 69 auf 70 und von 89 auf 90. Simulieren Sie auch einen fehlenden Messwert.',
       'Die Anzeige „Fortschritt“ auswählen. DT auf „Mit Schwellen“ stellen. Für einen Bereich von 0 bis 100 die Schwellen SVAL1 und SVAL2 auf 70 und 90 setzen. Die Signalfarben SC1 und SC2 prüfen.',
@@ -53,8 +53,8 @@
       'Die Textliste stellt den empfangenen Wert dar. Prüfen Sie die Zuordnung für alle erwarteten Werte. Ein fehlender Schlüssel darf nicht wie ein bestätigter Zustand wirken.'],
     ['imagelist','Bildliste','Bilder TGL Symbol Icon PNG SVG Status',
       'Wechseln Sie den Wert und prüfen Sie, welches Symbol die Bildliste anzeigt.',
-      'Eine Maske mit Projektbildern öffnen. Unter „Auswahlliste · TGL“ die Einträge bearbeiten und den Schlüsseln 0 und 1 unterschiedliche Bilder zuordnen. Im Twin beide Werte prüfen.',
-      'Im Beispiel kennzeichnet auch die Form den Zustand. Beim Export prüfen, ob beide Bilder im Paket vorhanden sind und die Dateinamen mit den Einträgen übereinstimmen.'],
+      'In der Werkstatt „Einträge bearbeiten“ öffnen. Eine Zeile auswählen und „Bild …“ anklicken. Für 0 das Bild icon_indicator_off.png und für 1 icon_indicator_on.png wählen. Beide Vorschaubilder prüfen.',
+      'Ist „Bild …“ gesperrt? Legen Sie die Bilder im Projekt unter ico/ico1280 ab und öffnen Sie das Projekt erneut. Im Export beide Dateien prüfen. Die Formen im Browser sind Beispielsymbole.'],
     ['table','Tabelle · Grid','Spalten Zeilen WR Lesen Tabellenkopf //G Code Index',
       'Verändern Sie die Anzahl der Zeilen und die Breite der ersten Spalte. Zählt die Kopfzeile mit?',
       '„Tabelle · Grid“ einfügen und in den Eigenschaften „Spalten bearbeiten …“ öffnen. Die lokale Vorlage enthält die beiden Spalten Index und Code. Der Link //G führt zur Beschreibung der Tabelle.',
@@ -62,7 +62,7 @@
     ['image','Bild','Grafik ST Größe PNG SVG Ebene Z Bilddatei',
       'Ändern Sie die Breite des Bildbereichs. Vergleichen Sie denselben Tropfen als PNG und als SVG.',
       'Ein Bild einfügen und unter „Bild · ST“ eine vorhandene Projektgrafik wählen. Lage und Größe des Textbereichs prüfen. Bei Überdeckung mit der rechten Maustaste alle Elemente unter dem Zeiger anzeigen.',
-      'PNG behält seine Pixelmaße. Der Editor passt ein einfaches statisches SVG proportional ein. Auf der Steuerung dafür ONE ab 6.25 prüfen. Für Softkeys PNG verwenden. Die Ebene Z wirkt im Editor und im Twin.'],
+      'PNG behält seine Pixelmaße. Der Editor passt ein einfaches statisches SVG proportional ein. Auf der Steuerung dafür ONE ab 6.25 prüfen. Für Softkeys PNG verwenden. Z = −1 liegt über dem Maskenhintergrund und unter den Elementen mit Z = 0. Die Ebene wirkt im Editor und im Twin.'],
     ['line','Linie','LINE Richtung Linienart Horizontal Vertikal Steigend Fallend',
       'Drehen Sie die Linie und wählen Sie eine andere Linienart.',
       'Eine Linie ziehen. In den Eigenschaften Richtung, Linienart und Farbe einstellen. Die Position und Größe bestimmen, wo die Linie beginnt und endet.',
@@ -104,18 +104,31 @@
           (fixed?'ST = „Durchfluss“':'ST = $88007')+'　·　AL = '+align]
       };
       case 'field': return {
-        controls:'<label>Lokaler Wert · l/min<input type="text" name="value" value="12,34" maxlength="8" inputmode="decimal"></label>'+check('bound','DEMO_ONLY.Flow lesen'),
-        paint:({value,bound},form)=>{
+        controls:'<label>Lokaler Wert · l/min<input type="text" name="value" value="12,34" maxlength="8" inputmode="decimal"></label>'+
+          check('bound','DEMO_ONLY.Flow lesen')+select('border','Rahmenfarbe',['Auto',...colorNames])+
+          select('radius','Eckenradius',['Auto','0 px','5 px','10 px']),
+        paint:({value,bound,border,radius},form)=>{
           form.elements.value.disabled=!!bound;
           const n=Number(value.trim().replace(',','.'));
           const valid=/^\d+(?:[,.]\d{1,2})?$/.test(value.trim())&&n<=100;
-          return [box(bound?'Messwert · WR 1':'Eingabe · WR 2',bound?'37,20 l/min':valid?fmt(n)+' l/min':'Eingabe prüfen'),
-            bound?'VAR = DEMO_ONLY.Flow　·　VAL entfällt':valid?'Lokaler Wert　·　MIN 0　·　MAX 100':'0 bis 100 mit maximal zwei Nachkommastellen eingeben.'];
+          const fill=colors[border-1]||'#7994A8', r=[4,0,5,10][radius];
+          const text=bound?'37,20 l/min':valid?fmt(n)+' l/min':'Eingabe prüfen';
+          return ['<div class="el-tag">'+(bound?'Messwert · WR 1':'Eingabe · WR 2')+'</div>'+
+            '<div class="el-input" style="border-color:'+fill+';border-radius:'+r+'px">'+text+'</div>',
+            (bound?'VAR = DEMO_ONLY.Flow　·　VAL entfällt':valid?'Lokaler Wert　·　0 bis 100':'0 bis 100 mit maximal zwei Nachkommastellen eingeben.')+
+            '　·　Rahmen '+fill+'　·　'+r+' px'];
         }
       };
       case 'toggle': return {
-        controls:select('pos','Position',['Oben','Unten']),
-        paint:({pos})=>[box('Auswahlfeld',+pos?'Unten':'Oben'),'TGL　·　Schlüssel '+(+pos+1)]
+        controls:select('pos','Position',['Oben','Unten'])+select('entry','Eintrag',['Text','Text-ID','Bild'])+check('caption','Mit Kurztext'),
+        paint:({pos,entry,caption})=>{
+          const up=+pos===0;
+          const text=up?'Oben':'Unten';
+          const symbol='<svg width="26" height="26" viewBox="0 0 24 24" role="img" aria-label="'+text+'">'+
+            '<path d="M4 13L12 5L20 13M12 6V21" transform="rotate('+(up?0:180)+' 12 12)" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>';
+          const source=[text,up?'$88009':'$88010',up?'oben.png · Beispiel':'unten.png · Beispiel'][entry];
+          return [box(caption?'Position':'',entry==='2'?symbol:text),'TGL　·　Schlüssel '+(+pos+1)+'　·　'+source];
+        }
       };
       case 'button': {
         let detail=false;
@@ -141,13 +154,16 @@
         paint:({level})=>[box('Messfeld',fmt(level)+' l/min'),'DEMO_ONLY.Flow　·　Regler '+level+' l/min']
       };
       case 'bmk':return {
-        controls:choice('stage',['Oben · 1','Unten · 2','Unbekannt']),
-        paint:({stage})=>{
+        controls:choice('stage',['Oben · 1','Unten · 2','Unbekannt'])+select('tip','Messpunkt',['Zustand / Wert','Nur Punkt']),
+        paint:({stage,tip})=>{
           const lost=stage==='2';
           const rows=[0,1].map(i=>{
             const active=+stage===i, y=42+72*i, color=lost?'#ffca73':active?'#52e2b9':'#90adbb';
             return '<g transform="translate(0 '+y+')">'+
-            '<path d="M92 0H178" stroke="#9ab5c1" stroke-width="2"/><circle cx="92" r="4" fill="#acc6d2"/>'+
+            '<path d="M92 0H178" stroke="#9ab5c1" stroke-width="2"/>'+
+            (tip==='1'?'<circle cx="92" r="4" fill="#acc6d2"/>':
+              '<circle cx="92" r="13" fill="'+color+'" stroke="#132b39" stroke-width="2"/>'+
+              '<text x="92" y="6" fill="#081e2b" font-size="17" font-weight="bold" text-anchor="middle">'+(lost?'?':+active)+'</text>')+
             '<rect x="178" y="-28" width="172" height="56" rx="4" fill="#193949" stroke="'+color+'"/>'+
             '<text x="192" y="-5" fill="#bdcfd7" font-size="12">F8-130BG'+(i+1)+'</text>'+
             '<text x="192" y="16" fill="white" font-size="16">'+(i?'Unten':'Oben')+'</text>'+
@@ -199,7 +215,7 @@
       case 'imagelist':return {
         controls:choice('v',['Wert 0','Wert 1']),
         paint:({v})=>[figure(+v?'Haken für 1':'Strich für 0','<circle cx="180" cy="78" r="41" fill="'+(+v?'#54e1b5':'#90abbd')+'"/><path d="'+(+v?'M158 77L174 93L203 64':'M160 78H200')+'" fill="none" stroke="#0f2d3e" stroke-width="8" stroke-linecap="round"/>'),
-        'Schlüssel '+v+'　·　'+(+v?'on.png':'off.png')+'　·　Symbolbeispiel']
+        'Schlüssel '+v+'　·　'+(+v?'icon_indicator_on.png':'icon_indicator_off.png')+'　·　Symbolbeispiel']
       };
       case 'table':return {
         controls:range('rows','Zeilen mit Kopf',2,6,5)+range('width','Breite Index',60,140,70,5),
@@ -244,6 +260,18 @@
       '<div class="el-status" role="status"></div></section>'+
       '<div class="el-notes"><div><h3>Im Editor</h3><p>'+how+'</p></div><div><h3>Darauf achten</h3><p>'+verify+'</p></div></div></div>';
     const ref=s=>root.querySelector('.elab '+s);
+    const links={
+      bmk:[['diskussion/linien.html','Linienführung üben'],['diskussion/doppelanzeige.html','Messwerte an der Spindel']],
+      field:[['#/signale','Zwei Felder verbinden'],['diskussion/stile.html','Maskenstile im Entwurf vergleichen']],
+      toggle:[['#/elemente/imagelist','Bildliste ausprobieren']]
+    };
+    for(const [href,label] of links[key]||[]){
+      const link=document.createElement('a');
+      link.className='go';
+      link.href=href;
+      link.textContent=label+' →';
+      root.appendChild(link);
+    }
     ref('[href="#/elemente/'+key+'"]').setAttribute('aria-current','page');
     const selectElement=ref('.el-mobile select');
     selectElement.value=key;

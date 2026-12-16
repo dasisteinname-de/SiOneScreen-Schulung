@@ -4,12 +4,13 @@
   const actions = (box, id) => box.querySelector('[data-px="' + id + '"]');
 
   function softkeys(box) {
-    const titles = ['', 'Kühlmittel · Übersicht', 'Parameter', 'Spülpistole', 'Historie'];
+    const titles = ['', 'Kühlmittel · Übersicht', 'Parameter', 'Spülpistole', 'Historie', 'Testdialog'];
     const icons = {
       1: '<path d="M12 2C11 6 5 10 5 15a7 7 0 0 0 14 0C19 10 13 6 12 2Z"/><path d="M9 15a3 3 0 0 0 3 3"/>',
       2: '<path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h5m4 0h9"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="10" cy="18" r="2"/>',
       3: '<path d="M4 3l2 1m2 3h7v4H8zM15 8h4v2h-4M7 11 4 14m9-3-3 9h4l3-9m-6 4H9l-1-2M3 8h2"/>',
       4: '<path d="M3 10a9 9 0 1 1 2 8M3 5v5h5m4-3v6l4 2"/>',
+      5: '<path d="M3 4H21V20H3ZM3 9H21M6 14H12M6 17H16"/>',
       8: '<path d="M10 5L3 12l7 7m-7-7h18"/>'
     };
     const icon = key => '<svg aria-hidden="true" viewBox="0 0 24 24">' + icons[key] + '</svg>';
@@ -21,6 +22,7 @@
     box.innerHTML = `
       <div class="px-options">
         <label><input data-px="available" type="checkbox" checked> Spülpistole verfügbar</label>
+        <label><input data-px="subdialog" type="checkbox"> HS5 als Unterdialog üben</label>
         <button type="button" data-px="reset">Neustart</button>
       </div>
       <div class="px-screen">
@@ -55,6 +57,7 @@
       <div class="px-hint" data-px="hint" role="status"></div>
       <div class="px-task"><b>Übung</b> Schalten Sie mit VS8 die Kühlmittelsperre um. Öffnen Sie mit HS3 die Spülpistole und drücken Sie zweimal HS8. Wann stoppt der Twin?</div>`;
     const available = get('available');
+    const modal = get('subdialog');
     const horizontal = [...box.querySelectorAll('[data-hs]')];
     const vertical = [...box.querySelectorAll('[data-vs]')];
     const vs8 = vertical[7];
@@ -78,6 +81,8 @@
       const ended = page === 0;
       const action = suppressed ? 'Kühlmittel erlauben' : 'Kühlmittel unterdrücken';
       available.disabled = !home;
+      modal.disabled = !home;
+      const inDialog = page===5;
       get('caption').textContent = ended ? 'Simulation beendet' : titles[page];
       get('overview').hidden = !home;
       get('overview').classList.toggle('px-blocked', suppressed);
@@ -87,9 +92,11 @@
       get('placeholder').hidden = home;
       get('placeholder').innerHTML = ended
         ? '<strong>Twin gestoppt</strong><span>Zum Wiederholen „Neustart“ wählen.</span>'
+        : inDialog ? icon(5) + '<strong>Testdialog</strong><span>HS8 · Dialog verlassen</span>'
         : icon(page) + '<strong>' + titles[page] + '</strong><span>Platzhalter · keine Maschinenwerte</span>';
       const labels = home ? ['', 'Übersicht', 'Parameter', available.checked ? 'Spülpistole' : '', 'Historie'] : [];
-      if (!ended) labels[8] = 'Zurück';
+      if (home && modal.checked) labels[5]='Testdialog';
+      if (!ended) labels[8] = inDialog ? 'EXIT' : 'Zurück';
       horizontal.forEach((key, i) => {
         const label = labels[i+1];
         nameKey(key, label, label ? icon(i+1) : '', !!label);
@@ -105,8 +112,10 @@
       }
       get('hint').textContent = ended
         ? (last === 3 ? '✓ Geschafft. ' : '') + 'HS8 in der Übersicht löst EXIT aus und beendet die lokale Simulation.'
-        : !home ? 'HS8 öffnet hier die Übersicht. Der Twin läuft weiter.'
+        : inDialog ? 'Unterdialog · HS8 löst EXIT aus und führt zur aufrufenden Seite. Der Twin läuft weiter.'
+        : !home ? 'HS8 führt über LM direkt zur Übersicht. Der Twin läuft weiter.'
         : !available.checked ? 'HS3 ist ausgeblendet. Wählen Sie „Spülpistole verfügbar“, um die Taste einzublenden.'
+        : modal.checked && !last ? 'Übungsvariante · HS5 hält die Übersicht offen und öffnet den Testdialog.'
         : last ? 'Zurück von „' + titles[last] + '“. HS8 beendet jetzt den Twin.'
         : 'HS1 bis HS8 liegen unten, VS1 bis VS8 rechts. Graue Nummern markieren freie Plätze.';
     }
@@ -130,9 +139,10 @@
       get('hint').textContent = 'VS8 · SUPPRESS_COOLANT = ' + Number(suppressed) +
         ' · Kühlmittel ' + (suppressed ? 'unterdrückt' : 'freigegeben') + '. Die Übersicht bleibt geöffnet.';
     };
-    available.onchange = draw;
+    available.onchange = modal.onchange = () => { last=0; draw(); };
     get('reset').onclick = () => {
       available.checked = true;
+      modal.checked = false;
       page = 1;
       last = 0;
       suppressed = false;

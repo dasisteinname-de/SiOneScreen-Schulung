@@ -1,4 +1,4 @@
-/* Offline-Übung mit den Spalten des lokalen Trend-Exports aus SiOneScreen 0.1.3. */
+/* Offline-Übung mit den Spalten des lokalen Trend-Exports aus SiOneScreen 0.1.4. */
 'use strict';
 window.sioTrend = root => {
   const sources = '<option value="FLOW">FLOW</option><option value="TEST.SINE">Testsignal · Sinus</option>';

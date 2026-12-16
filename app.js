@@ -66,7 +66,7 @@
       <div class="opening"><div class="workshop">
         <div class="row heading"><h1>Die Maske im Betrieb</h1><span>Interaktive Übung</span></div>
         <div id="lab"></div>
-        <div class="under"><div><h2>Ein Signal, vier Anzeigen</h2><p>Schieben Sie den Regler über 70 und 90. Beobachten Sie den Messwert, die BMK-Karte, den Balken und den Verlauf. Was ändert sich bei „Messwert unbekannt“?</p></div><a href="#/elemente/bmk">BMK ausprobieren →</a></div>
+        <div class="under"><div><h2>Ein Signal, fünf Anzeigen</h2><p>Schieben Sie den Regler über 70 und 90. Vergleichen Sie Messpunkt, Karte, Messfeld, Balken und Kurve. Was ändert sich bei „Messwert unbekannt“?</p></div><a href="#/elemente/bmk">BMK ausprobieren →</a></div>
       </div>
       <nav class="chooser" aria-label="Lernweg"><div class="row heading"><h2>Entdecken und üben</h2><span>${chapters.length-1} Kapitel</span></div>
         ${chapters.slice(1).map((c,k)=>`<a href="#/${c.id}"><span class="number">${idNum(k+1)}</span>${icon(c.id)}<span><strong>${c.title}</strong><small>${c.short}</small></span><i>›</i></a>`).join('')}
@@ -74,10 +74,10 @@
     window.sioWerkstatt($('lab'));
   }
   function discussion(){
-    return `<div class="studies">${modelLinks.map(([id,title,desc,t,i],k)=>`<a class="study" href="diskussion/${id}.html"><div class="study-top">${icon(i)}<b>${current}.${k+1}　${t}</b></div><h2>${title}</h2><p>${desc}</p><strong>Entwurf ausprobieren <span>→</span></strong></a>`).join('')}</div>
+    return `<div class="studies">${modelLinks.map(([id,title,desc,t,i],k)=>`<a class="study" href="diskussion/${id}.html"><div class="study-top">${icon(i)}<b>${current}.${k+1}　${t}</b></div><h2>${title}</h2><p>${desc}</p><strong>Modell ausprobieren <span>→</span></strong></a>`).join('')}</div>
     <section class="after"><h2>Weitere Ideen für den Service</h2>
       <p>Für die nächste Besprechung sammeln wir drei Fragen. Was spart im täglichen Einsatz am meisten Zeit?</p>
-      <dl><dt>Interface Editor</dt><dd>Wie lassen sich Signale aus einer freigegebenen Liste auswählen, prüfen und mehreren Feldern zuordnen? In 0.1.3 gibt es bereits die <a href="#/signale">VAR-Auswahl</a>.</dd>
+      <dl><dt>Interface Editor</dt><dd>Im <a href="#/signale">Interface Editor</a> lassen sich lokale Variablen anlegen und exportierte DB-Symbole auswählen. Welche Bausteine und Datentypen fehlen für Ihre tägliche Arbeit?</dd>
       <dt>Konfiguration und Manager</dt><dd>Welche Angaben braucht der Service vor dem Öffnen einer Projektkopie? Denkbar sind Version, Sprachpakete und ein Vergleich der vorhandenen Dateien.</dd>
       <dt>AppPool</dt><dd>Reicht ein geprüftes Austauschpaket zwischen Niederlassungen? Eine gemeinsame Bibliothek wäre eine spätere Option.</dd></dl>
     </section>
@@ -89,31 +89,25 @@
       ['DEF','Definiert ein Feld. Die Namen FLOW und MEASURE können dieselbe Quelle verwenden.'],
       ['ST · UT · $ID','Kurztext, Einheit und Verweis auf einen Sprachtext. Die Text-ID bleibt beim Sprachwechsel gleich.'],
       ['VAR · VAL','VAR gibt die Adresse an. VAL ist ein Startwert. Bei gebundenen Feldern die Wirkung einer Vorbelegung vorab prüfen.'],
-      ['WR','0 zeigt den Kurztext. 1 erlaubt Lesen, 2 Eingabe, 3 Lesen mit Fokus. 4 blendet das Feld aus. Zugriff und Ablauf können die tatsächlich wirksame Einstellung beeinflussen.'],
+      ['Lokale Variable','@TEMP bezeichnet in den Eigenschaften eine gemeinsame Wertquelle dieser Maske. Der Editor speichert ihre Definition mit VAL. Die Zuordnung im Kommentar gilt nur für Editor und Twin. Für Operate die Bindung gesondert projektieren.'],
+      ['DB · Datenbaustein','Ein DB gruppiert Variablen in der PLC. Der Interface Editor liest unterstützte Exporte offline ein. Jede übernommene Adresse bekommt eine DEF mit VAR ohne Startwert. Ein Import bestätigt weder die tatsächliche Adresse noch eine Verbindung zur Steuerung.'],
+      ['TGL','Ein Auswahlwert steht für genau einen Text, eine Text-ID oder ein Bild. Für eine zusätzliche feste Beschriftung „Mit Kurztext“ aktivieren.'],
+      ['WR','0 zeigt den Kurztext. 1 erlaubt Lesen, 2 Eingabe, 3 Lesen mit Fokus. 4 blendet das Feld aus, 5 übernimmt Eingaben sofort. Zugriff und Ablauf können die tatsächlich wirksame Einstellung beeinflussen.'],
       ['VLD','Gültigkeit eines Werts. Unbekannt, veraltet und der gültige Zahlenwert 0 sind unterschiedliche Zustände.'],
       ['HMI','Human Machine Interface · die Bedienoberfläche einer Maschine. In der Kühlmittel-Demo enthält das exportierte Paket die Ordner proj, lng und ico.'],
       ['CSV','Textdatei für Messreihen. Beim Trend sind die Spalten durch Semikola getrennt. „unknown“ kennzeichnet einen fehlenden Wert.'],
       ['HS · VS','HS1–HS8 liegen unten, VS1–VS8 rechts. PRESS beschreibt die Reaktion. Eine Taste auf der Arbeitsfläche verwendet ein Ereignis wie clicked.'],
       ['LOAD · CHANGE','LOAD initialisiert die Maske. CHANGE reagiert auf eine Änderung. Auch beim Öffnen, Schließen oder Wiederaufnehmen können vorhandene Skripte Aktionen auslösen.'],
-      ['Editor und Twin','Z-Reihenfolge und Schieberegler sind Vorschaufunktionen. In Operate bleibt beim Regler ein Zahlenfeld mit Grenzen.'],
+      ['BMK LED','Die Karte und der Messpunkt zeigen denselben Zustand oder Messwert. „Nur Punkt“ blendet die Zusatzanzeige aus. Bei Überdeckung hilft ein anderer Linienverlauf.'],
+      ['Maskenstil','Projektfarben und Rahmen gelten in Editor und Twin für die verknüpften Seiten. Ein eigener Feldwert hat Vorrang. „Auto“ übernimmt wieder die Vorgabe. Persönliche RFID-Profile sind ein Entwurf.'],
+      ['Arbeitskopie und Zielordner','Strg + S speichert die Arbeitskopie. Der Zielordner dient zum Vergleich. Exportieren erstellt ein separates Paket.'],
+      ['Editor und Twin','Z-Reihenfolge, grafische BMK-Erweiterungen und Schieberegler in Operate gesondert prüfen. Beim Regler bleibt dort ein Zahlenfeld mit Grenzen.'],
       ['Vor Ort prüfen','Überdeckungen, tatsächliche Schreibrechte, Bildgrößen und optionale Widgets auf der Zielumgebung prüfen. Der lokale Twin simuliert nur einen Teil von Run MyScreens.']
     ];
     return '<dl class="reference">'+defs.map(([k,t])=>'<dt>'+k+'</dt><dd>'+t+'</dd>').join('')+'</dl><div class="note"><b>Zum Nachschlagen</b><p>SINUMERIK ONE · SINUMERIK Integrate Run MyScreens, Programmierhandbuch 07/2025, A5E50479473A AH. Kapitel 6 bis 9 zu Dialogen, Variablen, Ereignissen und Grafik. Maßgeblich ist die Dokumentation der jeweiligen Anlage.</p></div>';
   }
-  function binding(node){
-    node.innerHTML=`<div class="experiment"><div class="row"><strong>MEASURE · WR1</strong><label>Maskensprache <select><option>DE</option><option>EN</option></select></label></div>
-      <div class="binding"><span>Durchfluss</span><output>42,00</output> l/min</div>
-      <label class="row">DEMO_ONLY.Flow <input type="range" min="0" max="100" step="0.5" value="42"></label>
-      <code>ST=$88007　 VAR="DEMO_ONLY.Flow"　 UT="l/min"</code></div>`;
-    const field=node.querySelector('input'),lang=node.querySelector('select');
-    function update(){
-      node.querySelector('span').textContent=lang.value==='DE'?'Durchfluss':'Flow';
-      node.querySelector('output').value=Number(field.value).toFixed(2).replace('.',lang.value==='DE'?',':'.');
-    }
-    lang.onchange=field.oninput=update;
-  }
   function files(node){
-    node.innerHTML='<div class="experiment"><h2>Welche Ordner gehören zum Kühlmittel-Paket?</h2><p class="file-intro">Stellen Sie die vierseitige Demo für einen Kollegen zusammen. Der Dateizähler gilt für die unveränderte Demo in 0.1.3.</p><div class="file-options">'+[['proj','5 COM-Dateien',5],['lng','2 Sprachdateien',2],['ico','20 Bilder',20]].map(([k,t,n])=>'<label><input type="checkbox" value="'+n+'" '+(k==='proj'?'checked':'')+'> <b>'+k+'/</b> · '+t+'</label>').join('')+'</div><p role="status"></p></div>';
+    node.innerHTML='<div class="experiment"><h2>Welche Ordner gehören zum Kühlmittel-Paket?</h2><p class="file-intro">Stellen Sie die vierseitige Demo für einen Kollegen zusammen. Der Dateizähler gilt für die unveränderte Demo in 0.1.4.</p><div class="file-options">'+[['proj','5 COM-Dateien',5],['lng','2 Sprachdateien',2],['ico','20 Bilder',20]].map(([k,t,n])=>'<label><input type="checkbox" value="'+n+'" '+(k==='proj'?'checked':'')+'> <b>'+k+'/</b> · '+t+'</label>').join('')+'</div><p role="status"></p></div>';
     function update(){
       const n=[...node.querySelectorAll('input:checked')].reduce((v,e)=>v+Number(e.value),0);
       const missing=['Masken und Skripte','Übersetzungen','Bilder'].filter((_,i)=>!node.querySelectorAll('input')[i].checked);
@@ -150,7 +144,7 @@
       main.querySelector('.steps').after(exercise);
       files(exercise);
     }
-    if(p.widget==='binding')binding(root);
+    if(p.widget==='binding')window.sioSignale(root,showImage);
     if(p.image)main.querySelector('.screen button').onclick=()=>showImage(...p.image);
     if(p.quiz){
       const quiz=main.querySelector('.quiz');

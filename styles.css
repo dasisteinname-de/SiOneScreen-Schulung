@@ -93,6 +93,7 @@ h1,h2,h3,p,figure{margin:0}
 .under h2{font-size:18px;font-weight:650;letter-spacing:-.2px;margin-bottom:4px}
 .under p{font-size:14px;color:var(--muted);max-width:83ch}
 .under a,.go{display:inline-block;flex:none;font-weight:600;font-size:14px;text-decoration:none;color:var(--teal-deep)}
+.go+.go{margin-inline-start:18px}
 .under a:hover,.go:hover{text-decoration:underline}
 article,#pager{max-width:1110px;margin:0 auto;padding:36px clamp(26px,4vw,65px) 20px}
 .kicker{color:var(--teal-deep);display:flex;align-items:center;gap:10px}
