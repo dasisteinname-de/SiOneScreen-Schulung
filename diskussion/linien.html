@@ -3,7 +3,7 @@
 <title>SiOneScreen · BMK-Verbindungslinien</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101e29;color:#e5eff5;font:15px/1.5 "Segoe UI",Arial,sans-serif}
-main{width:min(920px,95vw);margin:clamp(12px,4vh,50px) auto}
+main{width:min(920px,95vw);margin:16px auto}
 header,nav,footer,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
 header{color:#93b5c4;font-size:13px;border-bottom:1px solid #304554;padding:0 0 14px}b{color:#51e3ce}h1{font-size:clamp(22px,3vw,30px);letter-spacing:-.7px;margin:17px 0 12px}
 button{color:#d7e8ef;background:#182f3f;border:1px solid #3b5869;border-radius:6px;padding:8px 13px;font:inherit;cursor:pointer}
@@ -18,13 +18,17 @@ svg{display:block;width:100%;margin:16px 0;border-radius:9px;background:#edf3f7;
 .route.active{stroke:#007b72}.card:focus-visible{outline:3px solid #008b81}#status{font-weight:600;color:#57e4c4}#status.problem{color:#ffcb77}
 p{color:#bdd1dc;margin:10px 0;min-height:44px}footer{border-top:1px solid #304554;padding-top:14px;color:#99b3c2;font-size:14px}
 #bypass{background:transparent;color:#6be4d1}small{font-size:13px;color:#a6bbc9}button:focus-visible{outline:3px solid #ffc45a}
-.context{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;color:#c5d6e1;font:13px/1.5 "Segoe UI",Arial,sans-serif}
-.context a{display:inline-flex;align-items:center;min-height:36px;color:#68e4d1;text-decoration:underline;text-underline-offset:3px}
-.context a:hover{color:white}
-.context a:focus-visible{outline:2px solid #ffc45a;outline-offset:1px}
 </style>
-<body><main>
-<div class="context"><a href="../index.html#/diskussion" target="_top">← Zur Diskussion</a><span>Konzept · kein Serienstand</span></div>
+<link rel="stylesheet" href="../assets/discussion.css">
+<body>
+<div class="sio-bar">
+  <div class="sio-bar-inner">
+    <a class="sio-return" lang="de" href="../index.html#/diskussion">Zurück zur Diskussion</a>
+    <span>Konzept · kein Serienstand</span>
+    <a class="sio-language" href="../archiv/SiOneScreen-BMK-Leaders.html?lang=ru" title="Russisches Original im Archiv öffnen">Original (RU)</a>
+  </div>
+</div>
+<main>
 <header><span><b>SiOneScreen</b>　/　BMK LED</span><span>Linienführung · Offline-Modell</span></header>
 <h1>Zu welchem Sensor führt die Linie?</h1>
 <div class="row">

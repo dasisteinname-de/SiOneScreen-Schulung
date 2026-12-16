@@ -8,19 +8,19 @@
 .elab .el-row strong{min-width:76px;color:var(--muted)}
 .elab .el-row>div{display:flex;gap:2px;flex-wrap:wrap}
 .elab .el-row a{display:block;color:var(--ink);border-radius:5px;text-decoration:none;padding:6px 9px;white-space:nowrap;font-size:13px;font-weight:500;line-height:1.5}
-.elab .el-row a:hover{background:#edf1e8}
-.elab .el-row a[aria-current]{background:var(--lime);font-weight:650;color:#253211}
+.elab .el-row a:hover{background:var(--teal-wash)}
+.elab .el-row a[aria-current]{background:var(--teal-deep);font-weight:650;color:var(--on-teal)}
 .elab .el-demo{border-radius:12px;overflow:hidden;background:var(--sidebar);color:#f8fcff;margin:18px 0 0;padding:20px 24px 16px}
 .elab .el-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .elab .el-top h2{color:#fff;font-size:22px;line-height:1.24;margin:0;padding:0;letter-spacing:-.4px}
-.elab p.el-task{font-size:15px;color:#e3e9e9;line-height:1.42;margin:9px 0 16px}
-.elab .el-live{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(195px,1fr);background:#26363b;border:1px solid #42535b;border-radius:8px;overflow:hidden;align-items:stretch}
+.elab p.el-task{font-size:15px;color:#d4e4ee;line-height:1.42;margin:9px 0 16px}
+.elab .el-live{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(195px,1fr);background:#1a3342;border:1px solid #3b5362;border-radius:8px;overflow:hidden;align-items:stretch}
 .elab .el-canvas{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;min-height:196px;padding:14px 18px;background-color:#122534;background-image:radial-gradient(#294251 .8px,transparent 1px);background-size:16px 16px;color:#f1f7fc;min-width:0}
 .elab .el-drawing{width:100%;max-width:415px;max-height:193px;height:auto;display:block}
 .elab .el-live form{margin:0;align-self:center;padding:17px 20px;min-width:0}
 .elab .el-controls,.elab .el-choices{display:grid;gap:9px}
 .elab .el-choices{gap:6px}
-.elab .el-live .el-tag{color:var(--lime);margin:0 0 9px;line-height:1.4}
+.elab .el-live .el-tag{color:var(--teal-on-dark);margin:0 0 9px;line-height:1.4}
 .elab .el-canvas .el-tag{color:#bbd1dc;letter-spacing:1px}
 .elab .el-live label,.elab .el-mobile{display:grid;font-size:13px;gap:4px;color:#e4ecf1;margin:0;min-width:0}
 .elab .el-choices label,.elab .el-check{display:flex;align-items:center;min-height:32px;cursor:pointer;gap:10px}
@@ -29,18 +29,18 @@
 .elab select,.elab input[type=text]{color:#102a38;border:1px solid #bacbd1;background:#f2f7f9;width:100%;min-width:0;line-height:1.3}
 .elab select,.elab input[type=range],.elab button,.elab .el-live label input[type=radio],.elab .el-live label input[type=checkbox]{cursor:pointer}
 .elab option{padding:3px 6px}
-.elab input{accent-color:#cfe877}
+.elab input{accent-color:var(--teal-on-dark)}
 .elab input[type=radio],.elab input[type=checkbox]{width:19px;height:19px;margin:0;flex-shrink:0}
 .elab input[type=range]{width:100%;margin:0;min-height:29px}
 .elab input:disabled{opacity:.5;cursor:default}
-.elab button{border:1px solid var(--lime);background:var(--lime);color:#253211;font-weight:600;line-height:1.2}
-.elab button.el-reset,.elab button[value=miss]{background:transparent;color:#e4eeec;border:1px solid #63797b}
+.elab button{border:1px solid var(--teal-on-dark);background:var(--teal-on-dark);color:var(--night);font-weight:600;line-height:1.2}
+.elab button.el-reset,.elab button[value=miss]{background:transparent;color:#d4e4ee;border:1px solid #62818f}
 .elab button.el-reset{font-size:12px;min-height:32px;font-weight:500}
-.elab button:hover{border-color:#e4f6b8;color:#243207;background:#e4f6b8}
+.elab button:hover{border-color:var(--teal-on-dark-hover);color:var(--night);background:var(--teal-on-dark-hover)}
 .elab .el-demo :focus-visible{outline:2px solid #f8c46e;outline-offset:3px}
 .elab .el-panel,.elab .el-label{background:#1b3c4c;color:#f4feff;text-align:center;padding:18px 13px;width:min(100%,310px);border:1px solid #587988;border-radius:6px}
 .elab .el-label{font-size:18px}
-.elab .el-val,.elab .el-meter b{color:#6be4ca;font-size:clamp(20px,3.8cqw,31px);font-weight:600;line-height:1.4;font-variant-numeric:tabular-nums}
+.elab .el-val,.elab .el-meter b{color:var(--teal-on-dark);font-size:clamp(20px,3.8cqw,31px);font-weight:600;line-height:1.4;font-variant-numeric:tabular-nums}
 .elab .el-meter{width:93%}
 .elab .el-meter>div:first-of-type{background:#425d6c;height:25px;border-radius:3px;overflow:hidden;margin:6px auto}
 .elab .el-meter i{display:block;height:100%}
@@ -50,7 +50,7 @@
 .elab .el-canvas table{border-collapse:collapse;display:table;table-layout:fixed;margin:0;width:min(100%,280px);font-variant-numeric:tabular-nums}
 .elab .el-canvas th,.elab .el-canvas td{border:1px solid #506f7d;color:white;background:#193949;font-size:14px;padding:4px 8px;line-height:1.25;text-align:right}
 .elab .el-canvas th{background:#26606a}
-.elab .el-status{font-size:14px;color:#daedab;margin-top:12px;line-height:1.4;overflow-wrap:anywhere}
+.elab .el-status{font-size:14px;color:#c6f6ed;margin-top:12px;line-height:1.4;overflow-wrap:anywhere}
 .elab .el-notes{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:21px 0}
 .elab .el-notes h3{margin:0 0 7px;font-size:17px;font-weight:650;line-height:1.35;color:var(--ink)}
 .elab .el-notes p{font-size:15px;margin:0;line-height:1.63;color:var(--muted);overflow-wrap:anywhere}
@@ -58,7 +58,7 @@
 @container elab (max-width:620px){
  .elab .el-menu{display:none}
  .elab .el-mobile{display:grid}
- .elab .el-mobile select{background:white;border-color:#94a499;min-height:43px;font-size:16px}
+ .elab .el-mobile select{background:white;border-color:#62818f;min-height:43px;font-size:16px}
  .elab .el-live,.elab .el-notes{grid-template-columns:1fr}
  .elab .el-demo{padding:15px;margin-top:12px}
  .elab .el-top h2{font-size:19px;overflow-wrap:anywhere}

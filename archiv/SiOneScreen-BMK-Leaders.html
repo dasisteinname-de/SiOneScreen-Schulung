@@ -1,114 +1,29 @@
 <!doctype html>
-<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SiOneScreen · Выноски BMK</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#101e29;color:#e5eff5;font:15px/1.5 "Segoe UI",Arial,sans-serif}
-main{width:min(920px,95vw);margin:clamp(12px,4vh,50px) auto}
-header,nav,footer,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
-header{color:#93b5c4;font-size:13px;border-bottom:1px solid #304554;padding:0 0 14px}b{color:#51e3ce}h1{font-size:clamp(22px,3vw,30px);letter-spacing:-.7px;margin:17px 0 12px}
-button{color:#d7e8ef;background:#182f3f;border:1px solid #3b5869;border-radius:6px;padding:8px 13px;font:inherit;cursor:pointer}
-button:hover{border-color:#5ce5cf}button[aria-pressed=true]{color:#102633;background:#56ddc8;border-color:#56ddc8;font-weight:600}
-nav{justify-content:flex-start;gap:6px}label{display:flex;align-items:center;cursor:pointer;gap:6px}input{width:18px;height:18px;accent-color:#58dcca}
-svg{display:block;width:100%;margin:16px 0;border-radius:9px;background:#edf3f7;user-select:none;touch-action:pan-y}
-.route{fill:none;stroke:#254355;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}.pick{fill:none;stroke:transparent;stroke-width:20;cursor:pointer}
-.card{cursor:pointer}.card text{fill:white;font-size:19px}.card .sub{font-size:16px;fill:#c5dbe4}
-.active .route,.active .pin{stroke:#007b72;stroke-width:5}.active .tile{stroke:#05b79b;stroke-width:4}
-.pin{fill:#fff;stroke:#254355;stroke-width:3}.handle{touch-action:none;cursor:ew-resize}
-.handle:focus-visible rect{stroke:#009e8d;stroke-width:4}
-.route.active{stroke:#007b72}.card:focus-visible{outline:3px solid #008b81}#status{font-weight:600;color:#57e4c4}#status.problem{color:#ffcb77}
-p{color:#bdd1dc;margin:10px 0;min-height:44px}footer{border-top:1px solid #304554;padding-top:14px;color:#99b3c2;font-size:14px}
-#bypass{background:transparent;color:#6be4d1}small{font-size:13px;color:#a6bbc9}button:focus-visible{outline:3px solid #ffc45a}
-</style>
-<main>
-<header><span><b>SiOneScreen</b>　/　BMK LED</span><span>Проверка геометрии · Локальный макет</span></header>
-<h1>К какому датчику ведёт линия?</h1>
-<div class="row">
-<nav aria-label="Форма выноски">
-<button data-mode="classic">Как в 0.1.3</button><button data-mode="angle">Наклонная</button><button data-mode="manual">Сдвиг вертикали</button>
-</nav>
-<label><input type="checkbox" id="reverse" checked>Датчики в обратном порядке</label>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SiOneScreen · BMK · Verbindungslinien</title>
+  <link rel="stylesheet" href="../assets/discussion.css">
+</head>
+<body class="sio-archive">
+<div class="sio-bar">
+  <div class="sio-bar-inner">
+    <a class="sio-return" href="../index.html#/diskussion">Zurück zur Diskussion</a>
+    <span>Archiv · Russisches Original</span>
+    <a class="sio-language" href="../diskussion/linien.html">Deutsch</a>
+  </div>
 </div>
-<svg viewBox="0 0 820 340" aria-label="Две карточки BMK справа и два датчика слева">
-<defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#d2dde4"/></pattern></defs>
-<rect width="820" height="340" fill="url(#grid)"/>
-<rect x="134" y="46" width="52" height="248" rx="11" fill="#d6e2eb" stroke="#bfd0dc"/>
-<path d="M160 66V274" stroke="#b4c7d4" stroke-width="8" stroke-linecap="round"/>
-<g id="drawing"></g>
-<g id="warning" pointer-events="none"></g>
-</svg>
-<div class="row"><span id="status" role="status"></span><button id="bypass">Показать обход слева</button></div>
-<p id="tip"></p>
-<footer><span>Выбери карточку, чтобы проследить её линию. Повторный щелчок снимает выделение.</span><button id="reset">Сбросить</button></footer>
-</main>
 <script>
-const $=s=>document.querySelector(s), rev=$('#reverse'), drawing=$('#drawing'), axes=[90,250];
-let mode='classic', bends=[348,244], select=-1, drag=null;
-function routes(i) {
-  let y=axes[i], ty=(i===Number(rev.checked))?146:194;
-  let x=mode==='manual'?bends[i]:294;
-  return mode==='angle'?[[430,y],[362,y],[160,ty]]:[[430,y],[x,y],[x,ty],[160,ty]]
-}
-function line(a,b,i){
-  let x=a[1][0], y=a[0][1], end=a.at(-1), cy=(y+end[1])/2;
-  let path='M'+a.join(' L');
-  return `<g class="${i===select?'active':''}" id="r${i}">
-  <path class="route" d="${path}"/><path class="pick" data-pick="${i}" d="${path}"/>
-  <circle class="pin" cx="160" cy="${end[1]}" r="7" data-pick="${i}"/>
-  <text x="160" y="${end[1]+(end[1]===146?-18:30)}" font-size="16" font-weight="600" text-anchor="middle" fill="#183747">${i?'B':'A'}</text>
-  <g data-pick="${i}" class="card" transform="translate(430 ${y-52})" role="button" aria-label="Выделить BMK ${i+1}" tabindex="0">
-  <rect class="tile" width="330" height="104" rx="5" fill="#183747"/>
-  <text x="22" y="43" font-weight="600">BMK_${i+1}</text><text x="22" y="73" class="sub">Датчик ${i?'B':'A'}</text>
-  ${i?'<circle cx="279" cy="52" r="18" stroke="#adc6d2" fill="none" stroke-width="2"/>':'<rect x="203" y="32" width="105" height="40" fill="#112c3c" stroke="#4de1c6"/><text x="297" y="59" text-anchor="end" style="fill:#55e3c9">0.00</text>'}</g>
-  ${mode==='manual'?`<g data-handle="${i}" class="handle" tabindex="0" role="slider" aria-label="Изгиб BMK ${i+1}" aria-valuenow="${x/2}" aria-valuemin="14" aria-valuemax="198">
-  <path d="M${x} ${y}V${end[1]}" stroke="transparent" stroke-width="24"/>
-  <rect x="${x-16}" y="${cy-12}" width="32" height="24" rx="5" fill="#fff" stroke="#036e6a" stroke-width="2"/>
-  <path d="M${x-10} ${cy}h20m-15 -5l-5 5 5 5m10 -10l5 5 -5 5" fill="none" stroke="#036e6a" stroke-width="2"/></g>`:''}</g>`
-}
-function render(){
-  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',mode===b.dataset.mode));
-  let a=routes(0), b=routes(1);
-  drawing.innerHTML=(select===0?[1,0]:[0,1]).map(i=>line(routes(i),null,i)).join('');
-  let clash='', mark='', x=a[1][0], y=b[1][0];
-  if(mode==='angle' && rev.checked){
-    clash='Диагонали пересекаются';
-    mark='<circle cx="206.62" cy="170" r="10" stroke="#c26b00" stroke-width="3" fill="none"/>';
-  } else if(mode!=='angle' && rev.checked) {
-    if(x===y){
-      clash='Обе линии идут по одному участку';
-      mark=`<path d="M${x} 146V194" stroke="#dc7c00" stroke-width="9" opacity=".6"/>`
-    } else if((x-160)*(y-160)>=0){
-      clash='Вертикаль пересекает соседнюю выноску';
-      let xx=Math.abs(x-160)<Math.abs(y-160)?x:y;
-      mark=`<circle cx="${xx}" cy="${xx===x?146:194}" r="9" stroke="#c26b00" stroke-width="3" fill="none"/>`;
-    }
+  // Auch ältere Lesezeichen öffnen standardmäßig die deutsche Übung.
+  if (new URLSearchParams(location.search).get('lang') === 'ru') {
+    const frame = document.createElement('iframe');
+    frame.title = 'BMK · Verbindungslinien · Russisches Original';
+    frame.src = 'originale/SiOneScreen-BMK-Leaders.html';
+    document.body.append(frame);
+  } else {
+    location.replace(document.querySelector('.sio-language').href);
   }
-  $('#warning').innerHTML=mark;
-  $('#status').textContent=clash||'У каждой линии свой путь';
-  $('#status').className=clash?'problem':'';
-  $('#tip').textContent=mode==='manual'?'Тяни ручку ↔ мышью или выбери её и нажимай ← →. Чтобы обойти соседнюю линию, перенеси один изгиб левее обоих датчиков.':
-    mode==='angle'?'От карточки идёт короткая горизонталь, затем прямая до датчика. Если порядок точек обратный, попробуй обход слева.':
-    'Оба изгиба стоят на одной оси, точно посередине между карточками и датчиками. Сравни с наклонными линиями.';
-}
-document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;render()});
-rev.onchange=render;
-$('#bypass').onclick=()=>{mode='manual';bends=[104,244];render()};
-$('#reset').onclick=()=>{mode='classic';select=-1;rev.checked=true;bends=[348,244];render()};
-const svg=$('svg');
-function move(i,x){bends[i]=Math.max(28,Math.min(396,Math.round(x/2)*2));render()}
-svg.onpointerdown=e=>{
- const h=e.target.closest('[data-handle]');
- if(h){e.preventDefault();drag=Number(h.dataset.handle);svg.setPointerCapture(e.pointerId)}
-};
-svg.onpointermove=e=>{if(drag!==null)move(drag,new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse()).x)};
-svg.onlostpointercapture=()=>drag=null;
-svg.onclick=e=>{const el=e.target.closest('[data-pick]'); if(el){let i=Number(el.dataset.pick);select=select===i?-1:i;render()}};
-svg.onkeydown=e=>{
- let el=e.target;
- if(el.hasAttribute('data-handle')&&['ArrowLeft','ArrowRight'].includes(e.key)){
-  e.preventDefault();let i=Number(el.dataset.handle);move(i,bends[i]+(e.key==='ArrowLeft'?-2:2));$(`[data-handle="${i}"]`).focus();
- }else if(el.hasAttribute('data-pick')&&['Enter',' '].includes(e.key)){
-  e.preventDefault();let i=Number(el.dataset.pick);select=select===i?-1:i;render();$(`g[data-pick="${i}"]`).focus();
- }
-};
-render();
-</script></html>
+</script>
+</body>
+</html>

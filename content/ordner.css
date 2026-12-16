@@ -1,9 +1,9 @@
-.sio-folders{container-type:inline-size;margin:22px 0;border:1px solid #d5ded7;border-radius:11px;background:white;overflow:hidden;font-size:15px;line-height:1.45}
+.sio-folders{container-type:inline-size;margin:22px 0;border:1px solid var(--line);border-radius:11px;background:white;overflow:hidden;font-size:15px;line-height:1.45}
 .sf-switch,.sf-heading{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .sf-switch{padding:10px 12px}
-.sf-switch button{font-size:14px;background:white;border:1px solid #cdd8cc;color:#355643;padding:8px 14px;border-radius:6px;font-weight:600}
-.sf-switch button:hover{border-color:#5c7438}
-.sf-switch button[aria-pressed=true]{background:#243e36;color:#e5faa8;border-color:#243e36}
+.sf-switch button{font-size:14px;background:white;border:1px solid var(--teal-border);color:var(--teal-deep);padding:8px 14px;border-radius:6px;font-weight:600}
+.sf-switch button:hover{border-color:var(--teal)}
+.sf-switch button[aria-pressed=true]{background:var(--teal-deep);color:var(--on-teal);border-color:var(--teal-deep)}
 .sf-heading{padding:13px 20px;justify-content:space-between;color:#eaf6ff;background:#1a3342}
 .sf-heading span{font-size:13px;color:#c1d9e3}
 [data-mode=concept] .sf-heading strong,[data-mode=concept] .sf-kind{color:#ffdc95}
@@ -18,18 +18,18 @@
 .sf-tree button[aria-expanded]:before{border-right:1.5px solid #a8c7d4;border-bottom:1.5px solid #a8c7d4;transform:rotate(-45deg)}
 .sf-tree button[aria-expanded=true]:before{transform:rotate(45deg) translateY(-2px)}
 .sf-tree button:hover{background:#213e4e}
-.sf-tree button[aria-current]{background:#154c50;color:#c1fff4}
-.sf-tree button:focus-visible{outline:2px solid #d5e87b;outline-offset:0}
+.sf-tree button[aria-current]{background:var(--teal-deep);color:var(--on-teal)}
+.sf-tree button:focus-visible{outline:2px solid var(--teal-on-dark);outline-offset:0}
 .sf-tree svg{width:17px;height:17px;flex:none;stroke:#9eb5c0;stroke-width:1.65;fill:none;stroke-linejoin:round}
-.sf-tree [aria-expanded] svg{stroke:#65e8d1;fill:#174453}
+.sf-tree [aria-expanded] svg{stroke:var(--teal-on-dark);fill:#174453}
 .sf-tree small{margin-left:auto;color:#b5cdd7;font-weight:normal}
 .sf-info{padding:24px;min-width:0}
-.sf-kind{font-size:11px;font-weight:bold;letter-spacing:1.25px;text-transform:uppercase;color:#4a6458}
+.sf-kind{font-size:11px;font-weight:bold;letter-spacing:1.25px;text-transform:uppercase;color:var(--teal-deep)}
 .sio-folders[data-mode=concept] .sf-kind{color:#83570f}
 .sf-info h3{margin:8px 0 11px;font-size:22px;line-height:1.25}
-.sf-info code{display:block;padding:9px 10px;background:#e8f4f1;color:#144d46;font-size:13px}
+.sf-info code{display:block;padding:9px 10px;background:var(--teal-wash);color:var(--teal-ink);font-size:13px}
 .sf-info p{margin:16px 0 0;line-height:1.6}
-.sf-info .sf-tip{padding-top:15px;border-top:1px solid #dce2db;color:#476044;font-size:14px}
+.sf-info .sf-tip{padding-top:15px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
 @container(max-width:780px){
   .sf-columns{grid-template-columns:1fr}
   .sf-tree{max-height:315px;padding:9px 8px}

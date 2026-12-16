@@ -1,0 +1,13 @@
+/* SiOneScreen. Helle Flächen, dunkle Navigation und Akzente der Lernmodelle. */
+:root {
+  --teal: #087e7e;
+  --teal-deep: #145e60;
+  --teal-ink: #075657;
+  --teal-on-dark: #56e0c8;
+  --teal-on-dark-hover: #88f2df;
+  --on-teal: #dcffef;
+  --teal-wash: #e4f5f4;
+  --teal-border: #b6dcdb;
+  --night: #0a1922;
+  --sidebar: #142733;
+}

@@ -99,32 +99,32 @@ async function render(browser) {
   <title>SiOneScreen · Easy Screen für den Service</title><style>
     @page{size:1440px 810px;margin:0}
     *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-    body,h1,h2,p,figure{margin:0}body{font-family:Arial,sans-serif;color:#21302e}
-    section{background:#f6f8f4;width:1440px;height:810px;break-after:page;padding:0 62px;display:grid;grid-template-rows:83px 106px 1fr 96px}
+    body,h1,h2,p,figure{margin:0}body{font-family:Arial,sans-serif;color:#20323b}
+    section{background:#f5f8f9;width:1440px;height:810px;break-after:page;padding:0 62px;display:grid;grid-template-rows:83px 106px 1fr 96px}
     section:last-child{break-after:auto}
-    a{color:#006956;text-underline-offset:5px}
+    a{color:#145e60;text-underline-offset:5px}
     header,header a,footer{display:flex;align-items:center}
-    header,footer{border-bottom:1px solid #c9d6cb;gap:26px}
+    header,footer{border-bottom:1px solid #d5e2e4;gap:26px}
     header a{gap:12px;font-size:23px;font-weight:bold}
-    footer{border-top:1px solid #c9d6cb;border-bottom:none;justify-content:space-between;font-size:17px}
+    footer{border-top:1px solid #d5e2e4;border-bottom:none;justify-content:space-between;font-size:17px}
     header a,footer a{text-decoration:none;color:inherit}
     header b,header span,.eyebrow{letter-spacing:2px;text-transform:uppercase;font-size:16px}
-    header b{color:#4a665a}header span{margin-left:auto}
+    header b{color:#145e60}header span{margin-left:auto}
     h2{font-size:52px;align-self:center;letter-spacing:-1.6px}
     main{min-height:0;display:grid;align-items:center;gap:54px;grid-template-columns:800px 1fr;padding-bottom:22px}
     figure{display:flex;flex-direction:column;align-items:center;gap:18px}
     figure img{max-width:100%;max-height:490px;border-radius:10px}
-    aside{display:grid;gap:28px}strong{font-size:25px}p{font-size:23px;line-height:1.35;color:#465551;margin-top:8px}
+    aside{display:grid;gap:28px}strong{font-size:25px}p{font-size:23px;line-height:1.35;color:#425c65;margin-top:8px}
     .wide main{grid-template-columns:1fr;gap:20px}.wide figure img{max-height:314px}
     .wide aside{grid-template-columns:1fr 1fr;gap:58px}.slide08 main{grid-template-columns:730px 1fr}
-    .open{padding:16px 24px;background:#1f463a;color:#ecffb7;font-weight:bold;border-radius:7px;font-size:21px}
+    .open{padding:16px 24px;background:#145e60;color:#dcffef;font-weight:bold;border-radius:7px;font-size:21px}
     .cover{grid-template-rows:83px 1fr 96px;background:#142b36;color:white}
-    .cover header,.cover footer{border-color:#3a525c}.cover header b,.eyebrow,.cover h1 span{color:#6be3d3}
+    .cover header,.cover footer{border-color:#3a525c}.cover header b,.eyebrow,.cover h1 span{color:#56e0c8}
     .cover main{padding-bottom:0;grid-template-columns:1fr 718px;gap:35px}
     .cover h1{font-size:79px;letter-spacing:-3px;line-height:1.04;margin:27px 0}
     .cover p{font-size:27px;color:#dfedea;max-width:490px}
     .cover figure img{max-height:559px;border:1px solid #426070;border-radius:12px}
-    .cover .open{background:#cbec7e;color:#132b27}
+    .cover .open{background:#56e0c8;color:#0a1922}
   </style></head><body>
     <section class="cover">${header('00','Lernwerkstatt · Version 0.1.3')}
     <main><div><b class="eyebrow">SINUMERIK</b><h1>Easy Screen<br><span>für den Service</span></h1>

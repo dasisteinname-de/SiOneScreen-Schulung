@@ -203,6 +203,10 @@ async function check(browser) {
   assert.deepEqual(paths.chapters.slice(2, 8), ['editor','twin','elemente','signale','rueckmeldung','softkeys']);
   assert.equal(paths.chapters.at(-1), 'diskussion');
   assert.equal(await page.locator('.chooser a').count(), paths.chapters.length - 1);
+  const menuColours = await page.locator('.chooser .symbol').evaluateAll(elements =>
+    elements.map(el => [getComputedStyle(el).backgroundColor, getComputedStyle(el).color].join('/')));
+  assert.equal(menuColours.length, paths.chapters.length - 1);
+  assert.deepEqual([...new Set(menuColours)], ['rgb(20, 94, 96)/rgb(220, 255, 239)']);
   const visit = async route => page.evaluate(async route => {
     const hash = '#/' + route;
     if (location.hash === hash) return;
@@ -292,15 +296,61 @@ async function check(browser) {
     }
   }
   await visit('diskussion');
-  assert.equal(await page.locator('.study').count(), 3);
-  assert.equal(await page.locator('.archive a').count(), 3);
-  const pages = await page.locator('.study, .archive a').evaluateAll(nodes => nodes.map(n => n.href));
-  assert.equal(new Set(pages).size, 6);
+  const entries = page.locator('.study');
+  const pages = await entries.evaluateAll(nodes => nodes.map(n => n.href));
+  assert.equal(new Set(pages).size, 3);
   assert(!pages.some(link => link.includes('navigation.html')));
-  for (const url of pages) {
-    await page.goto(url);
-    assert(await page.title(), url);
-    if (url.includes('/diskussion/')) assert(await page.locator('a[href*="#/diskussion"]').count(), url);
+  const back = page.locator('a.sio-return[href="../index.html#/diskussion"]');
+  async function checkReturn() {
+    // Ein Klick scrollt automatisch. Sichtbarkeit deshalb zuerst prüfen.
+    assert(await back.isVisible(), page.url());
+    assert(await back.evaluate(link => {
+      const r = link.getBoundingClientRect();
+      return r.top >= 0 && r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight &&
+        link.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2));
+    }), 'Rückweg verdeckt oder außerhalb des Fensters · ' + page.url());
+  }
+  async function returnFrom(model) {
+    await checkReturn();
+    await model.locator('main').evaluate(el =>
+      window.scrollTo({top: el.ownerDocument.documentElement.scrollHeight, behavior: 'instant'}));
+    await checkReturn();
+    await back.click();
+    await page.waitForURL(/#\/diskussion$/);
+    await entries.first().waitFor();
+    assert.equal(await entries.count(), 3);
+  }
+  async function checkGerman(url) {
+    await page.waitForURL(url);
+    await page.locator('html[lang=de] main h1').waitFor();
+    assert.doesNotMatch(await page.locator('body').innerText(), /\p{Script=Cyrillic}/u);
+    assert(await page.locator('main button:enabled').count());
+    assert(await page.locator('.sio-language').isVisible());
+  }
+  for (const width of [1440, 390, 320]) {
+    await page.setViewportSize({width, height: 780});
+    for (const [i,url] of pages.entries()) {
+      await entries.nth(i).click();
+      await checkGerman(url);
+      const original=await page.locator('a.sio-language').evaluate(link=>link.href);
+      await returnFrom(page);
+      await entries.nth(i).click();
+      await page.locator('a.sio-language').click();
+      await page.waitForURL(original);
+      const model = page.frameLocator('iframe[src*="originale/"]');
+      await model.locator('html[lang=ru] main h1').waitFor();
+      assert(await model.locator('button:enabled').count());
+      await returnFrom(model);
+      if (width === 1440) {
+        // Alte URLs und der Sprachwechsel im Archiv müssen beide auf Deutsch führen.
+        await page.goto(original);
+        await page.locator('a.sio-language').click();
+        await checkGerman(url);
+        await page.goto(original.split('?')[0]);
+        await checkGerman(url);
+        await returnFrom(page);
+      }
+    }
   }
   await page.goto(new URL('diskussion/navigation.html#bild', start).href);
   await page.waitForURL(/#\/softkeys$/);

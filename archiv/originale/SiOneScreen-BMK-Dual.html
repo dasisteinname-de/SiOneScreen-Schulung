@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SiOneScreen · Двойная индикация BMK</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--a:#53e2c8;--p:#152937;--l:#314958;--m:#acc2d1;--bg:#0e1c26}
+body{margin:0;background:var(--bg);color:#eff7fa;font:15px/1.45 "Segoe UI",Arial,sans-serif}
+main{width:min(1230px,96vw);margin:0 auto}
+header,.row,.top,footer,.between{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.between,.top{justify-content:space-between}
+header{height:64px;border-bottom:1px solid var(--l);font-weight:600}
+.brand{font-size:19px;letter-spacing:-.7px}.logo{background:var(--a);color:#103138;padding:2px 9px;border-radius:8px;font-weight:800}
+.small,small,footer{font-size:13px;color:var(--m);font-weight:400}
+.off{font-size:13px;color:var(--a);font-weight:500;display:flex;align-items:center;gap:8px}
+.off:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--a)}
+h1{font-size:clamp(22px,2.4vw,30px);letter-spacing:-.6px;font-weight:600;margin:0}
+.top{margin:20px 0 16px}
+button,input,select{cursor:pointer;accent-color:var(--a);font:inherit}
+button,select{padding:7px 12px;border:1px solid #476376;background:#182e3d;color:#eef8fc;border-radius:6px}
+button:hover,select:hover{border-color:var(--a)}
+button[aria-pressed=true]{color:#102633;background:var(--a);font-weight:600}
+:focus-visible{outline:2px solid #ffca72;outline-offset:2px}
+label{display:flex;align-items:center;gap:8px;cursor:pointer}input[type=checkbox]{width:17px;height:17px;margin:0}
+#demo{display:grid;grid-template-columns:minmax(0,1fr) 305px;gap:16px;align-items:start}
+.scene,aside{border-radius:11px;background:var(--p);border:1px solid var(--l);overflow:hidden}
+.scene{background:#10222f}
+.bar{padding:13px 18px;font-size:12px;letter-spacing:1.55px;font-weight:600;color:#afc7d7;border-bottom:1px solid var(--l);background:var(--p)}
+svg{display:block;width:100%;user-select:none;touch-action:manipulation}
+svg text{font-family:"Segoe UI",Arial,sans-serif;fill:#edf6fb}
+svg .val{font-weight:600;font-size:20px;font-variant-numeric:tabular-nums}
+svg .trace{fill:none;stroke-width:2.1;stroke-linejoin:round}
+svg .bmk{cursor:pointer;outline:none}
+.tile{fill:#1a3344;stroke:#375465;stroke-width:1.5}
+.bmk:hover .tile,.bmk:focus-visible .tile,.bmk.sel .tile{fill:#1a4049;stroke:#50dfc9;stroke-width:2}
+.bmk:hover .trace,.bmk.sel .trace,.bmk:focus-visible .trace{stroke-width:3.3}
+.bmk:focus-visible .tile{stroke:#ffca72}
+.tag{fill:#acbfcd;font:600 14px "Consolas",monospace;letter-spacing:1px}
+.bmk.sel .tag{fill:var(--a)}
+.hint{padding:13px 17px;border-top:1px solid var(--l);font-size:14px;color:#b9cdd9;min-height:48px}
+aside{padding:18px}
+select{display:block;width:100%;padding:8px;margin:7px 0 11px;font-size:15px}
+h2{font-size:12px;letter-spacing:1.45px;text-transform:uppercase;font-weight:600;color:var(--m);margin:0 0 9px}
+strong{font-variant-numeric:tabular-nums;color:var(--a);font-size:19px}
+section{padding:16px 0 0;margin-top:16px;border-top:1px solid var(--l)}
+aside label{font-size:14px}#colors label{justify-content:space-between;margin:9px 0;gap:6px}
+code{font:13px Consolas,monospace;color:#c4d6e1;margin-left:auto}
+input[type=color]{height:29px;width:39px;background:#10212c;border:1px solid #557080;padding:2px;border-radius:5px}
+input[type=color]::-webkit-color-swatch-wrapper{padding:1px}input[type=color]::-webkit-color-swatch{border:none;border-radius:2px}
+input[type=range]{width:100%;margin:12px 0 8px;display:block}
+#states{display:flex;gap:5px;margin:10px 0}#states button{font-size:14px;flex:auto;padding:7px 4px}
+#display label{margin-bottom:9px}.note{font-size:13px;line-height:1.48;color:var(--m);margin:10px 0 0}#display .note{margin:0}
+footer{justify-content:space-between;padding:15px 0 22px}
+[hidden]{display:none!important}
+@media(max-width:950px){#demo{grid-template-columns:1fr}aside{display:grid;grid-template-columns:1fr 1fr;gap:18px}aside section{padding:0;margin:0;border:0}}
+@media(max-width:620px){main{width:96vw}header{height:auto;padding:12px 0}aside{display:block}aside section{margin-top:16px;border-top:1px solid var(--l);padding-top:16px}.top .row{font-size:14px}.bar{font-size:10px;padding:12px}.top{margin:12px 0}.hint{font-size:13px}.scene{overflow-x:auto}.scene svg{min-width:640px}}
+</style></head>
+<body><main>
+<header><div class="row brand"><span class="logo">S</span>SiOneScreen <span class="small">/　BMK LED</span></div><div class="off">Макет · Тестовые данные</div></header>
+<div class="top"><h1>Показания на шпинделе</h1><div class="row"><label><input id="all" type="checkbox" checked>Все показания на схеме</label><button id="reset">Сбросить</button></div></div>
+<div id="demo">
+<div class="scene">
+<div class="bar between"><span>ШПИНДЕЛЬ · SP1</span><span>КАРТОЧКИ BMK</span></div>
+<svg viewBox="0 0 880 540" aria-label="Схема шпинделя в разрезе. Выберите точку или карточку BMK.">
+<defs>
+<pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="0.9" fill="#284252"/></pattern>
+<linearGradient id="steel"><stop stop-color="#4f6577"/><stop offset=".12" stop-color="#a8bdce"/><stop offset=".34" stop-color="#e4ecf1"/><stop offset=".57" stop-color="#a3b8c5"/><stop offset=".83" stop-color="#617889"/><stop offset="1" stop-color="#384e61"/></linearGradient>
+<linearGradient id="turned"><stop stop-color="#314757"/><stop offset=".26" stop-color="#728b9f"/><stop offset=".58" stop-color="#435b6c"/><stop offset="1" stop-color="#2b4353"/></linearGradient>
+<linearGradient id="copper"><stop stop-color="#90563e"/><stop offset=".5" stop-color="#ecad7a"/><stop offset="1" stop-color="#ae6e45"/></linearGradient>
+<pattern id="winding" width="40" height="8" patternUnits="userSpaceOnUse"><rect width="40" height="8" fill="url(#copper)"/><path d="M0 0H40" stroke="#533a30" stroke-width="2"/></pattern>
+<pattern id="fin" width="200" height="10" x="130" patternUnits="userSpaceOnUse"><rect width="200" height="10" fill="url(#turned)"/><path d="M0 1H200" stroke="#829aab"/><path d="M0 9H200" stroke="#162b39" stroke-width="3"/></pattern>
+<pattern id="section" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#617b8e"/><path d="M0 8L8 0" stroke="#a1b7c8" stroke-width="1"/></pattern>
+<g id="ball"><circle r="9" fill="#b9cbd6" stroke="#152938" stroke-width="2"/><circle cx="-2" cy="-2" r="4" fill="#e1ecf3"/></g>
+<g id="bolt"><circle r="6" fill="#233e52" stroke="#96abba"/><path d="M-3 -1.5L0 -3 3 -1.5 3 1.5 0 3 -3 1.5Z" fill="#8095a2"/></g>
+</defs>
+<rect width="880" height="540" fill="url(#grid)"/>
+<g stroke="#142a39" stroke-width="1.2">
+<path d="M215 17V523" stroke="#59768a" stroke-dasharray="16 4 3 4"/>
+<rect x="179" y="24" width="72" height="34" rx="4" fill="url(#steel)"/>
+<path d="M151 28h19v31h-19zM260 28h19v31h-19z" fill="url(#turned)"/>
+<path d="M158 30v-9h-41v18M270 30v-9h40v15" fill="none" stroke="#7793a4" stroke-width="5"/>
+<path fill="url(#steel)" d="M134 56l10-9h142l10 9v49H134Z"/>
+<rect x="117" y="80" width="196" height="26" rx="3" fill="url(#steel)"/>
+<use href="#bolt" x="134" y="93"/><use href="#bolt" x="296" y="93"/>
+<rect x="126" y="105" width="178" height="219" fill="url(#turned)"/>
+<path d="M126 116h178v150H126Z" fill="url(#fin)"/>
+<rect x="115" y="271" width="200" height="36" rx="3" fill="url(#steel)"/>
+<use href="#bolt" x="130" y="289"/><use href="#bolt" x="300" y="289"/>
+<path d="M136 312h158v49l-20 21H156l-20-21Z" fill="url(#steel)"/>
+<rect x="130" y="363" width="170" height="18" rx="2" fill="url(#turned)"/>
+<path d="M151 381h128v46l-17 13h-94l-17-13Z" fill="url(#steel)"/>
+<path d="M168 438h94v20l-5 7h-84l-5-7Z" fill="url(#turned)"/>
+<path d="M180 463h70v13h-70zM187 476h56l-13 25h-30z" fill="url(#steel)"/>
+<path d="M215 50h53l13 22v47h8v145h-10v67l-23 42v45l-13 23h-28Z" fill="url(#section)"/>
+<path d="M215 68h41v40h-6v15h27v132h-14v73l-16 31v62h-32Z" fill="#182e3d"/>
+<rect x="243" y="121" width="32" height="133" rx="7" fill="url(#winding)"/>
+<path d="M215 109h19v173h-19z" fill="url(#steel)"/>
+<path d="M215 265h28v64l-12 33h-16zM215 366h26l-3 53h-23z" fill="url(#steel)"/>
+<path d="M213 91V454" stroke="#2f4757" stroke-width="5"/>
+<use href="#ball" x="245" y="78"/><use href="#ball" x="245" y="97"/>
+<use href="#ball" x="253" y="286"/><use href="#ball" x="253" y="307"/>
+<path d="M228 344l18 11-11 38h-8z" fill="#88a5b8"/>
+<path d="M147 332h46m-46 6h46m-46 6h46" stroke="#7d99ac" stroke-width="2"/>
+<path d="M159 392h37m-37 5h37m-37 5h37M179 450h68" stroke="#466071" stroke-width="2"/>
+</g>
+<g id="readings"></g>
+</svg>
+<div class="hint">Выбери кружок на шпинделе или карточку BMK. У каждого датчика свои настройки.</div>
+</div>
+<aside>
+<div>
+<h2>Выбранный датчик</h2>
+<select id="choose" aria-label="Датчик"></select>
+<div class="between"><span id="kind" class="small"></span><strong id="current" aria-live="polite"></strong></div>
+</div>
+<section id="display">
+<h2>На схеме</h2>
+<label><input id="enabled" type="checkbox" checked><span id="showLabel">Показать значение</span></label>
+<p class="note">При отключении останется точка. Карточка всегда показывает значение.</p>
+</section>
+<section>
+<h2>Цвета</h2><div id="colors"></div>
+</section>
+<section>
+<h2>Проверка сигнала</h2>
+<div id="numeric"><div class="between"><span class="small">0 °C</span><span class="small">100 °C</span></div>
+<input type="range" min="0" max="100" step="0.1" id="reading" aria-label="Тестовая температура"></div>
+<div id="states"><button id="off" type="button">0 · Выкл.</button><button id="on" type="button">1 · Вкл.</button></div>
+<label><input id="missing" type="checkbox">Нет данных</label>
+<p class="note" id="source"></p></section>
+</aside>
+</div>
+<footer><span>Один источник для карточки и точки · Без подключения к станку</span><span>Условная схема · Значения для примера</span></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const defs=[
+ ['T04','Головка шпинделя',32.6,258,76],
+ ['T03','Двигатель',48.5,258,180],
+ ['T02','Середина шпинделя',34.8,253,286],
+ ['B01','Зажим инструмента',1,235,358],
+ ['T01','Нос шпинделя',37.2,238,431]];
+let sensors,selected;
+function reset(){
+ sensors=defs.map(([code,label,value,x,y],i)=>({code,label,value,x,y,bit:code[0]==='B',line:'#84aec5',pin:'#63dcd0',on:'#54e3ad',off:'#a7b6c7',lost:'#ffca6b',enabled:true,missing:false}));
+ choose(4)
+}
+function fmt(s){return s.missing?'?':s.bit?String(s.value):s.value.toFixed(1).replace('.',',')+' °C'}
+function draw(){
+ const s=sensors[selected];
+ $('current').textContent=fmt(s);
+ $('all').checked=sensors.every(o=>o.enabled);$('all').indeterminate=!$('all').checked&&sensors.some(o=>o.enabled);
+ $('on').setAttribute('aria-pressed',String(!s.missing&&s.value===1));
+ $('off').setAttribute('aria-pressed',String(!s.missing&&s.value===0));
+ $('readings').innerHTML=sensors.map((o,i)=>{
+   let {x,y,bit,enabled,missing,value}=o, cy=62+i*104;
+   let ptColor=!enabled?o.pin:missing?o.lost:bit?(value?o.on:o.off):o.pin;
+   let cardColor=missing?'#ffcd75':bit&&!value?'#c5d3df':'#61ead1';
+   let text=fmt(o),tip=missing?'?':value;
+   let mark=bit&&enabled?
+     `<circle cx="${x}" cy="${y}" r="16" stroke="#0c1b27" stroke-width="3" fill="${ptColor}"/><circle cx="${x}" cy="${y}" r="11" fill="#10212d"/><text x="${x}" y="${y+6}" font-size="17" font-weight="700" text-anchor="middle">${tip}</text>`:
+     `<circle cx="${x}" cy="${y}" r="8" fill="${ptColor}" stroke="#0b1c28" stroke-width="3"/>`;
+   let label=enabled&&!bit?
+     `<rect x="${x-123}" y="${y-19}" width="109" height="38" rx="6" stroke="${ptColor}" stroke-width="2" fill="#0b1c28"/><text class="val" x="${x-68}" y="${y+7}" text-anchor="middle">${text}</text>`:'';
+   return `<g class="bmk ${i===selected?'sel':''}" data-index="${i}" role="button" aria-pressed="${i===selected}" aria-label="${o.label}, ${missing?'нет данных':text}" tabindex="0">
+   <path class="trace" d="M${x} ${y} L454 ${cy} H520" stroke="${o.line}"/>
+   <path d="M${x} ${y} L454 ${cy} H520" fill="none" stroke="transparent" stroke-width="20"/>
+   <circle cx="${x}" cy="${y}" r="19" fill="transparent"/>
+   ${mark}${label}
+   <rect class="tile" x="520" y="${cy-39}" width="334" height="78" rx="7"/>
+   <text x="539" y="${cy-8}" class="tag">${o.code}</text>
+   <text x="539" y="${cy+19}" font-size="17">${o.label}</text>
+   <rect x="738" y="${cy-19}" width="101" height="38" rx="5" fill="#0e2431"/>
+   <text class="val" x="788" y="${cy+7}" text-anchor="middle" style="fill:${cardColor}">${text}</text>
+   </g>`
+ }).join('');
+}
+function choose(index){
+ selected=index;
+ let s=sensors[index];
+ $('choose').value=String(index);
+ $('kind').textContent=s.bit?'BOOL · Состояние':'REAL · Температура';
+ $('showLabel').textContent=s.bit?'Состояние в точке':'Число рядом с точкой';
+ $('enabled').checked=s.enabled;
+ $('missing').checked=s.missing;
+ $('states').hidden=!s.bit;$('numeric').hidden=s.bit;
+ $('reading').value=s.value;
+ for (let k of ['reading','on','off']) $(k).disabled=s.missing;
+ let fields=[['line','Линия']];
+ if(s.bit&&s.enabled)fields.push(['on','Активно · 1'],['off','Неактивно · 0']);
+ else fields.push(['pin','Точка']);
+ if(s.enabled)fields.push(['lost','Нет данных · ?']);
+ $('colors').innerHTML=fields.map(([id,text])=>`<label>${text}<code>${s[id].toUpperCase()}</code><input type="color" value="${s[id]}" aria-label="${text}" data-color="${id}"></label>`).join('');
+ $('source').textContent='Локальный сигнал DEMO.'+s.code;
+ draw();
+}
+$('colors').oninput=e=>{let f=e.target;sensors[selected][f.dataset.color]=f.value;f.previousElementSibling.textContent=f.value.toUpperCase();draw()};
+$('choose').innerHTML=defs.map(([code,label],i)=>`<option value="${i}">${code}　${label}</option>`).join('');
+$('choose').onchange=e=>choose(+e.target.value);
+function pick(e){
+ let g=e.target.closest('.bmk');if(!g)return;
+ choose(+g.dataset.index);if(e.type==='keydown')$('readings').children[selected].focus();
+}
+$('readings').onclick=pick;
+$('readings').onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();pick(e)}};
+$('enabled').onchange=e=>{sensors[selected].enabled=e.target.checked;choose(selected)};
+$('all').onchange=e=>{sensors.forEach(s=>s.enabled=e.target.checked);choose(selected)};
+$('missing').onchange=e=>{sensors[selected].missing=e.target.checked;choose(selected)};
+$('reading').oninput=e=>{sensors[selected].value=+e.target.value;draw()};
+$('off').onclick=()=>{sensors[selected].value=0;draw()};
+$('on').onclick=()=>{sensors[selected].value=1;draw()};
+$('reset').onclick=reset;
+reset()
+</script></body></html>

@@ -8,7 +8,7 @@
 .tr-channels label:nth-child(2),.tr-sliders label+label{color:#ffc16a}
 .tr-channels output{font-size:16px;min-width:4ch}
 .trend-lab select,.tr-tools button{border:1px solid #466579;border-radius:5px;background:#1a3344;color:#edf4fa;padding:7px 10px;min-height:37px;cursor:pointer;font-size:14px}
-.trend-lab button[aria-pressed=true]{border-color:#65decd;color:#65decd}
+.trend-lab button[aria-pressed=true]{border-color:var(--teal-on-dark);color:var(--teal-on-dark)}
 .trend-lab select:disabled{opacity:.52}
 .tr-channels select{min-width:0;flex:1}
 .tr-chart{position:relative;margin:0 10px}
@@ -22,7 +22,7 @@
 .tr-tools label{cursor:pointer;display:flex;align-items:center;gap:7px;margin-right:6px}
 .tr-tools input{accent-color:#55e3cf;width:16px;height:16px;margin:0}
 .tr-tools button:hover,.tr-channels select:hover{border-color:white}
-.tr-tools [data-tr=csv]{margin-left:auto;background:#55e3cf;color:#0c2433;font-weight:bold;border-color:transparent}
+.tr-tools [data-tr=csv]{margin-left:auto;background:var(--teal-on-dark);color:#0c2433;font-weight:bold;border-color:transparent}
 .tr-bottom{padding-top:0;font-size:13px;color:#bcd3de;justify-content:space-between}
 @container(max-width:820px){
   .tr-channels{grid-template-columns:1fr 1fr;gap:8px}

@@ -24,7 +24,7 @@ Die Kapitel 01–10 beschreiben den Editor, die lokale Vorschau und die Grenzen 
 | [Linien](diskussion/linien.html) | Schräge und verschiebbare Verbindungen |
 | [Doppelanzeige](diskussion/doppelanzeige.html) | Werte an der Karte und am Messpunkt |
 | [Stile](diskussion/stile.html) | Farbsätze, Rahmen, Radien und simulierte Profilwahl |
-| [Archiv](archiv/) | Russische HTML-Originale mit SHA-256-Prüfsummen |
+| [Archiv](https://dasisteinname-de.github.io/SiOneScreen-Schulung/#/diskussion) | Die Modelle starten auf Deutsch. „Original (RU)“ öffnet die historische Fassung. |
 
 ## Nutzung und Pflege
 
@@ -32,7 +32,7 @@ Die Kapitel 01–10 beschreiben den Editor, die lokale Vorschau und die Grenzen 
 - Für die lokale Nutzung das ZIP vollständig entpacken und `index.html` in einem Browser mit JavaScript öffnen. Falls lokale Dateien gesperrt sind, die veröffentlichte Website oder einen lokalen Webserver verwenden.
 - Kapitel, Schritte und Wissensfragen stehen in `content/kurs.js`. Die Kennungen bestehender Kapitel und Elemente für geteilte Links beibehalten. Das Kursmenü und die Verweise auf die Entwürfe stehen in `app.js`.
 - Die Modelle stehen in `content/werkstatt.js`, `content/elemente.js`, `content/spieler.js`, `content/praxis.js`, `content/trend.js` und `content/ordner.js`. Bei einem Versionswechsel die Beispiele im Editor testen, Abbildungen mit Übungsdaten erneuern und den Versionsstand in der Oberfläche aktualisieren.
-- Neue Entwürfe erhalten eigene Dateien unter `diskussion/`. Die Originale unter `archiv/` unverändert lassen. Vor einer Veröffentlichung alle Beispiele auf Kundendaten, Pfade und echte Signaladressen prüfen.
+- Neue Entwürfe erhalten eigene Dateien unter `diskussion/`. Die Originale unter `archiv/originale/` unverändert lassen. Alte Links unter `archiv/` öffnen die deutsche Fassung. Nur die ausdrückliche Auswahl „Original (RU)“ lädt den unveränderten Entwurf. Beide Ansichten führen über „Zurück zur Diskussion“ direkt zum Kapitel 11. Vor einer Veröffentlichung alle Beispiele auf Kundendaten, Pfade und echte Signaladressen prüfen.
 
 ### Tests für die Redaktion
 

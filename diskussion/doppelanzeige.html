@@ -4,7 +4,7 @@
 <title>SiOneScreen · BMK-Doppelanzeige</title>
 <style>
 *{box-sizing:border-box}
-:root{color-scheme:dark;--a:#53e2c8;--p:#152937;--l:#314958;--m:#acc2d1;--bg:#0e1c26}
+:root{color-scheme:dark;--a:var(--teal-on-dark,#53e2c8);--p:#152937;--l:#314958;--m:#acc2d1;--bg:#0e1c26}
 body{margin:0;background:var(--bg);color:#eff7fa;font:15px/1.45 "Segoe UI",Arial,sans-serif}
 main{width:min(1230px,96vw);margin:0 auto}
 header,.row,.top,footer,.between{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
@@ -54,16 +54,20 @@ footer{justify-content:space-between;padding:15px 0 22px}
 [hidden]{display:none!important}
 @media(max-width:950px){#demo{grid-template-columns:1fr}aside{display:grid;grid-template-columns:1fr 1fr;gap:18px}aside section{padding:0;margin:0;border:0}}
 @media(max-width:620px){main{width:96vw}header{height:auto;padding:12px 0}aside{display:block}aside section{margin-top:16px;border-top:1px solid var(--l);padding-top:16px}.top .row{font-size:14px}.bar{font-size:10px;padding:12px}.top{margin:12px 0}.hint{font-size:13px}.scene{overflow-x:auto}.scene svg{min-width:640px}}
-.context{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;color:#c5d6e1;font:13px/1.5 "Segoe UI",Arial,sans-serif}
-.context a{display:inline-flex;align-items:center;min-height:36px;color:#68e4d1;text-decoration:underline;text-underline-offset:3px}
-.context a:hover{color:white}
-.context a:focus-visible{outline:2px solid #ffc45a;outline-offset:1px}
 header{height:auto;min-height:56px;padding:8px 0}
 #states button:disabled{opacity:.55;cursor:default}
 @media(max-width:620px){.top .row{max-width:100%}.scene .hint{width:93vw;position:sticky;left:0}}
-</style></head>
-<body><main>
-<div class="context"><a href="../index.html#/diskussion" target="_top">← Zur Diskussion</a><span>Konzept · kein Serienstand</span></div>
+</style>
+<link rel="stylesheet" href="../assets/discussion.css"></head>
+<body>
+<div class="sio-bar">
+  <div class="sio-bar-inner">
+    <a class="sio-return" lang="de" href="../index.html#/diskussion">Zurück zur Diskussion</a>
+    <span>Konzept · kein Serienstand</span>
+    <a class="sio-language" href="../archiv/SiOneScreen-BMK-Dual.html?lang=ru" title="Russisches Original im Archiv öffnen">Original (RU)</a>
+  </div>
+</div>
+<main>
 <header><div class="row brand"><span class="logo">S</span>SiOneScreen <span class="small">/　BMK LED</span></div><div class="off">Offline-Modell · Testdaten</div></header>
 <div class="top"><h1>Messwerte an der Spindel</h1><div class="row"><label><input id="all" type="checkbox" checked>Alle Werte an der Spindel anzeigen</label><button id="reset">Zurücksetzen</button></div></div>
 <div id="demo">

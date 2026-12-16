@@ -1,0 +1,78 @@
+@import url("palette.css");
+/* Gleicher Rückweg für die deutschen Modelle und die ursprünglichen Archivansichten. */
+html { scroll-padding-top: 68px }
+.sio-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  box-sizing: border-box;
+  background: var(--night);
+  color: #b6cbd6;
+  border-bottom: 1px solid #33505f;
+  box-shadow: 0 3px 12px #060e1626;
+  font: 14px/1.35 "Segoe UI", Arial, sans-serif;
+}
+.sio-bar-inner {
+  width: min(96%,1232px);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+}
+.sio-language {
+  margin-left: auto;
+  flex: none;
+  padding: 11px 12px;
+  border-radius: 6px;
+  border: 1px solid #476471;
+  color: var(--teal-on-dark);
+  font-weight: 600;
+  text-decoration: none;
+}
+.sio-language:hover { background: var(--teal-deep); color: white }
+.sio-language:focus-visible { outline: 3px solid #ffd47c; outline-offset: 3px }
+.sio-return {
+  display: inline-flex;
+  box-sizing: border-box;
+  min-height: 44px;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  border-radius: 6px;
+  background: var(--teal-on-dark);
+  color: #0a2834;
+  font-size: 15px;
+  font-weight: 650;
+  text-decoration: none;
+  touch-action: manipulation;
+}
+.sio-return::before { content: ''; width: 18px; height: 18px; flex: none; background: currentColor;
+  clip-path: polygon(0 50%,43% 7%,52% 16%,24% 44%,100% 44%,100% 56%,24% 56%,52% 84%,43% 93%); }
+.sio-return:hover { background: var(--teal-on-dark-hover) }
+.sio-return:active { background: #3cc5b4 }
+.sio-return:focus-visible { outline: 3px solid #ffd47c; outline-offset: 3px }
+.sio-archive {
+  background: #101f2a;
+  margin: 0;
+  display: grid;
+  height: 100vh;
+  height: 100dvh;
+  grid-template-rows: auto minmax(0,1fr);
+}
+.sio-archive iframe { display: block; width: 100%; height: 100%; border: 0 }
+@media (max-width: 520px) {
+  .sio-bar-inner { width: 94%; padding: 6px 0; gap: 8px }
+  .sio-language { font-size: 12px; padding: 12px 8px }
+  .sio-return { font-size: 14px; padding: 8px 10px; white-space: nowrap; gap: 7px }
+}
+@media (max-width: 610px) {
+  .sio-bar-inner > span { display: none }
+}
+@media (max-width: 350px) {
+  .sio-bar-inner { gap: 4px }
+  .sio-return { padding-inline: 8px; font-size: 13px }
+  .sio-language { padding-inline: 6px }
+}
+@media print { .sio-bar { display: none } }

@@ -82,8 +82,7 @@
       <dt>AppPool</dt><dd>Reicht ein geprüftes Austauschpaket zwischen Niederlassungen? Eine gemeinsame Bibliothek wäre eine spätere Option.</dd></dl>
     </section>
     <section class="after"><h2>Archiv der ersten Entwürfe</h2>
-    <p>Diese drei Originale dokumentieren die Diskussionen rund um 0.1.3. Die Links öffnen jeweils die ursprüngliche russische HTML-Datei.</p>
-    <ul class="archive"><li><a lang="ru" href="archiv/SiOneScreen-BMK-Leaders.html">Выноски BMK</a> · Linienführung</li><li><a lang="ru" href="archiv/SiOneScreen-BMK-Dual.html">Двойная индикация BMK</a> · Messpunkte</li><li><a lang="ru" href="archiv/SiOneScreen-Styles.html">Стили масок</a> · Stile und Profile</li></ul></section>`
+    <p>Die drei Entwürfe öffnen sich auf Deutsch. Über „Original (RU)“ können Sie die erste russische Fassung ansehen. Mit „Deutsch“ kommen Sie zur deutschen Fassung zurück.</p></section>`
   }
   function reference(){
     const defs=[
