@@ -23,10 +23,12 @@ Die Kapitel 01–10 beschreiben den Editor, die lokale Vorschau und die Grenzen 
 
 | Bereich | Inhalt |
 | --- | --- |
+| [Chronik 01 · Vom Twin zur Maschinenmaske (PDF)](docs/Chronik-Twin-0.1.6.de.pdf) | Aufnahme aus dem Twin 0.1.5, Abgleich mit der COM-Datei und Prüfplan für den Schieberegler. Der Vergleich mit Operate steht aus. |
 | [Linien](diskussion/linien.html) | Schräge und verschiebbare Verbindungen |
 | [Doppelanzeige](diskussion/doppelanzeige.html) | Werte an der Karte und am Messpunkt |
 | [Stile](diskussion/stile.html) | Farbsätze, Rahmen, Radien und simulierte Profilwahl |
 | [Zugriff](diskussion/zugriff.html) | Sichtbarkeit und Bedienung über zwei Signale und zwei Mindeststufen im lokalen Twin prüfen |
+| [11.5 · Touch-Labor](diskussion/touch-labor.html) | Acht Versuche im Browser. Die Messung bleibt auf dem Gerät. Der Kurzbericht fasst die letzte Kontaktgruppe zusammen. Die ZIP-Datei enthält die Sitzung als JSON, Ereignisse und Kontakte als CSV sowie eine Lesehilfe. |
 | [Archiv](https://dasisteinname-de.github.io/SiOneScreen-Schulung/#/diskussion) | Die Modelle starten auf Deutsch. „Original (RU)“ öffnet die historische Fassung. |
 
 ## Nutzung und Pflege

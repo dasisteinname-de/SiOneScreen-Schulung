@@ -490,7 +490,7 @@ async function check(browser) {
   await visit('diskussion');
   const entries = page.locator('.study');
   const pages = await entries.evaluateAll(nodes => nodes.map(n => n.href));
-  assert.equal(new Set(pages).size, 4);
+  assert.equal(new Set(pages).size, 5);
   assert(!pages.some(link => link.includes('navigation.html')));
   const back = page.locator('a.sio-return[href="../index.html#/diskussion"]');
   async function checkReturn() {
@@ -510,11 +510,11 @@ async function check(browser) {
     await back.click();
     await page.waitForURL(/#\/diskussion$/);
     await entries.first().waitFor();
-    assert.equal(await entries.count(), 4);
+    assert.equal(await entries.count(), 5);
   }
   async function checkGerman(url) {
     await page.waitForURL(url);
-    await page.locator('html[lang=de] main h1').waitFor();
+    await page.locator(url.endsWith('/touch-labor.html') ? 'html[lang=de] #stepTitle' : 'html[lang=de] main h1').waitFor();
     assert.doesNotMatch(await page.locator('body').innerText(), /\p{Script=Cyrillic}/u);
     assert(await page.locator('main button:enabled').count());
     assert(await page.locator('.sio-language').isVisible());
@@ -524,6 +524,16 @@ async function check(browser) {
     for (const [i,url] of pages.entries()) {
       await entries.nth(i).click();
       await checkGerman(url);
+      if(url.endsWith('/touch-labor.html')) {
+        assert.equal(await page.locator('#steps button').count(),8);
+        assert.equal(await page.locator('#pad').evaluate(e => getComputedStyle(e).touchAction),'none');
+        assert(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+1));
+        await page.locator('#lang').click();
+        assert.equal(await page.getAttribute('html','lang'),'ru');
+        await page.locator('#lang').click();
+        await returnFrom(page);
+        continue;
+      }
       if(url.endsWith('/zugriff.html')) {
         await checkAccess(page);
         await returnFrom(page);

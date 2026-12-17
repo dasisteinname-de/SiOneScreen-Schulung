@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>SiOneScreen · Touch-Labor</title>
+<style>
+*{box-sizing:border-box} :root{font:15px/1.45 "Segoe UI",Arial,sans-serif;--teal:#007572;--ink:#122f40;--muted:#4e6979;--line:#cbdbe2;--dark:#0d212e;color:var(--ink);background:#eff4f7;font-variant-numeric:tabular-nums}
+body,h1,h2,p{margin:0}button,select{font:inherit;font-weight:600;cursor:pointer;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:7px;background:white;color:var(--ink);touch-action:manipulation}
+button:hover:enabled,select:hover:enabled{background:#e5f7f5;border-color:#70a9af}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #ec941b;outline-offset:2px}
+button:disabled,select:disabled{opacity:.52;cursor:default}button.main{background:var(--teal);color:white;border-color:transparent}button.main:hover:enabled{background:#005e5c}
+header{background:#0b1c28;color:white;border-bottom:3px solid #33cdb8}
+.wrap{width:min(1480px,96%);margin:auto}header .wrap,.row,.buttons,.brand,.lead,.rangebar,.mainrow{display:flex;align-items:center;gap:12px}
+header .wrap{min-height:65px;flex-wrap:wrap;padding:9px 0}.brand{gap:9px;font-weight:700;font-size:20px;letter-spacing:-.4px}.brand svg{width:32px;height:32px}h1{font-size:19px;border-left:1px solid #396071;padding-left:14px;font-weight:500;color:#bdcfdc}
+.push{margin-left:auto}header button{background:#1b3444;color:#ebfbff;border-color:#3a5666}header button:hover:enabled{color:var(--ink)}
+#save{background:#54dec8;border-color:#54dec8;color:#072d36;display:flex;align-items:center;gap:8px}
+#save:hover:enabled{background:#89ebd4}#save svg{width:18px;height:18px}
+#machine{font-size:13px;color:#c3d6e0}.small{font-size:13px;color:var(--muted)}
+main{padding:16px 0 42px}.steps{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}.steps button{padding:6px;display:flex;gap:8px;align-items:center;justify-content:center;line-height:1.15;font-size:14px;min-height:45px}
+.steps span{display:inline-grid;flex:0 0 22px;place-items:center;width:22px;height:22px;background:#e8eff3;border-radius:20px;font-size:12px;color:#4a6070}.steps [aria-current="step"]{color:white;background:#075f69;border-color:#075f69}.steps [aria-current="step"] span,.steps button.done span{background:#52e0c3;color:#0b363d}
+.lead{padding:15px 0}.lead h2{font-size:20px;line-height:1.25;margin-bottom:4px}.lead p{color:#375669;font-size:15px}.lead div:first-child{flex:1}
+#next{min-width:110px}.field{background:var(--dark);color:white;border-radius:12px;box-shadow:0 3px 8px #18354812;overflow:hidden}
+.rangebar{padding:12px 20px;min-height:65px;background:#142f40;border-bottom:1px solid #295062;flex-wrap:wrap}
+.rangebar strong{font-size:30px;font-weight:600;color:#60ead1;line-height:1.1}#pct{font-size:16px;color:#bbd4df;border-left:1px solid #426173;padding-left:12px}
+.rangebar select{background:#0b2232;border:1px solid #456677;color:#edfaff;font-size:14px;padding:7px;min-height:38px;max-width:100%}
+#status{font-size:13px;color:#d9ecf4;display:flex;align-items:center;gap:7px}#status:before{content:'';height:8px;width:8px;background:#51dbc2;border-radius:10px}
+#pad{width:100%;height:clamp(225px,35vh,410px);position:relative;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overscroll-behavior:contain;cursor:crosshair;outline:none}
+#pad.vert{height:clamp(340px,51vh,550px)}canvas{display:block;width:100%;height:100%;pointer-events:none}
+#overlay{position:absolute;top:15px;left:20px;color:#a6c4d2;letter-spacing:1.3px;font-size:11px;font-weight:700;pointer-events:none}
+#elapsed{position:absolute;right:20px;top:12px;color:#a6c4d2;font-size:14px;pointer-events:none}.numbs{display:grid;grid-template-columns:repeat(6,1fr);background:#122c3b;border-top:1px solid #315062;padding:12px 0 14px}
+.numbs div{padding:0 18px;border-left:1px solid #2d4d60;min-width:0}.numbs div:first-child{border:0}.numbs b{display:block;font-size:18px;font-weight:600;white-space:nowrap;line-height:1.4}.numbs small{color:#b0c9d6;display:block;font-size:12px;margin-bottom:2px}
+.note{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:11px 2px}
+#feedback{font-weight:600;color:var(--teal)}#warning{background:#fff2cf;color:#723f05;padding:12px;border:1px solid #e8c572;border-radius:8px;margin:10px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card{background:white;border:1px solid #d5e0e5;border-radius:10px;overflow:hidden;min-width:0;padding:16px 18px}.card h2{font-size:16px}#trace{height:127px;margin-top:8px}#logs{overflow:auto;max-height:210px}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:13px;text-align:right}th{color:var(--muted);font-size:12px;font-weight:600;background:white;position:sticky;top:0}td,th{padding:7px 5px;border-bottom:1px solid #deeaee}th:first-child,td:first-child{text-align:left}td.empty{white-space:normal;color:var(--muted);text-align:left;padding-top:22px;border:none}
+footer{padding:14px 0}.buttons{gap:8px;flex-wrap:wrap}#reset{color:#963321}
+details{margin-top:12px;border-top:1px solid #cadbe2;padding-top:10px}summary{cursor:pointer;font-weight:600;color:#245568}details div{padding:6px 0 0 0;max-width:940px;font-size:14px}details p{margin:7px 0}#diagnose{overflow-wrap:anywhere}
+#notice{font-size:14px;font-weight:600;color:#0a685e;max-width:720px}
+@media(max-width:1100px){#machine{display:none}.steps button{font-size:13px;gap:4px}.numbs div{padding:0 10px}.numbs b{font-size:16px}.grid{grid-template-columns:1fr 1.12fr}}
+@media(max-width:910px){.steps{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:1fr}.numbs{grid-template-columns:repeat(3,1fr);row-gap:12px}.lead{align-items:flex-start;gap:8px}.lead h2{font-size:18px}.rangebar{padding:9px 12px;gap:9px}.rangebar strong{font-size:25px}#status{order:4;flex-basis:100%}header .wrap{gap:8px}}
+@media(max-width:610px){h1{display:none}.wrap{width:95%}.lead{flex-wrap:wrap}.lead div:first-child{flex:1 0 100%}.lead p{font-size:14px}.rangebar{gap:7px}.rangebar strong{font-size:22px}.rangebar select{font-size:13px}#pct{font-size:14px}.steps button{flex-direction:column;font-size:12px}.brand{font-size:15px;gap:5px}.brand svg{width:25px;height:25px}header button{font-size:13px;padding:6px 9px}#save svg{display:none}.card{padding:12px}.numbs b{font-size:14px}.numbs small{font-size:11px}.row{flex-wrap:wrap}#overlay{font-size:10px;letter-spacing:.5px;max-width:65%}}
+.steps button[aria-current="step"]:hover:enabled{background:#086a76;color:white}.session{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:9px 0}.session #copy{color:#02665e}.session .note{flex:1;min-width:225px}
+#report{width:100%;height:100px;border:1px solid #93b3bd;padding:9px;color:#0c3341;resize:vertical;font:13px/1.45 monospace}
+.course{position:sticky;z-index:5;top:0;background:#075957;color:white;font-size:13px}.course .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px}.course a{color:white;font-weight:600;display:inline-flex;align-items:center;min-height:40px;text-decoration:none}.course a:hover{text-decoration:underline}
+@media(max-width:600px){.course{font-size:12px}.session{gap:4px;padding-top:10px}.session .note{padding:4px 0 10px}.numbs div{padding:0 6px}}
+@media(max-width:370px){.brand{font-size:13px}.brand svg{display:none}.steps button{font-size:11px;padding:4px 1px}.numbs b{font-size:12px}.numbs small{font-size:10px}#value{font-size:17px}#pct{font-size:13px}#direction{font-size:12px;padding:4px}}
+</style></head>
+<body>
+<nav class="course" id="course" hidden><div class="wrap"><a class="sio-return" href="../index.html#/diskussion" data-i="back"></a><a href="../docs/Chronik-Twin-0.1.6.de.pdf" target="_blank" rel="noopener">Chronik · PDF</a></div></nav>
+<header><div class="wrap"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="12" fill="#087e7e"/><path d="M37 12H15L9 20v4h28v5l-6 7H12" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M29 30h-7" stroke="#56e0c8" stroke-width="3"/></svg>SiOneScreen</div>
+<h1 data-i="title"></h1><span class="push" id="machine"></span><button id="lang" class="sio-language" aria-label="Deutsch / Русский">RU</button><button id="save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span data-i="zip"></span></button></div></header>
+<main class="wrap">
+<nav class="steps" id="steps"></nav>
+<div class="lead"><div><h2 id="stepTitle"></h2><p id="how"></p></div><div class="buttons"><button id="prev" data-i="prev"></button><button id="next" class="main"></button></div></div>
+<aside id="warning" hidden role="alert"></aside>
+<section class="field">
+<div class="rangebar"><strong id="value">1 000</strong><span id="pct">50 %</span><span id="status"></span><div class="push"></div>
+<select id="direction" aria-label="DO"></select>
+</div>
+<div id="pad" role="application"><canvas id="surface"></canvas><div id="overlay" data-i="area"></div><div id="elapsed"></div></div>
+<div class="numbs">
+<div><small data-i="contacts"></small><b id="contacts">0</b></div><div><small data-i="position"></small><b id="pos">—</b></div>
+<div><small data-i="size"></small><b id="size">—</b></div><div><small data-i="pressure"></small><b id="pres">—</b></div>
+<div><small data-i="events"></small><b id="moves">0</b></div><div><small data-i="gap"></small><b id="gap">—</b></div>
+</div></section>
+<div class="session"><button id="copy" data-i="copy"></button><div class="note"><span id="feedback" aria-live="polite"></span><span class="small" id="device"></span></div></div><textarea aria-label="Kurzbericht" readonly id="report" hidden></textarea>
+<div class="grid">
+<section class="card"><div class="row"><h2 data-i="trace"></h2><span id="traceSub" class="small push"></span></div><canvas id="trace"></canvas><p class="small" data-i="traceHelp"></p></section>
+<section class="card"><div class="row"><h2 data-i="attempts"></h2><span id="total" class="small push"></span></div><div id="logs"><table><thead><tr><th data-i="try"></th><th data-i="input"></th><th>s</th><th data-i="samples"></th><th data-i="gapShort"></th><th data-i="end"></th></tr></thead><tbody id="rows"></tbody></table></div></section>
+</div>
+<footer><div class="buttons"><button id="json">JSON</button><button id="csv">CSV</button><button id="reset" data-i="reset"></button><span id="notice" role="status"></span></div>
+<details><summary data-i="more"></summary><div id="help"></div><p class="small" id="diagnose"></p></details>
+</footer>
+</main>
+<script>
+// One contact per call. All distances use CSS pixels and all times use event timestamps.
+(function () {
+  "use strict";
+  const finite = Number.isFinite;
+  const round = value => finite(value) ? Number(value.toFixed(5)) : null;
+  const ascending = (a, b) => a - b;
+  const isMove = p => p.type === "pointermove" || p.type === "coalesced";
+  const hasXY = p => finite(p.x) && finite(p.y);
+  const cancelledBy = new Set(["pointercancel", "lostpointercapture", "abort"]);
+  const gapThresholdMs = 50;
+
+  // Linear interpolation between adjacent order statistics. Empty sets stay missing.
+  function quantile(sorted, q) {
+    if (!sorted.length) return null;
+    const index = (sorted.length - 1) * q;
+    const i = Math.floor(index);
+    return sorted[i] + (index - i) * (sorted[Math.ceil(index)] - sorted[i]);
+  }
+
+  function stats(values) {
+    const data = values.filter(finite).sort(ascending);
+    return {
+      count: data.length, min: round(data[0]), median: round(quantile(data, .5)),
+      p95: round(quantile(data, .95)), max: round(data[data.length - 1])
+    };
+  }
+
+  // Smallest observed level separation is descriptive only. Hardware resolution is unknown.
+  function levels(points, key) {
+    const values = points.map(p => p[key]).filter(finite);
+    const unique = Array.from(new Set(values)).sort(ascending);
+    let minStep = Infinity;
+    for (let i = 1; i < unique.length; ++i) {
+      minStep = Math.min(minStep, unique[i] - unique[i - 1]);
+    }
+    return {
+      count: values.length, distinct: unique.length, min: unique[0] ?? null,
+      max: unique[unique.length - 1] ?? null,
+      minStep: finite(minStep) ? Number(minStep.toPrecision(6)) : null
+    };
+  }
+
+  function cadence(moves) {
+    // Include tied timestamps in the interval distribution and elapsed-time rate.
+    // Down/up edges can include long periods with no movement.
+    const intervals = [];
+    let elapsed = 0, ties = 0, gaps = 0, invalid = 0;
+    for (let i = 1; i < moves.length; ++i) {
+      const a = moves[i - 1].t, b = moves[i].t;
+      if (!finite(a) || !finite(b) || b < a) {
+        ++invalid;
+        continue;
+      }
+      const dt = b - a;
+      intervals.push(dt);
+      elapsed += dt;
+      if (!dt) ++ties;
+      if (dt > gapThresholdMs) ++gaps;
+    }
+    const dist = stats(intervals);
+    return {
+      rateHz: elapsed && !invalid ? round(1000 * dist.count / elapsed) : null,
+      intervalCount: dist.count, intervalMinMs: dist.min, intervalMedianMs: dist.median,
+      intervalP95Ms: dist.p95, maxGapMs: dist.max, tiedIntervals: ties,
+      invalidIntervals: invalid, gapThresholdMs, largeGapCount: gaps
+    };
+  }
+
+  function jitter(moves, scenario) {
+    // Exclude down/up and, when possible, the outer 10% of move reports at each end.
+    const points = scenario === "hold" || scenario === "tap" ? moves.filter(hasXY) : [];
+    const trim = Math.floor(points.length / 10);
+    const core = points.slice(trim, points.length - trim);
+    if (core.length < 3) return { jitterPx: null, jitterCount: core.length };
+    const center = key => quantile(core.map(p => p[key]).sort(ascending), .5);
+    const x = center("x"), y = center("y");
+    const radii = core.map(p => Math.hypot(p.x - x, p.y - y)).sort(ascending);
+    return { jitterPx: round(quantile(radii, .95)), jitterCount: core.length };
+  }
+
+  function analyze(samples, opts = {}) {
+    const axis = opts.axis === "y" ? "y" : "x";
+    const reverse = !!opts.reverse, scenario = opts.scenario || "";
+    const endIndex = samples.findIndex(p => p.type === "pointerup" || cancelledBy.has(p.type));
+    const rows = endIndex < 0 ? samples : samples.slice(0, endIndex + 1);
+    const first = rows[0], last = rows[rows.length - 1];
+    const endedBy = endIndex < 0 ? null : last.type;
+    const active = rows.filter(p => p.type === "pointerdown" || isMove(p));
+    const moves = active.filter(isMove);
+    // Cancellation and capture loss may carry synthetic (0,0) coordinates.
+    const path = endedBy === "pointerup" ? active.concat(last) : active;
+    let length = 0, start, previous, repeated = 0, exits = 0, outside = 0, inside;
+    for (const p of path) {
+      if (hasXY(p)) {
+        if (!start) start = p;
+        if (previous) {
+          const d = Math.hypot(p.x - previous.x, p.y - previous.y);
+          length += d;
+          if (!d) ++repeated;
+        }
+        previous = p;
+      }
+      if (finite(p.u) && finite(p.v)) {
+        const hit = p.u >= 0 && p.u <= 1 && p.v >= 0 && p.v <= 1;
+        if (inside && !hit) ++exits;
+        if (!hit) ++outside;
+        inside = hit;
+      }
+    }
+    function fraction(p) {
+      const f = p && p[axis === "y" ? "v" : "u"];
+      return finite(f) ? Math.min(1, Math.max(0, reverse ? 1 - f : f)) : null;
+    }
+    const a = fraction(path[0]), b = endedBy === "pointerup" ? fraction(last) : null;
+    return {
+      scenario, axis, reverse, pointerType: first?.pointerType || null,
+      count: rows.length, moveCount: moves.length,
+      coalescedCount: moves.filter(p => p.type === "coalesced").length,
+      endedBy, cancelled: cancelledBy.has(endedBy),
+      durationMs: finite(first?.t) && finite(last?.t) && last.t >= first.t
+        ? round(last.t - first.t) : null,
+      ...cadence(moves), ...jitter(moves, scenario),
+      lengthPx: start ? round(length) : null,
+      displacementPx: start ? round(Math.hypot(previous.x - start.x, previous.y - start.y)) : null,
+      exitCount: exits, outsideCount: outside, repeatedPositionCount: repeated,
+      startPercent: a === null ? null : round(100 * a),
+      endPercent: b === null ? null : round(100 * b),
+      startValue: a === null ? null : Math.round(500 + 1000 * a),
+      endValue: b === null ? null : Math.round(500 + 1000 * b),
+      // Exclude release defaults from property ranges and counts.
+      reported: {
+        x: levels(active, "x"), y: levels(active, "y"), pressure: levels(active, "pressure"),
+        width: levels(active, "width"), height: levels(active, "height")
+      }
+    };
+  }
+
+  // Equal weight per stroke. Each metric carries its own nonmissing count.
+  function summary(list) {
+    const result = {
+      count: list.length, released: list.filter(r => r.endedBy === "pointerup").length,
+      cancelled: list.filter(r => r.cancelled).length,
+      sampleCount: list.reduce((n, r) => n + r.count, 0),
+      exitCount: list.reduce((n, r) => n + r.exitCount, 0),
+      largeGapCount: list.reduce((n, r) => n + r.largeGapCount, 0)
+    };
+    for (const key of ["durationMs", "lengthPx", "displacementPx", "rateHz", "intervalMedianMs",
+                       "intervalP95Ms", "maxGapMs", "jitterPx", "startValue", "endValue"]) {
+      result[key] = stats(list.map(r => r[key]));
+    }
+    return result;
+  }
+
+  globalThis.TouchMetrics = { analyze, summary };
+})();
+
+// Standalone browser export. All data stays local to the page and its downloads.
+(() => {
+  "use strict";
+
+  const utf8 = new TextEncoder();
+  const eventKeys = ["seq", "t", "received", "source", "type", "stroke", "scenario"];
+  const strokeKeys = ["id", "scenario", "pointerType", "durationMs", "count", "cancelled"];
+
+  function cell(value) {
+    if (value == null) return "";
+    if (typeof value === "number") {
+      return Number.isFinite(value) ? String(value).replace(".", ",") : "";
+    }
+    let text = typeof value === "object" ? JSON.stringify(value) : String(value).replace(/\0/g, "");
+    // Protect spreadsheet readers even when a formula starts after whitespace.
+    if (/^[\s\x00-\x1f]*[=+@\-＝＋＠－]|^[\t\r\n]/u.test(text)) text = "'" + text;
+    return /[;"\r\n]/.test(text) ? '"' + text.replace(/"/g, '""') + '"' : text;
+  }
+
+  // Encode CSV in blocks so a large capture needs no second full CSV string.
+  function* table(rows, emptyKeys) {
+    const keys = new Set();
+    for (const row of rows) {
+      for (const key of Object.keys(row)) keys.add(key);
+    }
+    const columns = keys.size ? Array.from(keys) : emptyKeys;
+    let block = "\uFEFF" + columns.map(cell).join(";") + "\r\n";
+    for (const row of rows) {
+      block += columns.map(key => Object.prototype.hasOwnProperty.call(row, key)
+        ? cell(row[key]) : "").join(";") + "\r\n";
+      if (block.length >= 65536) {
+        yield block;
+        block = "";
+      }
+    }
+    if (block) yield block;
+  }
+
+  function csv(session) {
+    return Array.from(table(session.events || [], eventKeys)).join("");
+  }
+
+  const readme = [
+    "SiOneScreen – Touch-Messung im Windows-Browser",
+    "",
+    "Die Messung zeigt, was der Browser auf diesem Gerät meldet. Sie misst weder",
+    "den Sensor direkt noch das Verhalten eines Siemens-Panels oder seiner Runtime.",
+    "Der Bereich 500–1500 ist simuliert. Es werden keine Maschinenwerte geändert.",
+    "",
+    "session.json enthält die vollständige Sitzung mit Metadaten und Originalwerten.",
+    "events.csv enthält eine Zeile je protokolliertem Ereignis.",
+    "strokes.csv fasst die Gesten zusammen. events.stroke verweist auf strokes.id.",
+    "CSV-Format für Excel (DE) mit UTF-8, Semikolon und Dezimalkomma. Fehlende",
+    "Werte bleiben leer. Formelähnliche Texte erhalten einen führenden Apostroph.",
+    "",
+    "seq gibt die Reihenfolge im Protokoll an, scenario den Test und type das Ereignis.",
+    "t ist der Zeitstempel des Ereignisses, received der Zeitpunkt der Verarbeitung",
+    "im Browser. Beide Angaben sind in ms relativ zum Zeitursprung der Seite.",
+    "source bezeichnet den Meldeweg. Für hohe Zeitauflösung zuerst raw prüfen",
+    "(pointerrawupdate), sonst pointer. coalesced und raw-coalesced sind vom",
+    "Browser gebündelte Einzelwerte. Dieselbe Bewegung kann in mehreren Quellen",
+    "auftauchen, auch unter touch. Quellen getrennt auswerten und",
+    "Ereigniszahlen nicht addieren. system enthält Meldungen zum Testablauf.",
+    "Für die Auswertung pro Kontakt zählt der Pointer-Kanal. Bei gebündelten",
+    "Bewegungen ersetzen die coalesced-Werte den doppelten letzten Bericht",
+    "(duplicateOf). Die Zusammenfassung nutzt weder Vorhersagen noch Glättung.",
+    "group markiert zusammenhängende Kontakte. leader steuert den Anzeigewert.",
+    "Touch-IDs und Pointer-IDs können unterschiedlich sein. Beide getrennt lesen.",
+    "pointerId kennzeichnet einen aktiven Zeiger, pointerType die Eingabeart.",
+    "x und y sind CSS-Pixel ab der linken oberen Ecke des sichtbaren Seitenbereichs,",
+    "keine Millimeter. u und v gelten ab dem linken bzw. oberen Rand der Skala.",
+    "Die Skala berücksichtigt insetX und insetY. padX und padY beginnen am Feldrand.",
+    "pressure ist der gemeldete Druck, width und height die Kontaktmaße in CSS-Pixeln.",
+    "percent und value geben die simulierte Einstellung an.",
+    "durationMs ist die Dauer der Geste, count die Anzahl der ausgewerteten Werte.",
+    "intervalMedianMs und intervalP95Ms sind Median und 95. Perzentil der",
+    "Zeitabstände zwischen Bewegungsmeldungen in ms. rateHz gibt die mittlere",
+    "Melderate während der Bewegung an. cancelled kennzeichnet einen Abbruch.",
+    "",
+    "jitterPx ist beim Halten oder Tippen das 95. Perzentil der Abstände",
+    "zum Medianpunkt. Bei zu wenigen Bewegungswerten bleibt der Wert leer.",
+    "Ein konstanter Druck kann auch ein Ersatzwert des Browsers sein.",
+    "dir folgt DO. 0 rechts, 1 links, 2 oben, 3 unten. Prozent und Wert liegen",
+    "im Bereich 0 bis 100 bzw. 500 bis 1500. padX und padY bleiben ungefiltert.",
+    "Bei Abbruch gilt der zuletzt übernommene Wert. Maßgeblich ist strokes.csv.",
+    "",
+    "Vor dem Weitergeben Metadaten und eigene Eingaben auf persönliche oder",
+    "vertrauliche Angaben prüfen.",
+    ""
+  ].join("\r\n");
+
+  // ZIP32, DEFLATE with STORE fallback. Compute CRC-32 over UTF-8 bytes, including CSV BOM.
+  const crcTable = Uint32Array.from({ length: 256 }, (_, n) => {
+    for (let i = 0; i < 8; i++) n = (n >>> 1) ^ ((n & 1) ? 0xedb88320 : 0);
+    return n;
+  });
+
+  async function zipParts(session,compress=true) {
+    const files = [
+      ["session.json", [JSON.stringify(session)]],
+      ["events.csv", table(session.events || [], eventKeys)],
+      ["strokes.csv", table(session.strokes || [], strokeKeys)],
+      ["README.txt", [readme]]
+    ];
+    const now = new Date();
+    const time = (now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1);
+    const date = ((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate();
+    const parts = [];
+    const directory = [];
+    let offset = 0;
+    let directorySize = 0;
+    for (const [name, strings] of files) {
+      const filename = utf8.encode(name);
+      const local = new Uint8Array(30 + filename.length);
+      const header = new DataView(local.buffer);
+      parts.push(local);
+      const chunks = [];
+      let size = 0;
+      let crc = 0xffffffff;
+      for (const string of strings) {
+        const bytes = utf8.encode(string);
+        chunks.push(bytes);
+        size += bytes.length;
+        for (let i = 0; i < bytes.length; i++) crc = (crc >>> 8) ^ crcTable[(crc ^ bytes[i]) & 255];
+      }
+      let packed = size;
+      let compressed = null;
+      if (compress && size > 512 && typeof CompressionStream === "function") {
+        try {
+          const stream = new Blob(chunks).stream().pipeThrough(new CompressionStream("deflate-raw"));
+          const block = new Uint8Array(await new Response(stream).arrayBuffer());
+          if (block.length < size) compressed = block;
+        } catch (_) { /* Older browsers use uncompressed ZIP members. */ }
+      }
+      if (compressed) {
+        header.setUint16(8, 8, true);
+        packed = compressed.length;
+        parts.push(compressed);
+      } else {
+        for (const chunk of chunks) parts.push(chunk);
+      }
+      header.setUint32(0, 0x04034b50, true);
+      header.setUint16(4, 20, true);
+      header.setUint16(6, 0x0800, true); // UTF-8 names
+      header.setUint16(10, time, true);
+      header.setUint16(12, date, true);
+      header.setUint32(14, crc ^ 0xffffffff, true);
+      header.setUint32(18, packed, true);
+      header.setUint32(22, size, true);
+      header.setUint16(26, filename.length, true);
+      local.set(filename, 30);
+
+      const entry = new Uint8Array(46 + filename.length);
+      const record = new DataView(entry.buffer);
+      record.setUint32(0, 0x02014b50, true);
+      record.setUint16(4, 20, true);
+      entry.set(local.subarray(4, 30), 6); // fields shared with the local header
+      record.setUint32(42, offset, true);
+      entry.set(filename, 46);
+      directory.push(entry);
+      directorySize += entry.length;
+      offset += local.length + packed;
+    }
+    if (offset + directorySize + 22 > 0xffffffff) throw new RangeError("ZIP-Datei zu groß.");
+    const end = new DataView(new ArrayBuffer(22));
+    end.setUint32(0, 0x06054b50, true);
+    end.setUint16(8, files.length, true);
+    end.setUint16(10, files.length, true);
+    end.setUint32(12, directorySize, true);
+    end.setUint32(16, offset, true);
+    return parts.concat(directory, new Uint8Array(end.buffer));
+  }
+
+  async function buildZip(session, compress=true) {
+    const parts = await zipParts(session,compress);
+    const zip = new Uint8Array(parts.reduce((sum, part) => sum + part.length, 0));
+    let offset = 0;
+    for (const part of parts) {
+      zip.set(part, offset);
+      offset += part.length;
+    }
+    return zip;
+  }
+
+  function download(session, extension, type, parts) {
+    const id = String(session.id ?? "Sitzung").replace(/[^a-zA-Z0-9._-]/g, "_").slice(0, 128);
+    const link = document.createElement("a");
+    link.download = "SiOneScreen-Touch-" + id + "." + extension;
+    link.href = URL.createObjectURL(new Blob(parts, { type }));
+    document.body.appendChild(link);
+    try {
+      link.click();
+    } finally {
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+    }
+  }
+
+  globalThis.TouchExport = Object.freeze({
+    buildZip,
+    csv,
+    saveZip: async session => download(session, "zip", "application/zip", await zipParts(session)),
+    saveJson: session => download(session, "json", "application/json", [JSON.stringify(session)]),
+    saveCsv: session => download(session, "csv", "text/csv;charset=utf-8",
+      Array.from(table(session.events || [], eventKeys)))
+  });
+})();
+
+(() => {
+'use strict';
+const $=id=>document.getElementById(id), pad=$('pad'), clamp=n=>Math.min(1,Math.max(0,n)), pretty=(v,d=0)=>Number.isFinite(v)?v.toFixed(d).replace('.',','):'—';
+let writing=false;
+const dict={
+back:['← Zurück zur Diskussion','← К обсуждению'],
+copy:['Kurzbericht kopieren','Скопировать сводку'],
+copied:['Kopiert. Jetzt im Chat einfügen.','Скопировано. Теперь вставьте в чат.'],
+manual:['Text markieren und kopieren.','Выделите и скопируйте текст.'],
+packing:['ZIP wird erstellt …','Создаётся ZIP…'],
+title:['Touch-Labor','Тест касаний'],zip:['ZIP speichern','Сохранить ZIP'],next:['Weiter →','Далее →'],prev:['← Zurück','← Назад'],
+area:['TESTFLÄCHE   /   500 – 1 500','ОБЛАСТЬ ТЕСТА   /   500 – 1 500'],
+ready:['Bereit · hier berühren','Коснитесь шкалы'],recording:['Messung','Запись'],last:['Letzter Wert','Последнее значение'],
+contacts:['Kontakte jetzt','Контактов сейчас'],position:['X / Y im Feld · px','X / Y в поле · px'],size:['Kontakt · px','Размер · px'],pressure:['Druck · 0–1','Давление · 0–1'],events:['Bewegungspunkte','Точек движения'],gap:['Letzter Abstand · ms','Интервал · мс'],
+trace:['Position über der Zeit','Позиция во времени'],traceHelp:['Je Kontakt eine Spur. Die dicke Linie steuert den Wert. Die Daten bleiben ungefiltert.','У каждого контакта свой след. Толстая линия управляет значением. Данные без фильтрации.'],
+attempts:['Kontakte im Protokoll','Журнал контактов'],try:['Schritt','Этап'],input:['Quelle','Ввод'],samples:['Punkte','Точки'],gapShort:['Δt med. · ms','Δt мед. · мс'],end:['Endwert','Итог'],
+reset:['Neu starten','Начать заново'],more:['Messdaten, Grenzen und Datenschutz','Что записывается и как читать данные'],
+empty:['Die erste Berührung im dunklen Feld startet die Aufzeichnung.','Запись начнётся с первого касания тёмного поля.'],
+info:['Lokal · keine Verbindung zur Maschine','Локально · без связи со станком'],points:['Max. Touchpunkte','Макс. касаний'],nodetect:['Kein Touch gemeldet. Bitte direkt am Display testen.','Браузер не заявил поддержку касаний. Попробуйте коснуться экрана.'],
+trials:['Kontakte','Касания'],rows:['Ereignisse','События'],check:['Versuch erfasst. Wiederholen oder weiter.','Попытка записана. Повторите или перейдите дальше.'],
+multi:['Zwei Finger gleichzeitig im Feld halten.','Удерживайте два пальца одновременно.'],
+again:['Kontakt abgebrochen und protokolliert. Bitte wiederholen.','Записан прерванный контакт. Повторите.'],
+mouse:['Maus erkannt. Für Touch bitte den Bildschirm berühren.','Обнаружена мышь. Для теста коснитесь экрана пальцем.'],
+hold:['Für den Ruhetest ca. 5 s halten.','Для теста удерживайте палец около 5 секунд.'],
+all:['Alle Schritte mit Finger erfasst. ZIP speichern.','Все этапы записаны пальцем. Сохраните ZIP.'],
+nodata:['Für den Export zuerst die Testfläche berühren.','Для экспорта сначала коснитесь тестовой области.'],
+saving:['Download angefordert. Datei im Downloadordner prüfen.','Запрошено скачивание. Проверьте папку загрузок.'],
+busy:['Zuerst alle Kontakte lösen.','Сначала отпустите все пальцы.'],
+resetcheck:['Alle bisherigen Messungen dieser Sitzung löschen? Vorher ggf. ZIP speichern.','Удалить все измерения этого сеанса? Сначала сохраните ZIP, если данные нужны.'],
+full:['Messgrenze erreicht. ZIP speichern und neu starten.','Достигнут предел записи. Сохраните ZIP и начните заново.'],
+unsupported:['Pointer Events fehlen. Bitte die lokale Datei in aktuellem Edge oder Chrome öffnen.','Нет Pointer Events. Откройте файл в актуальном Edge или Chrome.'],
+fail:['Export fehlgeschlagen. JSON versuchen und freien Speicher prüfen.','Ошибка экспорта. Попробуйте JSON и проверьте свободное место.'],
+notrack:['Noch keine Messung','Пока нет данных'],jitter:['Streuung P95','Разброс P95'],
+help1:['Offline-Test für Edge und Chrome auf dem PC. Im dunklen Feld mit dem Finger beginnen. Die Schritte mit „Weiter“ wechseln. Lücken sind erlaubt. Ein Häkchen zeigt einen erfassten Touch-Versuch, keine Qualitätsbewertung.','Автономный тест для Edge и Chrome на ПК. Начните пальцем в тёмной области и переходите кнопкой «Далее». Можно пропускать шаги. Галочка означает, что браузер записал касание, без оценки качества.'],
+help2:['Die ZIP enthält die vollständige Sitzung als JSON, Ereignisse und Kontakte als CSV sowie eine Lesehilfe. Nur im Testfeld begonnene Kontakte werden verfolgt, auch beim Ziehen über den Rand. Erfasst werden auch Browserkennung, Anzeigegröße und Zeit. Keine Übertragung, keine dauerhafte Speicherung im Browser. Vor dem Schließen herunterladen.','ZIP содержит весь сеанс JSON, события и контакты CSV, пояснения. Отслеживаются только контакты, начатые в поле теста, включая выход за край. Записываются также сведения о браузере, экране и времени. Данные никуда не отправляются. До закрытия сохраните файл.'],
+help3:['Druck und Größe können Ersatzwerte sein. Fehlende Messwerte erscheinen als Strich. Die Zeitabstände beschreiben gemeldete Bewegungen. Die Skala von 500 bis 1 500 ist simuliert. Dieser Test misst die Browser-Schnittstelle. Daten aus SINUMERIK, Windows-Treibern oder dem Touch-Controller liegen nicht vor.','Размер и давление могут быть условными. Прочерк означает отсутствие данных. Интервал относится к сообщениям о движении. Шкала 500–1500 учебная. Тест измеряет интерфейс браузера. Прямых данных драйвера Windows, контроллера экрана и SINUMERIK здесь нет.'],
+help4:['Die erste Berührung steuert den Wert bis zum Loslassen. Weitere Kontakte erhalten eigene Spuren. Ein Abbruch verwirft den aktuellen Steuerwert. Der Verlauf zeigt die letzte Gruppe gleichzeitiger Kontakte. Δt ist der Median der Zeitabstände zwischen Bewegungspunkten.','Значением управляет первый палец до отрыва. Остальные получают свои траектории. При прерывании восстанавливается предыдущий принятый результат. На графике последняя группа касаний. Δt — медиана интервалов между точками движения.']
+};
+const tests=[
+ ['tap','Tippen','Касание','Dreimal einzeln tippen','Три отдельных касания','Nacheinander die drei Kreise bei 10, 50 und 90 % antippen. Dazwischen den Finger abheben.','Коснитесь кружков на 10, 50 и 90 %. После каждого касания поднимайте палец.'],
+ ['hold','Halten','Покой','Einen Finger ruhig halten','Удержание на месте','Den mittleren Kreis etwa 5 Sekunden berühren, dann loslassen. Die Zeit läuft oben rechts.','Держите палец на среднем кружке 5 секунд и отпустите. Время указано справа вверху.'],
+ ['slow','Langsam','Медленно','Einmal langsam durchziehen','Медленное движение','In etwa 5 Sekunden von 500 auf 1 500 ziehen. Den Finger erst am Ende abheben.','Проведите от 500 до 1500 примерно за 5 секунд, не отрывая палец.'],
+ ['fast','Schnell','Быстро','Zwei schnelle Bewegungen','Два быстрых движения','Zügig von links nach rechts wischen, abheben und von rechts nach links wiederholen.','Быстро проведите слева направо, поднимите палец и повторите в обратную сторону.'],
+ ['turn','Umkehr','Разворот','Die Richtung wechseln','Смена направления','Ohne Abheben von 20 auf 80 %, zurück auf 40 % und weiter bis 60 % ziehen.','Не отрывая палец, проведите с 20 до 80 %, вернитесь к 40 % и закончите на 60 %.'],
+ ['multi','Zwei Finger','Два пальца','Zwei Kontakte getrennt verfolgen','Два одновременных контакта','Einen Finger links halten. Den zweiten rechts aufsetzen und zur Mitte ziehen. Nacheinander abheben.','Держите один палец слева. Вторым коснитесь правой части шкалы и двигайтесь к центру. Отпустите по очереди.'],
+ ['vertical','Senkrecht','Вертикаль','Von unten nach oben','Снизу вверх','Von 500 auf 1 500 ziehen, kurz halten und wieder nach unten ziehen.','Проведите от 500 до 1500, задержитесь и вернитесь вниз.'],
+ ['edge','Rand','Граница','Über den Rand und zurück','Выход за край','In der Mitte beginnen, nach unten über den dunklen Bereich hinausziehen und ohne Abheben zurückkehren. Dann die ZIP speichern.','Начните в центре, проведите вниз за тёмную область и вернитесь, не отрывая палец. Затем сохраните ZIP.']
+];
+let lang=0, step=0, dir=0, marks=[], active=new Map(), latest=new Map(), touches=new Map(), traces=[], evs=[], logs=[], maxActive=0, idx=0, group=0, seq=0, dirty=false, full=false, batch=0, lastPoint=null, lastLog=null, lastDt=null, motion=0, committed=.5, live=.5, driver=null, info='',id='',startedAt='',env={},frame=0, plotDirty=true, drawDirty=true, lastPlot=0;
+const LIMIT=85000, colors=['#57e5cc','#ffb764','#bd9cff','#75c8ff','#ff8daa','#b4e878'], tr=k=>dict[k][lang], current=()=>tests[step][0], vertical=()=>dir>1, reverse=()=>dir===1||dir===2;
+const now=()=>performance.now(), iso=()=>new Date().toISOString();
+function dimensions(){
+ const r=pad.getBoundingClientRect(), left=vertical()?0:Math.min(52,r.width*.105), top=vertical()?55:0;
+ return {left:r.left,top:r.top,width:r.width,height:r.height,insetX:left,insetY:top,spanX:r.width-2*left,spanY:r.height-2*top,dir,scrollY:window.scrollY,dpr:window.devicePixelRatio};
+}
+function deviceInfo(){
+ return {userAgent:navigator.userAgent,platform:navigator.platform,maxTouchPoints:navigator.maxTouchPoints,screenWidth:screen.width,screenHeight:screen.height,screenOrientation:screen.orientation?.type,screenAngle:screen.orientation?.angle,dpr:devicePixelRatio,innerWidth,innerHeight,visualScale:window.visualViewport?.scale,timeOrigin:performance.timeOrigin,secure:isSecureContext,pointerEvents:'PointerEvent'in window,rawSupported:'onpointerrawupdate'in window,coalescedSupported:!!window.PointerEvent?.prototype.getCoalescedEvents,touchEvents:'ontouchstart'in window,coarse:matchMedia('(any-pointer:coarse)').matches, fine:matchMedia('(any-pointer:fine)').matches};
+}
+function record(o){if(!full){o.seq=++seq; evs.push(o);dirty=true;}return o}
+function sys(type,extra={}){if(!full && (idx||type==='session'))record({source:'system',type,t:now(),received:now(),scenario:current(),...extra})}
+function warning(msg){$('warning').hidden=!msg;$('warning').textContent=msg}
+function reset(){
+ if(active.size)return;
+ evs=[];logs=[];marks=tests.map(()=>0);latest.clear();touches.clear();traces=[];idx=group=seq=maxActive=batch=step=dir=motion=0;
+ startedAt=iso();id=startedAt.replace(/\D/g,'').slice(0,17);env=deviceInfo();
+ driver=lastLog=lastPoint=lastDt=null;committed=live=.5;info='';full=false;warning(env.pointerEvents?'':tr('unsupported'));
+ $('report').hidden=true;$('notice').textContent='';sys('session');dirty=false;localize();
+}
+function done(i){return marks[i]>=(i===0?3:i===3?2:1)}
+function localize(){
+ document.documentElement.lang=lang?'ru':'de'; $('lang').textContent=lang?'DE':'RU'; document.title='SiOneScreen · '+tr('title');
+ document.querySelectorAll('[data-i]').forEach(n=>n.textContent=tr(n.dataset.i));
+ $('machine').textContent=tr('info');
+ $('device').textContent=(env.maxTouchPoints?tr('points')+' '+env.maxTouchPoints:tr('nodetect'))+'  ·  '+screen.width+' × '+screen.height+'  ·  DPR '+pretty(devicePixelRatio,2);
+ $('direction').replaceChildren(...(lang?['DO 0  →  Вправо','DO 1  ←  Влево','DO 2  ↑  Вверх','DO 3  ↓  Вниз']:['DO 0  →  Nach rechts','DO 1  ←  Nach links','DO 2  ↑  Nach oben','DO 3  ↓  Nach unten']).map((s,i)=>new Option(s,i)));
+ $('help').replaceChildren(...['help1','help2','help3','help4'].map(k=>{const p=document.createElement('p');p.textContent=tr(k);return p}));
+ $('diagnose').textContent=['Pointer Events '+(env.pointerEvents?'✓':'—'),'pointerrawupdate '+(env.rawSupported?'✓':'—'),'getCoalescedEvents '+(env.coalescedSupported?'✓':'—'),'Touch Events '+(env.touchEvents?'✓':'—'),'Touch-Labor 1.0'].join('   ·   ');
+ if(full)warning(tr('full'));controls();refreshTable();schedule();
+}
+function controls(){
+ $('steps').replaceChildren(...tests.map((r,i)=>{
+  let b=document.createElement('button'),v=document.createElement('span');
+  if(i===step)b.setAttribute('aria-current','step');
+  v.textContent=done(i)?'✓':i+1;b.append(v,document.createTextNode(r[1+lang]));b.classList.toggle('done',done(i));
+  b.addEventListener('click',()=>go(i));return b
+ }));
+ $('stepTitle').textContent=(step+1)+' / 8   ·   '+tests[step][3+lang];$('how').textContent=tests[step][5+lang];
+ $('next').textContent=step===7?tr('zip'):tr('next');$('direction').value=dir;
+ pad.setAttribute('aria-label',$('stepTitle').textContent);pad.classList.toggle('vert',vertical());
+ lock();feedback();schedule()
+}
+function lock(){
+ const on=active.size>0||writing; $('copy').disabled=on;
+ for(const n of document.querySelectorAll('#steps button,#direction,#prev,#next,#save,#json,#csv,#reset,#lang'))n.disabled=on;
+ $('prev').disabled=on||!step;
+}
+function go(i,d){
+ if(active.size||i<0||i>7)return;
+ step=i;dir=d??(i===6?2:0);info='';lastPoint=lastDt=lastLog=null;motion=0;traces=[];
+ sys('step',{dir});$('report').hidden=true;$('notice').textContent='';controls()
+}
+function feedback(){
+ let f=info?tr(info):tr('empty');
+ if(info==='check' && marks.every((n,i)=>done(i)))f=tr('all');
+ if(info==='check'&&!done(step)) f=marks[step]+' / '+(step===0?3:2)+'   ·   '+tests[step][3+lang];
+ $('feedback').textContent=f;
+}
+function refreshTable(){
+ $('total').textContent=tr('trials')+' '+logs.length+' · '+tr('rows')+' '+evs.length;
+ const tb=$('rows');tb.replaceChildren();
+ if(!logs.length){let td=tb.insertRow().insertCell();td.colSpan=6;td.className='empty';td.textContent=tr('empty');return}
+ for(const s of logs.slice(-60).reverse()){
+  const row=tb.insertRow();let cols=['#'+s.id+' '+tests[s.step][lang+1],s.pointerType,pretty(s.durationMs/1000,2),s.count,pretty(s.intervalMedianMs,1),s.cancelled?'×':pretty(s.endValue)];
+  for(const x of cols)row.insertCell().textContent=x;
+ }
+ $('logs').scrollTop=0
+}
+function coords(x,y,g){
+ let padX=x-g.left,padY=y-g.top,u=(padX-g.insetX)/g.spanX,v=(padY-g.insetY)/g.spanY;
+ const r=g.dir>1?v:u,p=clamp(g.dir===1||g.dir===2?1-r:r);
+ return {x,y,padX,padY,u,v,percent:p*100,value:Math.round(500+1000*p),insidePad:padX>=0&&padX<=g.width&&padY>=0&&padY<=g.height}
+}
+function pointer(e,s,source,type,b,recv){
+ return record({source,type,scenario:s.scenario,stroke:s.id,group:s.group,batch:b,t:e.timeStamp,received:recv,pointerId:e.pointerId,pointerType:e.pointerType,isPrimary:e.isPrimary,active:active.size,touchCount:countTouch(),...coords(e.clientX,e.clientY,s.g),width:e.width,height:e.height,pressure:e.pressure,tangentialPressure:e.tangentialPressure,tiltX:e.tiltX,tiltY:e.tiltY,twist:e.twist,altitudeAngle:e.altitudeAngle,azimuthAngle:e.azimuthAngle,buttons:e.buttons,button:e.button,movementX:e.movementX,movementY:e.movementY,detail:e.detail,cancellable:e.cancelable,trusted:e.isTrusted})
+}
+function countTouch(){let n=0;for(let s of active.values())if(s.pointerType==='touch')n++;return n}
+function take(s,p){
+ if(p.type==='pointermove'||p.type==='coalesced'){
+  if(s.prevT!==undefined && p.t>=s.prevT)s.gap=p.t-s.prevT;
+  s.prevT=p.t;s.moves++;
+ }
+ p.analyzed=true;s.samples.push(p);s.tail=p;
+ if(s.leader){lastPoint=p;motion=s.moves;lastDt=s.gap;if(!['abort','lostpointercapture','pointercancel'].includes(p.type))live=p.percent/100}
+}
+function stop(s,why){
+ if(!active.has(s.pid))return;
+ active.delete(s.pid);
+ const a=TouchMetrics.analyze(s.samples,{axis:s.g.dir>1?'y':'x',reverse:s.g.dir===1||s.g.dir===2,scenario:s.scenario});
+ let out={id:s.id,step:s.step,group:s.group,pointerId:s.pid,leader:s.leader,startT:s.samples[0].t,finishT:s.tail.t,peakContacts:s.peak,peakTouches:s.maxTouch,captureRequested:s.capture,rawCount:s.raw,outerMoves:s.outerMoves,...s.g,...a};
+ logs.push(out);
+ if(s.leader){if(!a.cancelled)committed=live;live=committed;driver=null;lastLog=out}
+ if(a.cancelled){info='again'}
+ else if(s.pointerType!=='touch'){info='mouse'}
+ else if(step===5&&s.maxTouch<2)info='multi';
+ else if(step===1&&a.durationMs<4500)info='hold';
+ else {marks[s.step]++;info='check'}
+ if(!active.size){controls();refreshTable()}
+ schedule()
+}
+function abortAll(why){
+ for(const s of [...active.values()]){
+  const p=record({source:'system',type:'abort',reason:why,scenario:s.scenario,t:now(),received:now(),stroke:s.id,group:s.group,pointerType:s.pointerType,pointerId:s.pid});
+  p.analyzed=true;s.samples.push(p);s.tail=p;stop(s,why);
+  try{pad.releasePointerCapture(s.pid)}catch(_){}
+ }
+ touches.clear();
+}
+function guard(){
+ if(!full&&evs.length>=LIMIT){abortAll('limit');sys('limit');full=true;warning(tr('full'));refreshTable()}
+ return !full;
+}
+function onPointer(e){
+ if(!guard())return;
+ if(writing)return;
+ const recv=now(),pid=e.pointerId,kind=e.type,b=++batch;
+ let s=active.get(pid);
+ if(kind==='pointerdown'){
+  if(s||e.button!==0)return;
+  if(!active.size){latest.clear();traces=[];group++;live=committed;lastDt=null;motion=0;lastLog=null;$('report').hidden=true;$('notice').textContent='';$('feedback').textContent=''}
+  s={id:++idx,step,scenario:current(),group,pid,leader:active.size===0,pointerType:e.pointerType,g:dimensions(),samples:[],start:recv,raw:0,outerMoves:0,moves:0,peak:0,maxTouch:0,capture:false,color:colors[traces.length%colors.length]};
+  if(s.leader)driver=pid;
+  active.set(pid,s);latest.set(pid,s);traces.push(s);
+  maxActive=Math.max(maxActive,active.size);
+  for(const a of active.values()){a.peak=Math.max(a.peak,active.size);a.maxTouch=Math.max(a.maxTouch,countTouch())}
+  try{pad.setPointerCapture(pid);s.capture=pad.hasPointerCapture(pid)}catch(_){}
+  take(s,pointer(e,s,'pointer',kind,b,recv));lock();schedule();return
+ }
+ if(!s){
+  if(kind==='lostpointercapture'&&latest.has(pid)){
+   pointer(e,latest.get(pid),'pointer',kind,b,recv);latest.delete(pid);
+  }
+  return
+ }
+ if(kind==='pointerrawupdate'||kind==='pointermove'){
+  const raw=kind==='pointerrawupdate';
+  let subs=[];try{subs=e.getCoalescedEvents?.()||[]}catch(_){}
+  let tail=null;
+  for(const item of subs){
+   const p=pointer(item,s,raw?'raw-coalesced':'coalesced','coalesced',b,recv);
+   if(!raw){take(s,p);tail=p}
+  }
+  const p=pointer(e,s,raw?'raw':'pointer',kind,b,recv);p.coalescedLength=subs.length;
+  if(raw){s.raw++;return}
+  s.outerMoves++;
+  if(!tail||p.t!==tail.t||p.x!==tail.x||p.y!==tail.y)take(s,p);
+  else p.duplicateOf=tail.seq;
+  schedule();return
+ }
+ const p=pointer(e,s,'pointer',kind,b,recv);
+ if(kind==='pointerup'){take(s,p);stop(s,kind)}
+ else if(kind==='pointercancel'||kind==='lostpointercapture'){p.analyzed=true;s.samples.push(p);s.tail=p;stop(s,kind)}
+}
+for(const k of ['pointerdown','pointermove','pointerrawupdate','pointerup','pointercancel','gotpointercapture','lostpointercapture','pointerenter','pointerleave','pointerout','pointerover'])pad.addEventListener(k,onPointer,{passive:true});
+for(const k of ['contextmenu','dragstart','selectstart'])pad.addEventListener(k,e=>e.preventDefault());
+for(const k of ['touchstart','touchend','touchmove','touchcancel'])pad.addEventListener(k,e=>{
+ if(writing||!guard()||!idx)return;
+ const recv=now(),b=++batch;
+ for(const q of e.changedTouches){
+  if(q.target!==pad)continue;
+  if(k==='touchstart')touches.set(q.identifier,{g:dimensions(),group,scenario:current()});
+  const saved=touches.get(q.identifier);if(!saved)continue;
+  record({source:'touch',type:k,scenario:saved.scenario,group:saved.group,batch:b,t:e.timeStamp,received:recv,touchId:q.identifier,touchCount:e.touches.length,targetTouches:e.targetTouches.length,changedCount:e.changedTouches.length,...coords(q.clientX,q.clientY,saved.g),radiusX:q.radiusX,radiusY:q.radiusY,rotationAngle:q.rotationAngle,force:q.force,trusted:e.isTrusted});
+  if(k==='touchend'||k==='touchcancel')touches.delete(q.identifier)
+ }
+},{passive:true});
+function canvas(id){
+ const x=$(id),r=x.getBoundingClientRect(),ratio=Math.min(devicePixelRatio||1,2.5), w=r.width,h=r.height;
+ if(x.width!==Math.round(w*ratio)||x.height!==Math.round(h*ratio)){x.width=Math.round(w*ratio);x.height=Math.round(h*ratio)}
+ const c=x.getContext('2d');c.setTransform(ratio,0,0,ratio,0,0);c.clearRect(0,0,w,h);
+ return {c,w,h}
+}
+function line(c,x,y,u,v,col,size=1){c.beginPath();c.strokeStyle=col;c.lineWidth=size;c.moveTo(x,y);c.lineTo(u,v);c.stroke()}
+function circ(c,x,y,r,fill,edge,width=1){c.beginPath();c.arc(x,y,r,0,Math.PI*2);if(fill){c.fillStyle=fill;c.fill()}if(edge){c.lineWidth=width;c.strokeStyle=edge;c.stroke()}}
+function label(c,txt,x,y,color,font='13px "Segoe UI", Arial',align='center'){c.fillStyle=color;c.textAlign=align;c.font=font;c.textBaseline='middle';c.fillText(txt,x,y)}
+function axisPoint(p,g){const t=reverse()?1-p:p;return vertical()?[g.width/2,g.insetY+g.spanY*t]:[g.insetX+g.spanX*t,g.height/2]}
+function draw(){
+ const {c,w,h}=canvas('surface'),g=dimensions(),v=vertical(),pos=p=>axisPoint(p,g);
+ c.lineCap='round';
+ for(let i=0;i<=10;i++){
+  const [x,y]=pos(i/10);
+  if(v){line(c,x-w*.26,y,x+w*.26,y,'#1c3746');line(c,x-12,y,x-21,y,'#678592')}
+  else {line(c,x,43,x,h-32,'#1c3746');line(c,x,y+11,x,y+18,'#678592')}
+  if((i%2===0&&w>630&&(!v||h>420))||[0,5,10].includes(i))label(c,String(500+100*i),v?x-29:x,v?y:y+35,i===5?'#76edd7':'#aac6d5',i===5?'bold 14px "Segoe UI",Arial':'14px "Segoe UI",Arial',v?'right':'center')
+ }
+ const a=pos(0),b=pos(1),z=pos(live);
+ line(c,...a,...b,'#486579',6);line(c,...a,...z,'#50dfc9',8);
+ const targets=[[.1,.5,.9],[.5],[0,1],[0,1],[.2,.8,.4,.6],[.2,.8],[0,1],[.5]][step];
+ for(const p of targets){
+  const [x,y]=pos(p);circ(c,x,y,18,null,'#86b7c9',1.8);
+  const t=pretty(100*p)+' %';label(c,t,v?x+35:x,v?y:y-37,'#d1e4ef','600 14px "Segoe UI",Arial',v?'left':'center')
+ }
+ for(const s of traces){
+  let col=s.color;const pts=s.samples;
+  c.lineWidth=2;c.strokeStyle=col;c.globalAlpha=.68;c.beginPath();
+  const stride=Math.max(1,Math.floor(pts.length/2800));
+  for(let i=0;i<pts.length;i+=stride){
+   const q=pts[i];if(!Number.isFinite(q.u)||['pointercancel','lostpointercapture','abort'].includes(q.type))continue;
+   c.lineTo(g.insetX+g.spanX*q.u,g.insetY+g.spanY*q.v)
+  } c.stroke();c.globalAlpha=1;
+  if(active.get(s.pid)===s){
+   const t=s.tail,x=g.insetX+g.spanX*t.u,y=g.insetY+g.spanY*t.v;
+   circ(c,x,y,26,col+'30',col,1.3);line(c,x-8,y,x+8,y,col,1.2);line(c,x,y-8,x,y+8,col,1.2);
+   label(c,'#'+s.id,clamp(x/w)*(w-45)+22,Math.max(39,y-68),col,'bold 14px "Segoe UI",Arial')
+  }
+ }
+ circ(c,...z,11,'#57e5cc','#f5ffff',3);circ(c,...z,3,'#0d212e')
+}
+function graph(){
+ const {c,w,h}=canvas('trace'), x0=45,x1=w-13,y0=11,y1=h-23;
+ for(const p of [0,.5,1]){
+  const y=y1-p*(y1-y0);
+  line(c,x0,y,x1,y,'#dbe6ea');label(c,(500+p*1000)+'',x0-6,y,'#557284','12px "Segoe UI",Arial','right')
+ }
+ if(!traces.length){label(c,tr('notrack'),(x0+x1)/2,y0+.3*(y1-y0),'#628391');$('traceSub').textContent='';return}
+ const a=Math.min(...traces.map(s=>s.samples[0].t)),b=Math.max(a+100,...traces.map(s=>s.tail.t)),span=b-a;
+ for(let i=0;i<3;i++){label(c,pretty(span*i/2000,span<1000?2:1)+' s',x0+(x1-x0)*i/2,h-7,'#527084','12px "Segoe UI",Arial',i===0?'left':i===2?'right':'center')}
+ let k=0;
+ for(const s of traces){
+  const col=['#007672','#b66500','#7140a6','#0e73ba','#c33775'][k++%5];c.beginPath();c.strokeStyle=col;c.lineWidth=s.leader?2.8:1.55;
+  let pt=null;
+  for(const p of s.samples){
+   if(!Number.isFinite(p.percent)||['pointercancel','lostpointercapture','abort'].includes(p.type))continue;
+   pt=[x0+clamp((p.t-a)/span)*(x1-x0),y1-p.percent*.01*(y1-y0)];
+   c.lineTo(...pt)
+  }
+  c.stroke();if(pt)circ(c,...pt,3.8,col)
+ }
+ $('traceSub').textContent=lastLog?.jitterPx!=null?tr('jitter')+' '+pretty(lastLog.jitterPx,2)+' px':lastLog?.rateHz?pretty(lastLog.rateHz,1)+' Hz · pointer':'';
+}
+function schedule(){drawDirty=plotDirty=true;if(!frame)frame=requestAnimationFrame(render)}
+function render(ts){
+ frame=0;
+ if(drawDirty){drawDirty=false;draw();
+  $('total').textContent=tr('trials')+' '+logs.length+' · '+tr('rows')+' '+evs.length;
+  $('value').textContent=String(Math.round(500+1000*live)).replace(/^(\d)(\d{3})$/,'$1 $2');$('pct').textContent=pretty(live*100,1)+' %';
+  $('status').textContent=active.size?tr('recording')+' · '+[...active.values()].map(s=>s.pointerType+' #'+s.id).slice(0,4).join(' + '):lastLog?tr('last'):tr('ready');
+  $('contacts').textContent=active.size;
+  $('pos').textContent=lastPoint?pretty(lastPoint.padX,1)+' / '+pretty(lastPoint.padY,1):'—';
+  const s=traces[0],p=s?.samples[s.samples.length-(lastLog?2:1)];
+  $('size').textContent=p?pretty(p.width,1)+' × '+pretty(p.height,1):'—';
+  $('pres').textContent=pretty(p?.pressure,3);
+  $('moves').textContent=motion;$('gap').textContent=pretty(lastDt,2);
+ }
+ let start=traces[0]?.start;
+ $('elapsed').textContent=active.size?pretty((now()-start)/1000,1)+' s':lastLog?pretty(lastLog.durationMs/1000,2)+' s':'';
+ if(plotDirty && (!active.size||ts-lastPlot>85)){lastPlot=ts;graph();plotDirty=false}
+ if(active.size||plotDirty)frame=requestAnimationFrame(render)
+}
+function snapshot(){
+ const eventCounts={};for(const e of evs){const k=e.source+'.'+e.type; eventCounts[k]=(eventCounts[k]||0)+1}
+ const sums={};for(const t of tests)sums[t[0]]=TouchMetrics.summary(logs.filter(l=>l.scenario===t[0]&&l.pointerType==='touch'));
+ return {version:'SiOneScreen Touch-Labor 1.0',id,startedAt,exportedAt:iso(),meta:env,finalEnvironment:deviceInfo(),
+ language:lang?'ru':'de',sourceNote:'Browser Pointer Events, not Siemens or a driver trace. Times in ms, coordinates in CSS px. No predicted or smoothed samples.',
+ limits:{rows:LIMIT,truncated:full},steps:tests.map((t,i)=>({scenario:t[0],instruction:t[5],touchAttempts:marks[i],marked:done(i)})),
+ scale:{min:500,max:1500,step:1,dir:['right','left','up','down'],measure:'u,v from left/top inside pad after subtracting inset. See each stroke for geometry. Primary series: pointerdown, coalesced or pointermove without duplicateOf, pointerup or cancel.'},
+ summary:TouchMetrics.summary(logs),peakContacts:maxActive,peakTouches:logs.reduce((m,l)=>Math.max(m,l.peakTouches),0),lastCommittedValue:Math.round(500+1000*committed),byScenarioTouch:sums,eventCounts,strokes:logs,events:evs}
+}
+$('course').hidden=!location.pathname.endsWith('/diskussion/touch-labor.html');
+function shortReport(){
+ const groupId=logs.at(-1)?.group, last=logs.filter(l=>l.group===groupId);
+ const head='SiOneScreen Touch-Labor · '+last[0].scenario+' · DO '+last[0].dir+' · '+last[0].width.toFixed(0)+' × '+last[0].height.toFixed(0)+' CSS px · '+tr('trials')+' '+last[0].peakContacts;
+ const body=last.map(s=>{
+  const z=['#'+s.id+' '+s.pointerType,pretty(s.durationMs,1)+' ms',s.endedBy,pretty(s.startValue)+' → '+pretty(s.endValue),'N='+s.count,'Δt med/p95='+pretty(s.intervalMedianMs,1)+'/'+pretty(s.intervalP95Ms,1)+' ms','raw='+s.rawCount];
+  if(s.jitterPx!=null)z.push(tr('jitter')+' '+pretty(s.jitterPx,2)+' px');
+  if(s.reported.pressure.count)z.push('p='+pretty(s.reported.pressure.min,2)+'…'+pretty(s.reported.pressure.max,2));
+  z.push('dist='+pretty(s.displacementPx,1)+' px','path='+pretty(s.lengthPx,1)+' px');
+  return z.join(' · ')
+ }).join('\n');
+ return head+'\n'+body
+}
+$('copy').onclick=async()=>{
+ if(!logs.length){$('feedback').textContent=tr('nodata');return}
+ const box=$('report');box.value=shortReport();box.hidden=false;
+ try{await navigator.clipboard.writeText(box.value);$('feedback').textContent=tr('copied')}
+ catch(_){box.focus();box.select();$('feedback').textContent=tr('manual')}
+};
+async function save(kind){
+ if(writing)return;
+ if(active.size||!logs.length){$('notice').textContent=tr(active.size?'busy':'nodata');feedback();$('feedback').textContent=$('notice').textContent;return}
+ writing=true;lock();
+ if(kind==='saveZip')$('feedback').textContent=tr('packing');
+ try{await TouchExport[kind](snapshot());$('notice').textContent=tr('saving');$('feedback').textContent=tr('saving');if(kind!=='saveCsv')dirty=false}
+ catch(err){warning(tr('fail')+' '+err.message)}finally{writing=false;lock()}
+}
+$('lang').onclick=()=>{lang=1-lang;$('report').hidden=true;$('notice').textContent='';localize()};
+$('direction').onchange=e=>go(step,Number(e.target.value));
+$('prev').onclick=()=>go(step-1);$('next').onclick=()=>step===7?save('saveZip'):go(step+1);
+$('save').onclick=()=>save('saveZip');$('json').onclick=()=>save('saveJson');$('csv').onclick=()=>save('saveCsv');
+$('reset').onclick=()=>{if(!idx||confirm(tr('resetcheck')))reset()};
+window.addEventListener('beforeunload',e=>{if(dirty&&idx){e.preventDefault();e.returnValue=''}});
+function interrupt(why){if(active.size){abortAll(why);sys(why)}}
+window.addEventListener('blur',()=>interrupt('blur'));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)interrupt('hidden')});
+window.addEventListener('resize',()=>{interrupt('resize');if(dirty&&!writing)sys('resize',deviceInfo());schedule()});
+window.addEventListener('scroll',()=>{if(active.size)interrupt('scroll')},{passive:true});
+new ResizeObserver(schedule).observe(pad);
+reset();
+})();
+
+</script>
+</body></html>

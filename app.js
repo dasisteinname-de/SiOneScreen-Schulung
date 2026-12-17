@@ -28,7 +28,8 @@
     ['linien','BMK · Verbindungslinien','Sensoren tauschen, Knicke ziehen und Leitungen um eine Karte führen. Wo bleibt die Zuordnung klar?','Geometrie','trend'],
     ['doppelanzeige','BMK · Doppelte Anzeige','Vier Temperaturen und ein Schaltzustand. Welche Werte helfen direkt am Messpunkt?','Anzeige','signale'],
     ['stile','Stile und persönliche Profile','Fünf Paletten, Rahmen und Eckenradien vergleichen. Der simulierte RFID-Wechsel ist eine spätere Idee.','Gestaltung','elemente'],
-    ['zugriff','Sichtbar und bedienbar','Das Spindelbild bleibt gesperrt. Prüfen Sie Ausblenden, Freigabe und die beiden Mindeststufen im Twin.','Zugriff','zugriff']
+    ['zugriff','Sichtbar und bedienbar','Das Spindelbild bleibt gesperrt. Prüfen Sie Ausblenden, Freigabe und die beiden Mindeststufen im Twin.','Zugriff','zugriff'],
+    ['touch-labor','Touch-Labor','Wie genau folgt der Schieberegler dem Finger? Acht Versuche zu Berührung, Bewegung und Multitouch im Browser. Die Messdaten bleiben auf Ihrem Gerät.','Versuch','rueckmeldung']
   ];
   function menuResults(){
     const term=fold(search.value.trim());
@@ -77,6 +78,9 @@
   }
   function discussion(){
     return `<div class="studies">${modelLinks.map(([id,title,desc,t,i],k)=>`<a class="study" href="diskussion/${id}.html"><div class="study-top">${icon(i)}<b>${current}.${k+1}　${t}</b></div><h2>${title}</h2><p>${desc}</p><strong>Modell ausprobieren <span>→</span></strong></a>`).join('')}</div>
+    <section class="after"><h2>Chronik 01 · Vom Twin zur Maschinenmaske</h2>
+      <p>Was zeigt der Twin Player, was steht in der COM-Datei und was ist am Panel noch zu prüfen? <a href="docs/Chronik-Twin-0.1.6.de.pdf" target="_blank" rel="noopener">Vergleich und Prüfplan für 0.1.6 öffnen (PDF)</a>.</p>
+      <p>Das Touch-Labor untersucht die Ereignisse des Browsers. Es hat keine Verbindung zu SINUMERIK. Der Kurzbericht und die ZIP-Datei werden nur auf Ihren Wunsch lokal erstellt.</p></section>
     <section class="after"><h2>Weitere Ideen für den Service</h2>
       <p>Für die nächste Besprechung sammeln wir drei Fragen. Was spart im täglichen Einsatz am meisten Zeit?</p>
       <dl><dt>Interface Editor</dt><dd>Im <a href="#/signale">Interface Editor</a> lassen sich lokale Variablen anlegen und exportierte DB-Symbole auswählen. Welche Bausteine und Datentypen fehlen für Ihre tägliche Arbeit?</dd>

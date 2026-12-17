@@ -111,6 +111,6 @@ window.sioKurs = [
    quiz:['Sie haben unten einen anderen Zielordner eingestellt. Was passiert bei Strg + S nach einer Änderung?',['Die alte Datei bleibt immer das Speicherziel.','Der Editor speichert im gewählten Zielordner.','Die Steuerung lädt die Maske.'],1,'Der Zielordner bestimmt den Speicherort. Für einen einmaligen Vergleich mit einem anderen Pfad gibt es einen eigenen Menübefehl.']},
   {id:'referenz',title:'Begriffe und Grenzen',group:'Nachschlagen',short:'Was gilt wo?',keys:'Referenz Nachschlagen WR AC Z FS DE EN ST VAL VAR UT VLD unbekannt Pilot Twin Operate Glossar HMI CSV TGL Datenbaustein DB Arbeitskopie Lokale Variable Maskenstil',
    lead:'Praxisbegriffe für die Arbeit im Editor, bei der lokalen Simulation und beim Vergleich mit SINUMERIK Operate.'},
-  {id:'diskussion',title:'Diskussion',group:'Diskussion',short:'BMK, Stile und Zugriff',keys:'Manager AppPool Konfiguration ID RFID BMK Linien Stile Zugriff Profilstufe Sichtbarkeit Freigabe Bedienbar Ausblenden HIDE ENABLE',
-   lead:'Probieren Sie die Linienführung, die doppelte Anzeige und die Maskenstile aus. In der vierten Übung prüfen Sie den Zugriff über Signale und Profilstufen im Twin. Eine Anmeldung mit RFID bleibt eine Idee für später.'}
+  {id:'diskussion',title:'Diskussion',group:'Diskussion',short:'BMK, Stile, Zugriff und Touch-Labor',keys:'Manager AppPool Konfiguration ID RFID BMK Linien Stile Zugriff Profilstufe Sichtbarkeit Freigabe Bedienbar Ausblenden HIDE ENABLE Touchscreen Touch-Labor Finger Slider Schieberegler Chronik',
+   lead:'Probieren Sie die Linienführung, die doppelte Anzeige und die Maskenstile aus. Prüfen Sie die Freigabe über Signale und Profile oder zeichnen Sie im Touch-Labor die Bewegung eines Fingers auf.'}
 ];
