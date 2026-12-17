@@ -12,7 +12,7 @@ const texts = [
   ['01', 'Twin Player', 'Wie starte und stoppe ich die Simulation?', 'assets/twin.png', '#/twin', 'Twin Player ausprobieren', [
     ['Werkstatt öffnen', 'Im Menü „…“ die Übungsmaske „Werkstatt · BMK, Regler, Trend“ wählen.'],
     ['Twin Player starten', 'Oben rechts „Twin Player“ anklicken oder im Editor F5 drücken. In der Simulation den Regler ziehen und die Kurve beobachten.'],
-    ['Zum Entwurf zurückkehren', 'Im Bild läuft der Twin. Oben rechts auf „Stopp“ klicken oder erneut F5 drücken.']
+    ['Zum Entwurf zurückkehren', 'Im Bild aus 0.1.4 läuft der Twin. Oben rechts auf „Stopp“ klicken oder erneut F5 drücken.']
   ]],
   ['02', 'Interface Editor', 'Wie verbinden Sie zwei Felder ohne PLC?', 'signals', '#/signale', 'Lokale Variable anlegen', [
     ['Variable anlegen', 'Unter „Signale“ den Interface Editor öffnen. TEMP als lokale Variable mit Typ R2 und Startwert 21,5 anlegen.'],
@@ -40,13 +40,18 @@ const texts = [
   ]],
   ['07', 'Speichern und Export', 'Wo landen die Änderungen an der Werkstatt?', 'folders', '#/export', 'Pfad im Projektbaum prüfen', [
     ['Speichern', 'Eine Arbeitskopie anlegen und werkstatt.com öffnen. Strg + S speichert Änderungen am selben Ort.'],
-    ['Vergleichen', '„Zielordner“ wählt den Vergleichsordner. Die geöffnete Arbeitskopie behält ihren Pfad.'],
+    ['Vergleichen', '„Zielordner“ legt das Speicherziel fest. Mit „Anderen Ordner vergleichen …“ prüfen Sie ein weiteres Verzeichnis.'],
     ['Exportieren', 'Ein neues Paket mit proj und den benötigten Dateien in lng und ico erstellen. Vorher die Dateiliste prüfen.']
   ]],
   ['08', 'Diskussion · BMK LED', 'Wo lässt sich die Temperatur sicher ablesen?', 'dual', 'diskussion/doppelanzeige.html', 'Doppelanzeige ausprobieren', [
     ['Aufgabe', 'Welche Temperatur hat der Motor? Finden Sie den Wert zuerst auf der BMK-Karte und dann direkt an der Spindel.'],
     ['Doppelte Anzeige', 'Blenden Sie die Werte am Messpunkt aus und wieder ein. Wo hilft die zusätzliche Zahl? Wo verdeckt sie die Zeichnung?'],
     ['Weitere Modelle', '<a href="'+site+'diskussion/linien.html">Linienführung</a>　 <a href="'+site+'diskussion/stile.html">Farbstile</a>']
+  ]],
+  ['09', 'Zugriff im Twin', 'Warum ist das Spindelbild gesperrt?', 'access', 'diskussion/zugriff.html', 'Profil und Signale testen', [
+    ['Profil wechseln', 'Das Bild ist ab Stufe 3 sichtbar. Wechseln Sie auf 5 · Experte und öffnen Sie die Details.'],
+    ['Signale prüfen', 'Bei @ENABLE = 0 bleibt das Bild gesperrt. Mit @HIDE = 1 verschwindet es. Testen Sie auch unbekannte Werte.'],
+    ['Wirkung einordnen', 'Die Simulation verwendet lokale Profile. Prüfen Sie die tatsächlichen Rechte in Operate gesondert.']
   ]]
 ];
 
@@ -89,10 +94,12 @@ async function render(browser) {
   await grab('folders','.sio-folders');
   await page.goto(site+'diskussion/doppelanzeige.html');
   await grab('dual','.scene');
+  await page.goto(site+'diskussion/zugriff.html');
+  await grab('access','.workshop');
   const brand = '<img width="35" height="35" src="data:image/svg+xml;base64,' +
       fs.readFileSync(path.join(root,'assets','logo.svg')).toString('base64') + '">SiOneScreen';
   const header = (num,topic) => '<header><a href="'+site+'">'+brand+'</a><b>'+topic+
-      '</b><span>'+num+'　/　08</span></header>';
+      '</b><span>'+num+'　/　'+String(texts.length).padStart(2,'0')+'</span></header>';
   const footer = (href,label) => '<footer><a class="open" href="'+site+href+'">'+label+
       '　↗</a><a href="'+site+'">dasisteinname-de.github.io/SiOneScreen-Schulung/</a></footer>';
   const slides = texts.map(([num,topic,title,file,href,action,points]) => {
@@ -135,7 +142,7 @@ async function render(browser) {
     .cover figure img{max-height:559px;border:1px solid #426070;border-radius:12px}
     .cover .open{background:#56e0c8;color:#0a1922}
   </style></head><body>
-    <section class="cover">${header('00','Lernwerkstatt · Version 0.1.4')}
+    <section class="cover">${header('00','Lernwerkstatt · Version 0.1.5')}
     <main><div><b class="eyebrow">SINUMERIK</b><h1>Easy Screen<br><span>für den Service</span></h1>
     <p>Im Twin Player eine Maske testen, Signale prüfen und Softkeys bedienen. Alle Übungen laufen mit lokalen Testdaten.</p></div>
     <figure><img src="${pics.front}"></figure></main>${footer('','Lernwerkstatt starten')}</section>

@@ -1,20 +1,28 @@
-/* Offline-Übung mit den Spalten des lokalen Trend-Exports aus SiOneScreen 0.1.4. */
+/* Offline-Übung mit den Spalten des lokalen Trend-Exports aus SiOneScreen 0.1.5. */
 'use strict';
 window.sioTrend = root => {
   const sources = '<option value="FLOW">FLOW</option><option value="TEST.SINE">Testsignal · Sinus</option>';
+  const temps = [
+    ['TEMP_TIP','Spindelspitze',26], ['TEMP_MID','Spindelmitte',39],
+    ['TEMP_HEAD','Spindelkopf',58], ['TEMP_MOTOR','Motor',77]
+  ];
+  const tempSources = temps.map(([key,name])=>'<option value="'+key+'">'+name+'</option>').join('');
+  const channels = [1,2,3,4], colors = ['#55e3cf','#ffc16a','#8caeff','#ed86c4'];
+  let four=false;
   root.innerHTML = `
     <div class="trend-lab">
-      <div class="tr-top"><strong>Trend / XY</strong><span data-tr="state"></span><small>SIO_WORKSHOP · Offline</small></div>
+      <div class="tr-top"><strong>Trend / XY</strong><span data-tr="state"></span><label>Neustart mit <select data-tr="preset">
+        <option value="flow">FLOW und Sinus</option><option value="temp">Vier Temperaturen</option>
+      </select></label><small>Offline</small></div>
       <div class="tr-channels">
-        <label><b>Y1</b><select data-tr="y1">${sources}</select><output data-tr="v1"></output></label>
-        <label><b>Y2</b><select data-tr="y2"><option value="">Aus</option>${sources}</select><output data-tr="v2"></output></label>
-        <label><b>X</b><select data-tr="x"><option value="elapsed_s">Zeit / s</option>${sources}</select></label>
+        ${channels.map(i=>'<label><b>Y'+i+'</b><select data-tr="y'+i+'"></select><output data-tr="v'+i+'"></output></label>').join('')}
+        <label><b>X</b><select data-tr="x"></select></label>
       </div>
       <div class="tr-chart">
         <svg data-tr="plot" role="img" aria-label="Messkurven von Y1 und Y2" tabindex="0"></svg>
         <div class="tr-tooltip" hidden></div>
       </div>
-      <div class="tr-sliders">
+      <div class="tr-sliders" data-tr="flowpanel">
         <label>FLOW <output data-tr="flowvalue" for="tr-flow"></output>
           <input type="range" min="0" max="100" step="0.5" id="tr-flow" value="42.5">
         </label>
@@ -22,8 +30,12 @@ window.sioTrend = root => {
           <input type="range" min="0" max="10" step=".1" value="3" id="tr-amp">
         </label>
       </div>
+      <div class="tr-sliders" data-tr="temppanel" hidden>
+        ${temps.map(([key,name])=>'<label>'+name+' <output data-tr="'+key+'-value" for="tr-'+key+'"></output>'+
+          '<input type="range" min="0" max="100" step="0.5" id="tr-'+key+'" data-tr="'+key+'"></label>').join('')}
+      </div>
       <div class="tr-tools">
-        <label><input type="checkbox" data-tr="lost"> FLOW-Ausfall</label>
+        <label><input type="checkbox" data-tr="lost"><span data-tr="fail"></span></label>
         <select data-tr="span" aria-label="Zeitfenster">${[10,30,60,120,300,600].map(n=>'<option value="'+n+'">'+n+' s</option>').join('')}</select>
         <button data-tr="hold">Bild halten</button><button data-tr="pause">Pause</button>
         <button data-tr="reset">Neustart</button><button data-tr="csv">CSV speichern…</button>
@@ -39,11 +51,19 @@ window.sioTrend = root => {
   let history, hold, paused, zero, began, timer, segment, cursor;
   let coordinates = [];
   function sourceValues(t, value) {
+    if(four) {
+      const current = {elapsed_s:t};
+      temps.forEach(([key],i)=>{
+        const warmup = t<30 ? 6*Math.sin((t-30)*(.2+i*.05)) : 0;
+        current[key] = i===0 && value==null ? null : Number((+q(key).value+warmup).toFixed(1));
+      });
+      return current;
+    }
     return {elapsed_s:t, FLOW:value, 'TEST.SINE':10 + Number(amplitude.value) * (Math.sin(.65*t) + Math.sin(1.72*t)/3)};
   }
   function record(t, value, split=false){
     const inputs=sourceValues(t,value);
-    const cols=[q('x').value,q('y1').value,q('y2').value];
+    const cols=[q('x').value, ...channels.slice(0,four?4:2).map(i=>q('y'+i).value)];
     const previous=history.at(-1);
     const s={time:t, utc:new Date(zero+t*1000).toISOString().replace('Z','+00:00'),
       segment, split:split || !previous || previous.segment!==segment || t-previous.time>1.6,
@@ -71,12 +91,11 @@ window.sioTrend = root => {
     if(!cross) return;
     cross.setAttribute('visibility',pt?'visible':'hidden');
     if(!pt)return;
-    const [x,y1,y2]=pt.values;
     cross.setAttribute('x1',pt.x);
     cross.setAttribute('x2',pt.x);
     tooltip.style.left=pt.x > chart.clientWidth*.55 ? '9%' : 'auto';
     tooltip.style.right=pt.x > chart.clientWidth*.55 ? 'auto' : '3%';
-    tooltip.textContent='X '+fmt(x)+'　 Y1 '+fmt(y1)+(pt.two?'　 Y2 '+fmt(y2):'');
+    tooltip.textContent=pt.values.map((v,j)=>pt.cols[j]?(j?'Y'+j:'X')+' '+fmt(v):'').filter(Boolean).join('　');
   }
   function plot(){
     const w=chart.clientWidth, h=chart.clientHeight;
@@ -105,8 +124,8 @@ window.sioTrend = root => {
     }
     const svg=['<path d="'+lines.join('')+'" stroke="#354e5c" fill="none"/>',
       '<g fill="#b5cbd6" font-size="'+(w<470?11:13)+'">'+labels.join('')+'</g>'];
-    for(const j of [1,2]){
-      const color=j===1?'#55e3cf':'#ffc16a';
+    for(const j of channels){
+      const color=colors[j-1];
       let path='', connected=false, point;
       for(const row of visible){
         const x=row.values[0], y=row.values[j];
@@ -122,12 +141,16 @@ window.sioTrend = root => {
     }
     svg.push('<line class="tr-cross" stroke="#bfd3da" stroke-dasharray="4 4" y1="'+top+'" y2="'+bottom+'" visibility="hidden"/>');
     chart.innerHTML=svg.join('');
-    coordinates=valid.map(r=>({x:px(r.values[0]),values:r.values,two:r.cols[2]}));
+    coordinates=valid.map(r=>({x:px(r.values[0]),values:r.values,cols:r.cols}));
     inspect(cursor);
     const values=rows.at(-1)?.values;
-    q('v1').value=fmt(values?.[1]);
-    q('v2').value=q('y2').value ? fmt(values?.[2]) : '–';
-    chart.setAttribute('aria-label','Trend · X '+q('x').value+' · Y1 '+q('v1').value+' · Y2 '+q('v2').value);
+    const names=['X '+q('x').value];
+    for (const i of channels) {
+      const source=q('y'+i).value;
+      q('v'+i).value=source?fmt(values?.[i]):'–';
+      if(source)names.push('Y'+i+' '+source+' '+q('v'+i).value);
+    }
+    chart.setAttribute('aria-label','Trend · '+names.join(' · '));
   }
   function update(){
     q('state').textContent=(paused?'Pause':'Aufnahme')+(hold?' · Standbild':'');
@@ -140,20 +163,37 @@ window.sioTrend = root => {
     q('hold').disabled=history.at(-1)?.segment!==segment;
     q('note').textContent=paused?'Aufnahme pausiert. Fortsetzen beginnt einen neuen Abschnitt.'
       :hold?'Das Bild steht. Der Puffer zeichnet weiter auf.'
-      :q('lost').checked?'FLOW fehlt. Im CSV bleibt der Wert leer.':'CSV enthält alle gepufferten Messpunkte.';
+      :q('lost').checked?(four?'Spindelspitze':'FLOW')+' fehlt. Im CSV bleibt der Wert leer.':'CSV enthält alle gepufferten Messpunkte.';
     plot();
   }
   function inputs(){
     q('flowvalue').value=q('lost').checked?'?':fmt(+flow.value)+' l/min';
     q('ampvalue').value=fmt(+amplitude.value);
     flow.disabled=q('lost').checked;
+    temps.forEach(([key],i)=>{
+      q(key).disabled=i===0&&q('lost').checked;
+      q(key+'-value').value=q(key).disabled?'?':fmt(+q(key).value)+' °C';
+    });
   }
   function startTimer(){
     clearInterval(timer);
     timer=setInterval(()=>sample(),1000);
   }
   function reset(){
-    q('x').value='elapsed_s';q('y1').value='FLOW';q('y2').value='TEST.SINE';
+    four=q('preset').value==='temp';
+    q('flowpanel').hidden=four;
+    q('temppanel').hidden=!four;
+    q('fail').textContent=four?'Ausfall Spindelspitze':'FLOW-Ausfall';
+    const options=four?tempSources:sources;
+    q('x').innerHTML='<option value="elapsed_s">Zeit / s</option>'+options;
+    const defaults=four?temps.map(t=>t[0]):['FLOW','TEST.SINE','',''];
+    for(const i of channels){
+      const select=q('y'+i);
+      select.closest('label').hidden=!four&&i>2;
+      select.innerHTML=(i===1?'':'<option value="">Aus</option>')+options;
+      select.value=defaults[i-1];
+    }
+    temps.forEach(([key,,initial])=>q(key).value=initial);
     flow.value=42.5;amplitude.value=3;q('span').value=30;q('lost').checked=false;
     paused=false;hold=null;cursor=null;history=[];segment=0;
     began=performance.now();zero=Date.now()-30000;
@@ -165,9 +205,10 @@ window.sioTrend = root => {
     inputs();update();startTimer();
   }
   function exportRows(){
-    const data=['UTC;elapsed_s;mask;new_segment;X_source;X;X_quality;Y1_source;Y1;Y1_quality;Y2_source;Y2;Y2_quality'];
+    const names=four?['X','Y1','Y2','Y3','Y4']:['X','Y1','Y2'];
+    const data=['UTC;elapsed_s;mask;new_segment;'+names.map(n=>n+'_source;'+n+';'+n+'_quality').join(';')];
     for(const r of history){
-      const row=[r.utc,Number(r.time.toFixed(3)),'SIO_WORKSHOP',Number(r.split)];
+      const row=[r.utc,Number(r.time.toFixed(3)),four?'SIO_TEMP':'SIO_WORKSHOP',Number(r.split)];
       r.cols.forEach((source,j)=>{
         const v=r.values[j];
         if(!source)row.push('','','');
@@ -182,6 +223,8 @@ window.sioTrend = root => {
     setTimeout(()=>URL.revokeObjectURL(url),10000);
   }
   flow.oninput=amplitude.oninput=inputs;
+  temps.forEach(([key])=>q(key).oninput=inputs);
+  q('preset').onchange=reset;
   q('lost').onchange=()=>{inputs();sample();};
   q('reset').onclick=reset;
   q('pause').onclick=()=>{
@@ -195,7 +238,7 @@ window.sioTrend = root => {
   };
   q('csv').onclick=exportRows;
   q('span').onchange=()=>{inspect(null);plot();};
-  for(const key of ['x','y1','y2'])q(key).onchange=()=>{
+  for(const key of ['x','y1','y2','y3','y4'])q(key).onchange=()=>{
     hold=null;cursor=null;segment++;
     if(paused)update();else sample(true);
   };

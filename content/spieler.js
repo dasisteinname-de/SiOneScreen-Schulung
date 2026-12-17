@@ -85,8 +85,8 @@ window.sioSpieler = (root, showImage) => {
     el('position').textContent = top ? 'Oben' : 'Unten';
     el('upper').classList.toggle('tp-on', top);
     el('lower').classList.toggle('tp-on', !top);
-    el('upper-point').textContent = top?'1':'0';
-    el('lower-point').textContent = top?'0':'1';
+    el('upper-point').setAttribute('aria-label',top?'Oben aktiv':'Oben inaktiv');
+    el('lower-point').setAttribute('aria-label',top?'Unten inaktiv':'Unten aktiv');
   }
   function plot() {
     if (running) samples.push(Number(slider.value));
@@ -107,7 +107,7 @@ window.sioSpieler = (root, showImage) => {
     el('status').textContent = active
       ? 'Simulation läuft. Bewegen Sie den Regler oder wechseln Sie die Position.'
       : initial ? 'Starten Sie oben rechts mit „Twin Player“.' : 'Simulation beendet. Im Editor öffnet sich links wieder der vorherige Reiter.';
-    el('photo').textContent = 'Originalansicht im Editor öffnen · ' + el('mode').textContent;
+    el('photo').textContent = 'Originalansicht in 0.1.4 öffnen · ' + el('mode').textContent;
     el('chart').textContent = initial ? 'Start mit „Twin Player“' : 'Aufnahme gestoppt';
     for (const item of [slider, el('position'), el('exit')]) item.disabled = !active;
     slider.value = 42.5;

@@ -16,7 +16,7 @@ window.sioWerkstatt = function(root) {
           <rect x="64" y="285" width="62" height="30" fill="#10222c" rx="3" stroke="#4cd7c2"/>
         </g>
         <g font-size="17" font-weight="bold" fill="#081d28" text-anchor="middle">
-          <text id="state1" x="142" y="83"></text><text id="state2" x="135" y="219"></text>
+          <circle id="state1" cx="142" cy="77" r="10" stroke="#10222c" stroke-width="2"/><circle id="state2" cx="135" cy="213" r="10" stroke="#10222c" stroke-width="2"/>
           <text id="reading" x="95" y="306" fill="#eafcfc" font-size="15"></text>
         </g>
         <g fill="#203946" stroke="#516e80" stroke-width="1.3">
@@ -65,7 +65,7 @@ window.sioWerkstatt = function(root) {
   }
   function position(n){
     for(let i=1;i<=2;i++){
-      q('state'+i).textContent=n===i?'1':'0';
+      q('state'+i).setAttribute('fill',n===i?'#62efce':'#a2b9c9');
       q('tip'+i).setAttribute('fill',n===i?'#62efce':'#a2b9c9');
       q('led'+i).setAttribute('stroke',n===i?'#62efce':'#7994a6');
       q('led'+i).setAttribute('stroke-width',n===i?6:1.6);

@@ -47,7 +47,7 @@ window.sioSignale = (root, showImage) => {
         <details class="sg-script">
           <summary>Wo steht die lokale Variable im Skript?</summary>
           <code data-sg="script"></code>
-          <p>WR 4 blendet die Definition auf der Maske aus. Der Kommentar am Feld verknüpft es mit TEMP im Editor und im Twin. Der Regler verändert den simulierten Wert. VAL bleibt der Startwert.</p>
+          <p>WR 4 blendet die Definition auf der Maske aus. SCOPE=PROJECT kennzeichnet die projektweite Variable. Der Kommentar am Feld verknüpft es mit TEMP im Editor und im Twin. Der Regler verändert den simulierten Wert. VAL bleibt der Startwert.</p>
         </details>
       </div>
       <div class="sg-address" hidden>
@@ -88,7 +88,7 @@ window.sioSignale = (root, showImage) => {
       select.options[1].disabled = !created;
       sg('value'+i).value = values[source(i)].toFixed(2).replace('.',',') + ' °C';
     });
-    const variable = created ? ['DEF TEMP = {TYP="R2", WR=4, VAL='+sg('initial').value.trim().replace(',','.')+'} ; @sio(LOCALDEF=1)'] : ['Legen Sie zuerst TEMP an.'];
+    const variable = created ? ['DEF TEMP = {TYP="R2", WR=4, VAL='+sg('initial').value.trim().replace(',','.')+'} ; @sio(LOCALDEF=1,SCOPE=PROJECT)'] : ['Legen Sie zuerst TEMP an.'];
     for (const [i,label] of ['Eingabefeld','Anzeige'].entries()) {
       if (source(i)==='TEMP') variable.push(label+'  →  ; @sio(LOCAL=TEMP)');
     }

@@ -46,7 +46,8 @@
 .sf-paths code{font:14px/1.5 Consolas,monospace;color:var(--teal-ink);padding:8px 0;overflow-wrap:anywhere}
 .sf-paths select,.sf-paths button{border:1px solid var(--teal);color:var(--teal-ink);background:white;border-radius:6px;padding:8px;min-width:0;max-width:100%}
 .sf-paths button{font-weight:600;padding:8px 14px}
-.sf-paths button:hover{background:var(--teal-deep);color:var(--on-teal)}
+.sf-paths button:disabled{opacity:.55;cursor:default}
+.sf-paths button:not(:disabled):hover{background:var(--teal-deep);color:var(--on-teal)}
 .sf-commands{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .sf-result{overflow-wrap:anywhere;align-self:center}
 @container(max-width:680px){

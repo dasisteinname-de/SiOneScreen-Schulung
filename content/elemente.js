@@ -21,12 +21,12 @@
       'Die Taste in der Maske reagiert auf clicked. Die Randtasten HS und VS verwenden PRESS. „Dialog verlassen“ kehrt bei einem Unterdialog zum Aufrufer zurück. Ohne Aufrufer endet der Twin.'],
     ['checkbox','Kontrollkästchen','Checkbox Haken lokal Einrasten Mehrfachauswahl',
       'Markieren Sie beide Punkte. Heben Sie danach nur die erste Markierung auf.',
-      'Zwei Kontrollkästchen einfügen. Im Tastendialog Text und TextPressed für den freien und den gesetzten Zustand gestalten. Mit F5 jedes Kästchen einzeln anklicken.',
+      'Zwei Kontrollkästchen einfügen. Text oder Text-ID und die Farben für den aktiven Zustand festlegen. Für eine Kopplung im Twin eine boolesche Variable wählen. Mit F5 jedes Kästchen einzeln anklicken.',
       'Beide Zustände sind unabhängig. Der Haken steht für eine lokale Auswahl. Eine Rückmeldung aus der Maschine müsste gesondert ausgewertet werden.'],
     ['radio','Optionsfeld','Radio Gruppe Auswahl exklusiv',
       'Wechseln Sie zwischen den beiden Ansichten. Beobachten Sie die vorherige Auswahl.',
-      'Auf derselben Seite zwei Optionsfelder anlegen. Geben Sie jedem Feld eine eindeutige Beschriftung für beide Zustände. Im Twin die Optionen abwechselnd anklicken.',
-      'Die Vorlage bildet eine gemeinsame Gruppe pro Seite. Die neue Wahl hebt die vorherige auf. Für unabhängige Ja/Nein-Angaben eignen sich Kontrollkästchen.'],
+      'Auf derselben Seite zwei Optionsfelder anlegen. Beiden dieselbe Gruppe und dasselbe lokale Ganzzahlsignal geben. Für jedes Feld einen eigenen Wert wählen. Im Twin die Optionen abwechselnd anklicken.',
+      'Die neue Wahl hebt die vorherige in der gleichen Gruppe auf. Eine weitere Gruppe bleibt unabhängig. Für unabhängige Ja/Nein-Angaben eignen sich Kontrollkästchen.'],
     ['slider','Schieberegler · Twin','Slider Regler MIN MAX VAR Twin Durchfluss',
       'Ziehen Sie den Regler auf 70. Vergleichen Sie den Wert am Regler mit dem Messfeld.',
       'Über „…“ die Werkstatt öffnen und F5 drücken. Den Regler oben links ziehen. Regler, Messfeld und Balken verwenden dort dieselbe simulierte Adresse DEMO_ONLY.Flow.',
@@ -34,18 +34,18 @@
     ['bmk','BMK LED','Betriebsmittelkennzeichen Anzeige LED Vergleich Messwert Signal Zielpunkt Verbindungslinie Sensor Faktor Offset Doppelanzeige Diagonal Knick X Senkrechte verschieben Messpunkt',
       'Schalten Sie die Position um. Vergleichen Sie die LED auf der Karte mit dem Messpunkt. Blenden Sie die Anzeige am Messpunkt aus.',
       'Die beiden Karten in der Werkstatt verwenden „LED · Vergleich“ mit der Quelle DEMO_ONLY.Stage. Oben gilt 1 als aktiv, unten 2. Bei einer neuen Zuordnung wählen boolesche Quellen die LED und numerische Quellen den Messwert. Unter „Anzeige“ können Sie die Auswahl ändern.',
-      'Am Messpunkt zwischen „Zustand / Wert“ und „Nur Punkt“ wechseln. Bei „Messwert“ Faktor, Offset und Dezimalstellen prüfen. Die Punktfarben sind unabhängig von der Linie. Unter „Verlauf“ entweder „Diagonal“ wählen oder bei „Senkrechte verschieben“ den Knick seitlich ziehen. „Knick X → Auto“ zentriert die Senkrechte wieder.'],
-    ['progress','Fortschritt','Balken DT DO SC1 SC2 SVAL1 SVAL2 Schwellen MIN MAX Grenzwert',
-      'Testen Sie die Übergänge von 69 auf 70 und von 89 auf 90. Simulieren Sie auch einen fehlenden Messwert.',
-      'Die Anzeige „Fortschritt“ auswählen. DT auf „Mit Schwellen“ stellen. Für einen Bereich von 0 bis 100 die Schwellen SVAL1 und SVAL2 auf 70 und 90 setzen. Die Signalfarben SC1 und SC2 prüfen.',
-      'Die Schwellen müssen zwischen MIN und MAX liegen, SVAL1 vor SVAL2. Der lokale Twin wechselt die Farbe genau beim Erreichen der jeweiligen Schwelle. Ein fehlender Wert erscheint als Fragezeichen.'],
-    ['trend','Trend · Pilot','Diagramm Graph Zeitreihe Messpunkte Lücke CSV SlEsGraphCustomWidget',
-      'Fügen Sie Messpunkte hinzu. Lassen Sie einen Wert aus und ergänzen Sie zwei weitere Punkte.',
-      'Zuerst ein numerisches Feld anlegen. „Trend · Pilot“ aus der Bibliothek einfügen und einen Kanal auswählen. Das Kurvenmodell zeigt bewusst nur benachbarte gültige Punkte als Linie.',
-      'Das separate Werkzeug „Trend“ im Editor zeichnet lokal auf und bietet CSV. Der Maskenpilot benötigt ein geeignetes Siemens-Widget. SlEsGraphCustomWidget, Zeitsteuerung und Freigabe für Run MyHMI /3GL in der Ziel-VM prüfen.'],
+      'Bei „Radius · Karte“ und „Radius · Wert“ bedeuten 0 px eckige Rahmen. Für die LED zeigt der Messpunkt die Zustandsfarbe. Ein Fragezeichen kennzeichnet einen unbekannten Zustand. Am Messpunkt zwischen „Zustand / Wert“ und „Nur Punkt“ wechseln. Bei „Messwert“ Faktor, Offset und Dezimalstellen prüfen. Die Punktfarben sind unabhängig von der Linie. Unter „Verlauf“ entweder „Diagonal“ wählen oder bei „Senkrechte verschieben“ den Knick seitlich ziehen. „Knick X → Auto“ zentriert die Senkrechte wieder.'],
+    ['progress','Fortschritt','Balken DT DO SC1 SC2 SVAL1 SVAL2 Schwellen MIN MAX Grenzwert RGB Farbverlauf Zonen',
+      'Testen Sie die Übergänge von 69 auf 70 und von 89 auf 90. Vergleichen Sie die festen Schwellen mit dem Farbverlauf und simulieren Sie einen fehlenden Messwert.',
+      'Die Anzeige „Fortschritt“ auswählen. DT auf „Mit Schwellen“ stellen. Für einen Bereich von 0 bis 100 die Schwellen SVAL1 und SVAL2 auf 70 und 90 setzen. Die Signalfarben SC1 und SC2 prüfen. Unter „Farbmodus und Zonen …“ für den Twin weitere Grenzen per Zahl oder Signal ergänzen. Für „Farbverlauf · RGB“ Anfangs- und Endfarbe festlegen.',
+      'DT 1 verwendet höchstens zwei feste ganzzahlige Schwellen zwischen MIN und MAX, SVAL1 vor SVAL2. Zusätzliche Zonen und der Farbverlauf gelten im Editor und im Twin. Der lokale Twin wechselt die Farbe genau beim Erreichen der jeweiligen Schwelle. Ein fehlender Wert erscheint als Fragezeichen.'],
+    ['trend','Trend · Pilot','Diagramm Graph vier Kanäle Zielwert Zeitreihe Messpunkte Lücke CSV SlEsGraphCustomWidget',
+      'Lassen Sie einen Motorwert aus und ergänzen Sie zwei weitere Punkte. Was sehen Sie bei den übrigen drei Temperaturen?',
+      'Vier numerische Felder anlegen. „Trend · Pilot“ einfügen und unter „Kanäle und Achsen …“ jeder Temperatur eine Quelle und eine Farbe zuordnen. Zielwert und Legende im Twin prüfen.',
+      'Das Werkzeug „Trend“ im Editor zeichnet lokal auf und bietet CSV. Die zusätzlichen Kanäle und der Zielwert gelten im Twin. Der Maskenpilot benötigt ein geeignetes Siemens-Widget. SlEsGraphCustomWidget, Zeitsteuerung und Freigabe für Run MyHMI /3GL in der Ziel-VM prüfen.'],
     ['list','Listenfeld','Liste DT 4 TGL Auswahl Mehrere Zeilen Wert',
       'Wählen Sie Zeile C. Vergleichen Sie die sichtbare Zeile mit dem gespeicherten Schlüssel.',
-      'Ein Listenfeld einfügen. Im Abschnitt „Auswahlliste · TGL“ die Einträge prüfen. DT 4 zeigt mehrere Zeilen. Die Höhe so einstellen, dass alle drei Zeilen lesbar sind.',
+      'Ein Listenfeld einfügen. Im Abschnitt „Auswahlliste · TGL“ die Einträge prüfen. DT 4 zeigt mehrere Zeilen. Klicken Sie im Twin mit WR 2 oder WR 5 direkt auf eine Zeile. WR 1 und WR 3 erlauben nur Lesen. Die Höhe so einstellen, dass alle drei Zeilen lesbar sind.',
       'Bei der Vorlage beginnen die Schlüssel mit 0. Der Eintrag C in der dritten Zeile liefert 2. Positionslisten in älteren Projekten über den Skriptlink prüfen.'],
     ['textlist','Textliste','TGL Text-ID Status Anzeige WR lesen Zuordnung',
       'Ändern Sie den simulierten Eingang. Das Anzeigefeld übersetzt den Zahlenwert in einen Status.',
@@ -54,15 +54,15 @@
     ['imagelist','Bildliste','Bilder TGL Symbol Icon PNG SVG Status',
       'Wechseln Sie den Wert und prüfen Sie, welches Symbol die Bildliste anzeigt.',
       'In der Werkstatt „Einträge bearbeiten“ öffnen. Eine Zeile auswählen und „Bild …“ anklicken. Für 0 das Bild icon_indicator_off.png und für 1 icon_indicator_on.png wählen. Beide Vorschaubilder prüfen.',
-      'Ist „Bild …“ gesperrt? Legen Sie die Bilder im Projekt unter ico/ico1280 ab und öffnen Sie das Projekt erneut. Im Export beide Dateien prüfen. Die Formen im Browser sind Beispielsymbole.'],
+      'Fehlen die Dateien? Über „Bild … → Importieren …“ eigene PNG- oder SVG-Dateien in das Projekt laden. Vorher die Auflösung und den Zielordner prüfen. Im Export beide Dateien prüfen. Die Formen im Browser sind Beispielsymbole.'],
     ['table','Tabelle · Grid','Spalten Zeilen WR Lesen Tabellenkopf //G Code Index',
       'Verändern Sie die Anzahl der Zeilen und die Breite der ersten Spalte. Zählt die Kopfzeile mit?',
-      '„Tabelle · Grid“ einfügen und in den Eigenschaften „Spalten bearbeiten …“ öffnen. Die lokale Vorlage enthält die beiden Spalten Index und Code. Der Link //G führt zur Beschreibung der Tabelle.',
+      '„Tabelle · Grid“ einfügen und in den Eigenschaften „Spalten und Zellen …“ öffnen. Die Breite und Ausrichtung der Spalten Index und Code einstellen. „Zebra“ färbt benachbarte Zeilen abwechselnd ein. Der Link //G führt zur Beschreibung der Tabelle.',
       'Die Zeilenzahl schließt die Kopfzeile ein. Die Vorlage ist zum Lesen bestimmt. Hier stehen Beispielzahlen. Fehlt im Twin ein Messwert zu einer Adresse, erscheint ein Fragezeichen.'],
     ['image','Bild','Grafik ST Größe PNG SVG Ebene Z Bilddatei',
-      'Ändern Sie die Breite des Bildbereichs. Vergleichen Sie denselben Tropfen als PNG und als SVG.',
-      'Ein Bild einfügen und unter „Bild · ST“ eine vorhandene Projektgrafik wählen. Lage und Größe des Textbereichs prüfen. Bei Überdeckung mit der rechten Maustaste alle Elemente unter dem Zeiger anzeigen.',
-      'PNG behält seine Pixelmaße. Der Editor passt ein einfaches statisches SVG proportional ein. Auf der Steuerung dafür ONE ab 6.25 prüfen. Für Softkeys PNG verwenden. Z = −1 liegt über dem Maskenhintergrund und unter den Elementen mit Z = 0. Die Ebene wirkt im Editor und im Twin.'],
+      'Ändern Sie die Breite des Bildbereichs. Wie unterscheiden sich Einpassen und Ausfüllen?',
+      'Ein Bild einfügen und unter „Bild · ST“ eine Projektgrafik wählen. Über „Skalierung · Twin“ die Darstellung im Editor und im Twin prüfen. Für ein neues statisches PNG ohne Skriptverweise lässt sich über „Als Bildtaste …“ eine Taste erstellen.',
+      '„Einpassen“ erhält das Seitenverhältnis. Bei „Ausfüllen“ kann ein Teil am Rand fehlen. „Strecken“ kann das Motiv verzerren. Größe und SVG-Unterstützung auf der Steuerung prüfen. Für Softkeys PNG verwenden.'],
     ['line','Linie','LINE Richtung Linienart Horizontal Vertikal Steigend Fallend',
       'Drehen Sie die Linie und wählen Sie eine andere Linienart.',
       'Eine Linie ziehen. In den Eigenschaften Richtung, Linienart und Farbe einstellen. Die Position und Größe bestimmen, wo die Linie beginnt und endet.',
@@ -163,7 +163,8 @@
             '<path d="M92 0H178" stroke="#9ab5c1" stroke-width="2"/>'+
             (tip==='1'?'<circle cx="92" r="4" fill="#acc6d2"/>':
               '<circle cx="92" r="13" fill="'+color+'" stroke="#132b39" stroke-width="2"/>'+
-              '<text x="92" y="6" fill="#081e2b" font-size="17" font-weight="bold" text-anchor="middle">'+(lost?'?':+active)+'</text>')+
+              (lost?'<text x="92" y="6" fill="#081e2b" font-size="17" font-weight="bold" text-anchor="middle">?</text>':
+                '<circle cx="92" r="9" stroke="#132b39" stroke-width="2" fill="'+color+'"/>'))+
             '<rect x="178" y="-28" width="172" height="56" rx="4" fill="#193949" stroke="'+color+'"/>'+
             '<text x="192" y="-5" fill="#bdcfd7" font-size="12">F8-130BG'+(i+1)+'</text>'+
             '<text x="192" y="16" fill="white" font-size="16">'+(i?'Unten':'Oben')+'</text>'+
@@ -178,30 +179,43 @@
         }
       };
       case 'progress':return {
-        controls:range('level','Wert · 0 bis 100',0,100,69)+check('missing','Wert unbekannt'),
-        paint:({level,missing},form)=>{
+        controls:range('level','Wert · 0 bis 100',0,100,69)+select('mode','Farbmodus',['Mit Schwellen','Farbverlauf · RGB'])+check('missing','Wert unbekannt'),
+        paint:({level,mode,missing},form)=>{
           form.elements.level.disabled=!!missing;
           const idx=level>=90?2:level>=70?1:0;
-          return [missing?box('Messwert','?'):'<div class="el-meter"><b>'+level+' %</b><div><i style="width:'+Number(level)+'%;background:'+['#5bdaa9','#ffc457','#ff7979'][idx]+'"></i></div><div class="el-ticks"><span>0</span><span>70</span><span>90</span><span>100</span></div></div>',
-              missing?'Keine Messung　·　Balken ausgeblendet':['Grundfarbe　·　unter 70','SC1　·　ab 70','SC2　·　ab 90'][idx]];
+          const gradient=mode==='1';
+          const rgb=[70,155,255].map((start,i)=>Math.round(start+([255,78,78][i]-start)*Number(level)/100));
+          const color=gradient?'rgb('+rgb.join(', ')+')':['#5bdaa9','#ffc457','#ff7979'][idx];
+          const marks=gradient?[0,50,100]:[0,70,90,100];
+          return [missing?box('Messwert','?'):'<div class="el-meter"><b>'+level+' %</b><div><i style="width:'+Number(level)+'%;background:'+color+'"></i></div><div class="el-ticks">'+marks.map(n=>'<span>'+n+'</span>').join('')+'</div></div>',
+              missing?'Keine Messung　·　Balken ausgeblendet':gradient?'Farbverlauf · '+color:['Grundfarbe　·　unter 70','SC1　·　ab 70','SC2　·　ab 90'][idx]];
         }
       };
       case 'trend': {
         const points=[22,38,33,45,63,51,44];
-        return {controls:range('level','Nächster Wert',0,100,76)+button('add','Punkt ergänzen')+button('miss','Messwert fehlt'),
-          paint:({level},form,cmd)=>{
+        const channels=['Motor','Lager','Gehäuse','Spitze'];
+        const ink=['#59e0c2','#ffbc6c','#c099ff','#6fc6ff'];
+        let offset=0;
+        return {controls:range('level','Motor · nächster Wert in °C',0,100,76)+range('target','Zielwert in °C',0,100,55)+
+          button('add','Punkt ergänzen')+button('miss','Motorwert fehlt'),
+          paint:({level,target},form,cmd)=>{
             if(cmd==='add'||cmd==='miss')points.push(cmd==='miss'?null:+level);
-            if(points.length>14)points.shift();
+            if(points.length>14){points.shift();offset++}
             const x=i=>36+i*24,y=n=>132-n*1.14;
             let plot='';
             for(const n of [0,50,100])plot+='<text x="29" y="'+(y(n)+5)+'" text-anchor="end" fill="#dbe4ec" font-size="13">'+n+'</text><path d="M35 '+y(n)+'H350" stroke="#406071"/>';
-            points.forEach((v,i)=>{
-              if(v===null){plot+='<text x="'+x(i)+'" y="82" text-anchor="middle" fill="#ffd38a" font-size="18">?</text>';return}
-              if(i&&points[i-1]!==null)plot+='<line x1="'+x(i-1)+'" y1="'+y(points[i-1])+'" x2="'+x(i)+'" y2="'+y(v)+'" stroke="#59e0c2" stroke-width="2.5"/>';
-              plot+='<circle cx="'+x(i)+'" cy="'+y(v)+'" r="4" fill="#59e0c2"/>';
+            plot+='<path d="M35 '+y(target)+'H350" stroke="white" stroke-dasharray="6 4"/>';
+            channels.forEach((name,k)=>{
+              plot+='<text x="'+(14+k*87)+'" y="155" fill="'+ink[k]+'" font-size="14">'+name+'</text>';
+              const series=k===0?points:points.map((_,i)=>10*k+6+4*Math.sin((i+offset)*.74+k));
+              series.forEach((v,i)=>{
+                if(v===null){plot+='<text x="'+x(i)+'" y="36" text-anchor="middle" fill="#ffd38a" font-size="18">?</text>';return}
+                if(i&&series[i-1]!==null)plot+='<line x1="'+x(i-1)+'" y1="'+y(series[i-1])+'" x2="'+x(i)+'" y2="'+y(v)+'" stroke="'+ink[k]+'" stroke-width="2.5"/>';
+                plot+='<circle cx="'+x(i)+'" cy="'+y(v)+'" r="'+(k?2:4)+'" fill="'+ink[k]+'"/>';
+              });
             });
-            return [figure('Messreihe '+points.map(x=>x??'Lücke').join(', '),plot),
-            'Nächster Wert '+level+'　·　Letzter Wert '+(points.at(-1)??'?')+'　·　Fenster für 14 Punkte'];
+            return [figure('Temperaturen in °C · Motor '+points.map(x=>x??'Lücke').join(', ')+'. Lager, Gehäuse und Spitze laufen durch.',plot,166),
+            'Motor '+(points.at(-1)??'?')+' °C　·　Ziel '+target+' °C (gestrichelt)　·　14 Punkte je Kanal'];
           }};
       }
       case 'list':return {
@@ -218,18 +232,22 @@
         'Schlüssel '+v+'　·　'+(+v?'icon_indicator_on.png':'icon_indicator_off.png')+'　·　Symbolbeispiel']
       };
       case 'table':return {
-        controls:range('rows','Zeilen mit Kopf',2,6,5)+range('width','Breite Index',60,140,70,5),
-        paint:({rows,width})=>['<table><thead><tr><th style="width:'+Number(width)+'px">Index</th><th>Code</th></tr></thead><tbody>'+Array.from({length:rows-1},(_,i)=>'<tr><td>'+(i+1)+'</td><td>'+(100+i)+'</td></tr>').join('')+'</tbody></table>',
+        controls:range('rows','Zeilen mit Kopf',2,6,5)+range('width','Breite Index',60,140,70,5)+check('zebra','Zebra'),
+        paint:({rows,width,zebra})=>['<table class="'+(zebra?'el-zebra':'')+'"><thead><tr><th style="width:'+Number(width)+'px">Index</th><th>Code</th></tr></thead><tbody>'+Array.from({length:rows-1},(_,i)=>'<tr><td>'+(i+1)+'</td><td>'+(100+i)+'</td></tr>').join('')+'</tbody></table>',
         (rows-1)+' Datenzeile'+(+rows===2?'':'n')+' + Kopfzeile　·　Indexbreite '+width]
       };
       case 'image':return {
-        controls:choice('vector',['PNG','SVG'])+range('w','Breite · TXT_W',60,310,160,10),
-        paint:({w,vector})=>{
-          const fit=vector==='1',size=fit?Math.min(w,128):60;
-          const x=fit?25+w/2:55,y=fit?78:44;
-          return [figure('Bildbereich mit Tropfensymbol','<rect x="25" y="14" width="'+Number(w)+'" height="128" stroke="#67d9c2" fill="#2c4859" stroke-width="2" stroke-dasharray="6 4"/>'+
-          '<g transform="translate('+x+' '+y+') scale('+(size/72)+') translate(-180 -78)"><path d="M180 48C177 60 158 76 158 88A22 22 0 0 0 202 88C202 76 183 60 180 48Z" fill="#6dd3ff"/><path d="M166 90Q168 100 177 102" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>'),
-          'TXT_W = '+w+'　·　'+(fit?'SVG proportional eingepasst':'PNG in Originalgröße')];
+        controls:select('fit','Skalierung · Twin',['Original','Einpassen','Ausfüllen','Strecken'])+range('w','Breite · TXT_W',60,310,160,10),
+        paint:({w,fit})=>{
+          const mode=['Original','Einpassen','Ausfüllen','Strecken'][fit];
+          const size=fit==='1'?Math.min(w,128):Math.max(w,128);
+          const sx=fit==='0'?72:fit==='3'?Number(w):size;
+          const sy=fit==='0'?72:fit==='3'?128:size;
+          const x=fit==='0'?61:25+w/2,y=fit==='0'?50:78;
+          return [figure('Tropfensymbol · '+mode,'<defs><clipPath id="el-crop"><rect x="25" y="14" width="'+Number(w)+'" height="128"/></clipPath></defs>'+
+          '<rect x="25" y="14" width="'+Number(w)+'" height="128" stroke="#67d9c2" fill="#2c4859" stroke-width="2" stroke-dasharray="6 4"/>'+
+          '<g clip-path="url(#el-crop)"><g transform="translate('+x+' '+y+') scale('+(sx/72)+' '+(sy/72)+') translate(-180 -78)"><path d="M180 48C177 60 158 76 158 88A22 22 0 0 0 202 88C202 76 183 60 180 48Z" fill="#6dd3ff"/><path d="M166 90Q168 100 177 102" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g></g>'),
+          'TXT_W = '+w+'　·　'+mode];
         }
       };
       case 'line':return {
@@ -263,6 +281,7 @@
     const links={
       bmk:[['diskussion/linien.html','Linienführung üben'],['diskussion/doppelanzeige.html','Messwerte an der Spindel']],
       field:[['#/signale','Zwei Felder verbinden'],['diskussion/stile.html','Maskenstile im Entwurf vergleichen']],
+      image:[['diskussion/zugriff.html','Zugriff auf ein Spindelbild prüfen']],
       toggle:[['#/elemente/imagelist','Bildliste ausprobieren']]
     };
     for(const [href,label] of links[key]||[]){

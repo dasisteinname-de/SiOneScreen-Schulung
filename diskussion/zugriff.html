@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sichtbar und bedienbar · SiOneScreen Lernwerkstatt</title>
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/discussion.css">
+  <link rel="stylesheet" href="zugriff.css">
+  <script src="zugriff.js" defer></script>
+</head>
+<body>
+  <nav class="sio-bar" aria-label="Kurs">
+    <div class="sio-bar-inner">
+      <a class="sio-return" href="../index.html#/diskussion">Zurück zur Diskussion</a>
+      <span>SiOneScreen　/　Lernwerkstatt　/　11.4</span>
+      <a class="sio-language" href="../index.html#/signale">Signale</a>
+    </div>
+  </nav>
+  <main>
+    <div class="intro">
+      <div class="kicker">Zugriff im Twin　 ·　 0.1.5</div>
+      <h1>Wer darf die Spindeldetails öffnen?</h1>
+      <p>Das Bild ist sichtbar, reagiert aber noch nicht. Wechseln Sie das Profil auf <b>5 · Experte</b> und klicken Sie auf die Spindel. Was passiert, wenn Sie anschließend <b>@HIDE</b> auf <b>1</b> stellen?</p>
+    </div>
+    <div class="workshop">
+      <section class="twin" aria-labelledby="sim">
+        <div class="caption"><h2 id="sim">Twin Player</h2><span>Lokale Übung</span></div>
+        <div class="mask">
+          <div class="mask-top"><span>Spindel 01</span><span id="access-state" role="status"></span></div>
+          <div class="drawing">
+            <button type="button" id="spindle" aria-expanded="false" aria-controls="detail" disabled>
+              <img src="../assets/spindel.svg" alt="">
+              <span id="action">Details öffnen</span>
+            </button>
+            <div class="placeholder" id="missing" hidden>Bild ausgeblendet</div>
+            <div class="readings">
+              <div class="sensor">
+                <small>T01 · Motor</small>
+                <strong>42,5 <span>°C</span></strong>
+              </div>
+              <div class="sensor" id="detail" hidden>
+                <small>T02 · Lager</small>
+                <strong>31,2 <span>°C</span></strong>
+              </div>
+            </div>
+          </div>
+        </div>
+        <label class="profile">Aktives Profil<select id="profile"></select></label>
+        <div class="sources">
+          <fieldset id="hide" aria-label="Testwert für @HIDE"><legend>@HIDE</legend></fieldset>
+          <fieldset id="enable" aria-label="Testwert für @ENABLE"><legend>@ENABLE</legend></fieldset>
+        </div>
+        <p class="hint">0 = aus　 ·　 1 = ein　 ·　 ? = unbekannt</p>
+      </section>
+      <section class="settings" aria-labelledby="rules">
+        <div class="caption"><h2 id="rules">Zugriff · Twin</h2><span>Bild · SPINDEL</span></div>
+        <div class="rule">
+          <div class="pair">
+            <label>Ausblenden<select id="hide-source"></select></label>
+            <label>Sichtbar ab<select id="show-level"></select></label>
+          </div>
+          <div class="decision" id="visibility" role="status"><strong></strong><span></span></div>
+        </div>
+        <div class="rule">
+          <div class="pair">
+            <label>Freigabe<select id="enable-source"></select></label>
+            <label>Bedienbar ab<select id="use-level"></select></label>
+          </div>
+          <div class="decision" id="operation" role="status"><strong></strong><span></span></div>
+        </div>
+        <div class="actions">
+          <button type="button" id="reset">Beispiel laden</button>
+          <button type="button" id="clear">Ohne Bedingungen</button>
+        </div>
+      </section>
+    </div>
+    <div class="tips">
+      <section><h2>Freigabe prüfen</h2><p>Wählen Sie <b>Beispiel laden</b>. Stellen Sie das Profil auf 5, dann @ENABLE auf 0. Das Bild bleibt sichtbar. Auch ein Experte braucht das Freigabesignal. Testen Sie anschließend „?“.</p></section>
+      <section><h2>Die Vorgabe testen</h2><p>Mit <b>Ohne Bedingungen</b> lösen Sie beide Signalbindungen und setzen beide Mindeststufen auf 0. Die Signale haben jetzt keinen Einfluss mehr. Ein Feld mit WR 1 bleibt trotzdem schreibgeschützt.</p></section>
+      <section><h2>Im Editor nachstellen</h2><p>Öffnen Sie <b>… → Zugriff · Signale und Profile</b> und drücken Sie F5. Dort steuern dieselben vier Bedingungen den Regler. Profil 0 sieht nur den Messwert, 3 auch das Bild und 5 darf bei Freigabe den Regler bewegen.</p></section>
+    </div>
+    <footer>Die Übung simuliert den Zugriff auf das Spindelbild. Die Messwerte daneben gehören zu eigenen Anzeigen. Es gibt keine RFID-Anmeldung und keine Verbindung zur Steuerung. Prüfen Sie die tatsächlichen Rechte in SINUMERIK Operate gesondert.</footer>
+  </main>
+</body>
+</html>

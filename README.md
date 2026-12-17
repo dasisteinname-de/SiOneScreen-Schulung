@@ -2,7 +2,7 @@
 
 [Schulung öffnen](https://dasisteinname-de.github.io/SiOneScreen-Schulung/) · [Kurzpräsentation als PDF](https://dasisteinname-de.github.io/SiOneScreen-Schulung/docs/SiOneScreen-Schulung.pdf) · [18 Elemente ausprobieren](https://dasisteinname-de.github.io/SiOneScreen-Schulung/#/elemente/bmk) · [Diskussion](https://dasisteinname-de.github.io/SiOneScreen-Schulung/#/diskussion)
 
-Deutschsprachige Übungen für den Service an SINUMERIK Easy Screen. Die Anleitungen beziehen sich auf die Testversion **SiOneScreen 0.1.4**. Alle Browsermodelle verwenden lokale Übungsdaten. Es besteht keine Verbindung zu einer Steuerung.
+Deutschsprachige Übungen für den Service an SINUMERIK Easy Screen. Die Anleitungen beziehen sich auf die Testversion **SiOneScreen 0.1.5**. Alle Browsermodelle verwenden lokale Übungsdaten. Es besteht keine Verbindung zu einer Steuerung.
 
 ## Ein Rundgang in fünf Minuten
 
@@ -13,6 +13,7 @@ Deutschsprachige Übungen für den Service an SINUMERIK Easy Screen. Die Anleitu
 5. Im [Softkey-Modell](https://dasisteinname-de.github.io/SiOneScreen-Schulung/#/softkeys) die acht Tasten unten und rechts erkunden. Mit VS8 die Kühlmittelunterdrückung umschalten und mit HS3 und HS8 die Seite wechseln.
 6. [FLOW und Sinus aufzeichnen](https://dasisteinname-de.github.io/SiOneScreen-Schulung/#/trend), einen Ausfall simulieren und die Messwerte als CSV speichern.
 7. Im [Projektbaum](https://dasisteinname-de.github.io/SiOneScreen-Schulung/#/export) die Arbeitskopie der Werkstatt öffnen und den Zielordner wechseln. Den Vergleichspfad prüfen. Dann das HMI-Paket der Kühlmittel-Demo zusammenstellen. Die zusätzliche Ansicht DMU75 zeigt eine mögliche künftige Projektstruktur.
+8. Im Modell [Zugriff im Twin](https://dasisteinname-de.github.io/SiOneScreen-Schulung/diskussion/zugriff.html) auf Profil 5 wechseln und die Spindeldetails öffnen. Mit @HIDE und @ENABLE prüfen, wann das Bild verschwindet und wann es gesperrt bleibt.
 
 Mit **Präsentation** startet der Rundgang. Die Pfeiltasten wechseln das Kapitel, **Esc** beendet den Modus. Die Pfeiltasten eines aktiven Eingabefelds bedienen weiterhin das Feld. Mit **Drucken** lässt sich ein einzelnes Kapitel als PDF sichern.
 
@@ -25,6 +26,7 @@ Die Kapitel 01–10 beschreiben den Editor, die lokale Vorschau und die Grenzen 
 | [Linien](diskussion/linien.html) | Schräge und verschiebbare Verbindungen |
 | [Doppelanzeige](diskussion/doppelanzeige.html) | Werte an der Karte und am Messpunkt |
 | [Stile](diskussion/stile.html) | Farbsätze, Rahmen, Radien und simulierte Profilwahl |
+| [Zugriff](diskussion/zugriff.html) | Sichtbarkeit und Bedienung über zwei Signale und zwei Mindeststufen im lokalen Twin prüfen |
 | [Archiv](https://dasisteinname-de.github.io/SiOneScreen-Schulung/#/diskussion) | Die Modelle starten auf Deutsch. „Original (RU)“ öffnet die historische Fassung. |
 
 ## Nutzung und Pflege
@@ -44,6 +46,6 @@ node tools/check.cjs
 node tools/check.cjs https://dasisteinname-de.github.io/SiOneScreen-Schulung/
 ```
 
-Mit `node tools/slides.cjs` lässt sich die PDF-Präsentation aus neuen Aufnahmen der Browsermodelle und den Bildern unter `assets/` erzeugen. Vor der Veröffentlichung alle neun Folien und Links prüfen.
+Mit `node tools/slides.cjs` lässt sich die PDF-Präsentation aus neuen Aufnahmen der Browsermodelle und den Bildern unter `assets/` erzeugen. Vor der Veröffentlichung alle zehn Folien und Links prüfen.
 
-Der Test prüft die Prüfsummen im lokalen Archiv, die Startübung, die Präsentation, die Suche, den Trend-Export, lokale Variablen, die DB-Auswahl, Speichern und Vergleichen im Projektbaum, die Kapitel, alle 18 Elemente in vier Fensterbreiten und die sechs HTML-Seiten für Diskussion und Archiv.
+Der Test prüft die Prüfsummen im lokalen Archiv, die Startübung, die Präsentation, die Suche, den Trend-Export, lokale Variablen, die DB-Auswahl, Speichern und Vergleichen im Projektbaum, die Kapitel, alle 18 Elemente in vier Fensterbreiten und die drei archivierten Modelle in zwei Sprachen und den Zugriff auf das Spindelbild.

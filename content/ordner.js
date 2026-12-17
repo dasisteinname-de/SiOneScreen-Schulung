@@ -1,4 +1,4 @@
-/* Die Dateiliste entspricht dem unveränderten Export der Kühlmittel-Demo 0.1.4.
+/* Die Dateiliste entspricht dem unveränderten Export der Kühlmittel-Demo 0.1.5.
    Der dritte Baum ist ein Strukturvorschlag. Die Übung greift auf keine Dateien zu. */
 (() => {
   'use strict';
@@ -28,7 +28,7 @@
       folder('proj','Maske','Hier liegt die geöffnete Arbeitsdatei.',
         'Auch ein flacher Ordner mit der COM-Datei direkt neben lng und ico ist möglich.', [
         file('werkstatt.com','Geöffnete Arbeitsdatei',
-          'Strg + S speichert Ihre Änderungen in dieser Datei. Der Zielordner bleibt beim Speichern unberührt.',
+          'Die Arbeitskopie liegt im bereits vorhandenen Ordner proj. Ein neuer Zielordner bestimmt, wohin Strg + S die nächste Kopie schreibt.',
           'Öffnen Sie die COM-Datei über „Öffnen“ im Editor. Windows kann sie bei einem Doppelklick als Programm behandeln.')
       ]),
       languages(),
@@ -45,23 +45,33 @@
     node.innerHTML = `
       <div class="sf-file"><b>Geöffnete Arbeitskopie</b><code>Werkstatt/proj/werkstatt.com</code></div>
       <label>Zielordner<select>
-        <option value="Archiv/proj/werkstatt.com">Archiv/ · mit proj</option>
-        <option value="Kopie/werkstatt.com">Kopie/ · flache Ablage</option>
-        <option value="Anlage/HMI/proj/werkstatt.com">Anlage/ · mit HMI/proj</option>
-        <option value="">Leer/ · ohne Maske</option>
+        <option value="Werkstatt/proj/werkstatt.com">Werkstatt/ · Arbeitskopie</option>
+        <option value="Neu/hmi/proj/werkstatt.com">Neu/ · neues Projekt</option>
+        <option value="Anlage/HMI/proj/werkstatt.com">Anlage/ · HMI mit proj</option>
+        <option value="Kopie/proj/werkstatt.com">Kopie/ · mit proj</option>
       </select></label>
       <div class="sf-commands"><button type="button" data-action="save">Speichern</button>
         <button type="button" data-action="compare">Vergleichen</button></div>
       <div class="sf-result" role="status"></div>`;
     const select=node.querySelector('select');
     const status=node.querySelector('[role=status]');
-    select.onchange=() => status.textContent='Wählen Sie eine Aktion. Diese Übung verwendet nur Beispielpfade.';
+    const active=node.querySelector('code');
+    const saved=new Set([active.textContent]);
+    select.onchange=() => {
+      const exists=saved.has(select.value) && select.value!==active.textContent;
+      node.querySelector('[data-action=save]').disabled=exists;
+      status.textContent=exists ? 'Datei vorhanden. Öffnen Sie die vorhandene Datei oder wählen Sie einen freien Zielordner.'
+        : 'Speicherziel → '+select.value+' · Diese Übung verwendet nur Beispielpfade.';
+    };
     node.querySelector('[data-action=save]').onclick=() => {
-      status.textContent='Speichern → Werkstatt/proj/werkstatt.com · Die Arbeitskopie behält ihren Pfad.';
+      const created=!saved.has(select.value);
+      saved.add(select.value);
+      active.textContent=select.value;
+      status.textContent='Gespeichert → '+select.value+(created?' · Die neue Arbeitskopie ist geöffnet.':' · Der Pfad bleibt gleich.');
     };
     node.querySelector('[data-action=compare]').onclick=() => {
-      status.textContent=select.value ? 'Vergleichen → '+select.value+' · Der Vergleich liest die Datei und meldet Abweichungen.'
-        : 'Fehlt im Ziel · Der Ordner Leer/ enthält keine Maske. Prüfen Sie den Zielordner oder erstellen Sie ein neues Exportpaket.';
+      status.textContent=saved.has(select.value) ? 'Vergleichen → '+select.value+' · Der Vergleich liest die Datei und meldet Abweichungen.'
+        : 'Fehlt im Ziel · '+select.value+' · Speichern Sie die Arbeitskopie zuerst.';
     };
     select.onchange();
   }
@@ -97,7 +107,7 @@
           file('components.json','Bausteine','Könnte wiederverwendbare Elemente und ihre Eigenschaften beschreiben.')
         ]),
       folder('HMI', 'Bedienoberfläche', 'HMI steht für Human Machine Interface. Hier wären die Dateien für SINUMERIK Operate zusammengefasst.',
-        'In Version 0.1.4 liegen proj, lng und ico direkt im Paketordner.', [
+        'In Version 0.1.5 liegen proj, lng und ico direkt im Paketordner.', [
           folder('proj', 'Skripte der Bedienoberfläche', 'Der Vorschlag gruppiert Masken nach Maschinenbereichen.',
             'Die Dateien illustrieren eine mögliche Aufteilung.', [
               file(mainName,'Kühlmittel','Vorgesehene Maske für die Kühlmittelversorgung.'),
@@ -140,7 +150,7 @@
     function show(item, path, button, idea) {
       tree.querySelector('[aria-current]')?.removeAttribute('aria-current');
       button.setAttribute('aria-current','true');
-      info.innerHTML = '<div class="sf-kind">'+(idea?'Konzept · kein Export von 0.1.4':item.children?'Ordner':'Datei')+'</div>'+
+      info.innerHTML = '<div class="sf-kind">'+(idea?'Konzept · kein Export von 0.1.5':item.children?'Ordner':'Datei')+'</div>'+
         '<h3>'+item.title+'</h3><code>'+path+'</code><p>'+item.text+'</p>'+
         (item.tip ? '<p class="sf-tip">'+item.tip+'</p>' : '');
     }
@@ -150,7 +160,7 @@
       paths.hidden = mode !== 'workshop';
       box.dataset.mode = mode;
       box.querySelectorAll('[data-tree]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tree===mode)));
-      box.querySelector('.sf-heading strong').textContent = idea ? 'Konzept · kein Export von 0.1.4' : (mode==='demo'?'Kühlmittel':'Werkstatt')+' · '+rootNode.count+' Dateien';
+      box.querySelector('.sf-heading strong').textContent = idea ? 'Konzept · kein Export von 0.1.5' : (mode==='demo'?'Kühlmittel':'Werkstatt')+' · '+rootNode.count+' Dateien';
       box.querySelector('.sf-heading span').textContent = 'Ordner oder Datei auswählen';
       tree.replaceChildren();
       function add(item, parent, base) {

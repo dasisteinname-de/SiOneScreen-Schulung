@@ -33,7 +33,8 @@
 .tp-strip+.tp-strip{margin-top:7px}
 .tp-strip::before{content:"";order:1;width:8%;height:2px;background:#486573}
 .tp-strip b{order:2;display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:#a5bcca;color:#0b2836;font-size:13px;font-variant-numeric:tabular-nums}
-.tp-strip .tp-on+b{background:#5ae1b8;border:1px solid #14735b}
+.tp-pos .tp-strip b{box-shadow:inset 0 0 0 2px #a5bcca,inset 0 0 0 4px #0b2836}
+.tp-strip .tp-on+b{background:#5ae1b8;box-shadow:inset 0 0 0 2px #5ae1b8,inset 0 0 0 4px #0b2836}
 .tp-strip .tp-sensor,.tp-strip .tp-output{flex:1}
 .tp-double{margin:0 15px 11px}
 .tp-double b{border-radius:3px;height:auto;width:auto;padding:5px 9px;background:#102634;color:#6be9cd;font-size:16px}

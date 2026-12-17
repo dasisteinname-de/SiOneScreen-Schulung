@@ -45,11 +45,12 @@
 .elab .el-meter>div:first-of-type{background:#425d6c;height:25px;border-radius:3px;overflow:hidden;margin:6px auto}
 .elab .el-meter i{display:block;height:100%}
 .elab .el-ticks{position:relative;font-size:12px;display:flex;justify-content:space-between}
-.elab .el-ticks span:nth-child(2),.elab .el-ticks span:nth-child(3){position:absolute;left:70%;transform:translateX(-50%)}
-.elab .el-ticks span:nth-child(3){left:90%;transform:translateX(-80%)}
+.elab .el-ticks:has(:nth-child(4)) span:nth-child(2),.elab .el-ticks:has(:nth-child(4)) span:nth-child(3){position:absolute;left:70%;transform:translateX(-50%)}
+.elab .el-ticks:has(:nth-child(4)) span:nth-child(3){left:90%;transform:translateX(-80%)}
 .elab .el-canvas table{border-collapse:collapse;display:table;table-layout:fixed;margin:0;width:min(100%,280px);font-variant-numeric:tabular-nums}
 .elab .el-canvas th,.elab .el-canvas td{border:1px solid #506f7d;color:white;background:#193949;font-size:14px;padding:4px 8px;line-height:1.25;text-align:right}
 .elab .el-canvas th{background:#26606a}
+.elab .el-canvas .el-zebra tr:nth-child(even) td{background:#2b4d60}
 .elab .el-status{font-size:14px;color:#c6f6ed;margin-top:12px;line-height:1.4;overflow-wrap:anywhere}
 .elab .el-notes{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:21px 0}
 .elab .el-notes h3{margin:0 0 7px;font-size:17px;font-weight:650;line-height:1.35;color:var(--ink)}
