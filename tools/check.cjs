@@ -385,7 +385,7 @@ async function check(browser) {
   assert.equal(new Set(paths.items).size, 18);
   assert.equal(await page.textContent('.version'),'Stand 0.1.5');
   assert.deepEqual(paths.chapters.slice(2, 8), ['editor','twin','elemente','signale','rueckmeldung','softkeys']);
-  assert.equal(paths.chapters.at(-1), 'diskussion');
+  assert.deepEqual(paths.chapters.slice(-2), ['diskussion','hgm']);
   assert.equal(await page.locator('.chooser a').count(), paths.chapters.length - 1);
   const menuColours = await page.locator('.chooser .symbol').evaluateAll(elements =>
     elements.map(el => [getComputedStyle(el).backgroundColor, getComputedStyle(el).color].join('/')));
@@ -486,6 +486,21 @@ async function check(browser) {
       });
       if (issues.length) errors.push([width, route, ...issues]);
     }
+  }
+  await visit('hgm/diagnose');
+  const selectedPhoto = page.locator('.hg-frames img:visible');
+  for(const n of [143,141,142,144,145,'off']){
+    await page.click('label[for="hg-'+n+'"]');
+    assert.equal(await selectedPhoto.getAttribute('src'), 'assets/hgm/diagnose-'+(n==='off'?0:n)+'.webp');
+    await selectedPhoto.evaluate(img=>img.decode());
+  }
+  for(const [button,picture] of [['old','entwurf'],['new','horizontal']]){
+    await page.click('label[for="hg-'+button+'"]');
+    assert.equal(await page.locator('.hg-comparison a:visible').getAttribute('href'),'assets/hgm/'+picture+'.webp');
+  }
+  for(const view of ['fahrt','film']){
+    await page.click('.hg-select [data-view="'+view+'"]');
+    await page.waitForSelector('.hg-stage video[src="assets/hgm/'+view+'.mp4"]');
   }
   await visit('diskussion');
   const entries = page.locator('.study');

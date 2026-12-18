@@ -17,6 +17,7 @@
     trend:'M3 3v17h18 M6 13l4-5 4 7 6-10',
     export:'M4 13v7h16v-7 M12 3v12 M7 10l5 5 5-5',
     referenz:'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14',
+    hgm:'M12 2 3 7v10l9 5 9-5V7z M3 7l9 5 9-5 M12 12v10 M7.5 4.5l9 5',
     diskussion:'M3 4h18v13H10l-6 4v-4H3z M7 9h10M7 13h6',
     zugriff:'M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3',
     rueckmeldung:'M2 12h4l3-8 5 16 3-8h5'
@@ -142,6 +143,13 @@
       ${p.quiz?`<div class="quiz"><div class="kicker">Wissenscheck</div><h2>${p.quiz[0]}</h2>${p.quiz[1].map((answer,i)=>'<button data-ans="'+i+'">'+answer+'</button>').join('')}<p role="status"></p></div>`:''}
     </article>`;
     const root=$('interactive');
+    if(p.id==='hgm'){
+      const view=['fahrt','diagnose'].includes(sub)?sub:'film';
+      root.append($('hgm').content.cloneNode(true));
+      root.querySelector('[data-view="'+view+'"]').setAttribute('aria-current','page');
+      root.querySelector('.hg-stage').append($('hg-'+view).content.cloneNode(true));
+      stopModel=()=>root.querySelectorAll('video').forEach(player=>player.pause());
+    }
     if(isEls)window.SioElements.render(root,sub);
     if(p.widget==='player')stopModel=window.sioSpieler(root,showImage);
     if(p.widget==='feedback'||p.widget==='softkeys')window.sioPraxis(root,p.widget);
@@ -164,6 +172,7 @@
       });
     }
   }
+  const courseVersion=document.querySelector('.version').textContent;
   function route(){
     stopModel?.();
     stopModel=undefined;
@@ -171,8 +180,10 @@
     const [,id,sub]=location.hash.split('/');
     current=Math.max(0,chapters.findIndex(c=>c.id===id));
     const p=chapters[current];
+    document.querySelector('.version').textContent=id==='hgm'?'Preview 0.1.9':courseVersion;
     const elt=id==='elemente'?elements.find(e=>e.id===sub):null;
     search.value='';menuResults();showMenu(false);pager();
+    if(!$('sidebar').hidden)$('chapters').querySelector('[aria-current]')?.scrollIntoView({block:'nearest'});
     document.title=(elt?.title||p.title)+' · SiOneScreen Lernwerkstatt';
     $('crumb').textContent=current? idNum(current)+'　/　'+p.title : 'Easy Screen für den Service';
     document.body.classList.toggle('home',!current);
@@ -198,7 +209,7 @@
     if(e.key==='Escape'){
       if(drawer)$('close').click();else if(slide)$('present').click();
     }
-    if(!slide||drawer||e.target.closest('input,textarea,select,[contenteditable]'))return;
+    if(!slide||drawer||e.target.closest('input,textarea,select,video,[contenteditable]'))return;
     if(['ArrowRight','ArrowLeft'].includes(e.key)){
       const n=current+(e.key==='ArrowRight'?1:-1);
       if(chapters[n]){e.preventDefault();location.hash='/'+chapters[n].id}

@@ -112,5 +112,7 @@ window.sioKurs = [
   {id:'referenz',title:'Begriffe und Grenzen',group:'Nachschlagen',short:'Was gilt wo?',keys:'Referenz Nachschlagen WR AC Z FS DE EN ST VAL VAR UT VLD unbekannt Pilot Twin Operate Glossar HMI CSV TGL Datenbaustein DB Arbeitskopie Lokale Variable Maskenstil',
    lead:'Praxisbegriffe für die Arbeit im Editor, bei der lokalen Simulation und beim Vergleich mit SINUMERIK Operate.'},
   {id:'diskussion',title:'Diskussion',group:'Diskussion',short:'BMK, Stile, Zugriff und Touch-Labor',keys:'Manager AppPool Konfiguration ID RFID BMK Linien Stile Zugriff Profilstufe Sichtbarkeit Freigabe Bedienbar Ausblenden HIDE ENABLE Touchscreen Touch-Labor Finger Slider Schieberegler Chronik',
-   lead:'Probieren Sie die Linienführung, die doppelte Anzeige und die Maskenstile aus. Prüfen Sie die Freigabe über Signale und Profile oder zeichnen Sie im Touch-Labor die Bewegung eines Fingers auf.'}
+   lead:'Probieren Sie die Linienführung, die doppelte Anzeige und die Maskenstile aus. Prüfen Sie die Freigabe über Signale und Profile oder zeichnen Sie im Touch-Labor die Bewegung eines Fingers auf.'},
+  {id:'hgm',title:'HGM · Vom Skript zum 3D-Modell',group:'Entwicklungsgeschichte',short:'Werkzeugfahrt und Fehler 143',keys:'HGM Hintergrundmagazin Hauptmagazin COM Geschichte Blender Film Chronik 3D Greifer Doppelgreifer Werkzeugmagazin Offline Fehler 141 142 143 144 145 Beladeplatz Zylinder Kette Sensor Sperrklinke',
+   lead:'Aus acht Greiferbildern wurde an einem Tag ein 3D-Modell des Hintergrundmagazins. Im Twin führt Fehler 143 direkt zum betroffenen Zylinder.'}
 ];

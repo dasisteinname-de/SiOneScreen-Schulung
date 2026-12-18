@@ -4,6 +4,12 @@
 
 Deutschsprachige Übungen für den Service an SINUMERIK Easy Screen. Die Anleitungen beziehen sich auf die Testversion **SiOneScreen 0.1.5**. Alle Browsermodelle verwenden lokale Übungsdaten. Es besteht keine Verbindung zu einer Steuerung.
 
+## Kapitel 12 · Vom COM-Skript zum 3D-Modell
+
+[19 Sekunden im Twin](https://dasisteinname-de.github.io/SiOneScreen-Schulung/#/hgm) · [Werkzeugfahrt](https://dasisteinname-de.github.io/SiOneScreen-Schulung/#/hgm/fahrt) · [Fehler 143 ausprobieren](https://dasisteinname-de.github.io/SiOneScreen-Schulung/#/hgm/diagnose)
+
+Die Chronik zeigt an vier Stationen, wie an einem Tag das Modell des Hintergrundmagazins entstand. Die Videos und Standbilder stammen aus der lokalen Vorschau 0.1.9. Im Browser wechselt die Auswahl zwischen anonymisierten Aufnahmen aus dem Twin. Alle Medien liegen lokal unter `assets/hgm/`. Die Zuordnung auf der Maschine ist separat zu prüfen.
+
 ## Ein Rundgang in fünf Minuten
 
 1. Auf der Startseite den Durchfluss von 42 auf 75 und dann auf 95 l/min ändern. Den Messwert als unbekannt markieren. Was unterscheidet den fehlenden Wert von null?
@@ -48,6 +54,6 @@ node tools/check.cjs
 node tools/check.cjs https://dasisteinname-de.github.io/SiOneScreen-Schulung/
 ```
 
-Mit `node tools/slides.cjs` lässt sich die PDF-Präsentation aus neuen Aufnahmen der Browsermodelle und den Bildern unter `assets/` erzeugen. Vor der Veröffentlichung alle zehn Folien und Links prüfen.
+Mit `node tools/slides.cjs` lässt sich die PDF-Präsentation aus neuen Aufnahmen der Browsermodelle und den Bildern unter `assets/` erzeugen. Vor der Veröffentlichung alle elf Folien und Links prüfen.
 
 Der Test prüft die Prüfsummen im lokalen Archiv, die Startübung, die Präsentation, die Suche, den Trend-Export, lokale Variablen, die DB-Auswahl, Speichern und Vergleichen im Projektbaum, die Kapitel, alle 18 Elemente in vier Fensterbreiten und die drei archivierten Modelle in zwei Sprachen und den Zugriff auf das Spindelbild.

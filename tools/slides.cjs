@@ -52,6 +52,11 @@ const texts = [
     ['Profil wechseln', 'Das Bild ist ab Stufe 3 sichtbar. Wechseln Sie auf 5 · Experte und öffnen Sie die Details.'],
     ['Signale prüfen', 'Bei @ENABLE = 0 bleibt das Bild gesperrt. Mit @HIDE = 1 verschwindet es. Testen Sie auch unbekannte Werte.'],
     ['Wirkung einordnen', 'Die Simulation verwendet lokale Profile. Prüfen Sie die tatsächlichen Rechte in Operate gesondert.']
+  ]],
+  ['10', 'HGM · Chronik · Preview 0.1.9', 'Wo meldet der Twin Fehler 143?', 'hgm', '#/hgm', 'Film und Diagnose öffnen', [
+    ['Ein Tag Entwicklung', 'Acht Bilder in einer COM-Datei waren der Anfang. Im 3D-Modell fährt der Greifer vom Hauptmagazin zum HGM 1.'],
+    ['Beladeplatz', 'Fehler 143 markiert den dritten Zylinder. Beide Endlagen sind gleichzeitig aktiv.'],
+    ['Selbst ausprobieren', 'Im Kapitel „Fehler testen“ zwischen 141 und 145 wechseln. Alle Aufnahmen stammen aus dem lokalen Twin.']
   ]]
 ];
 
@@ -64,7 +69,7 @@ async function render(browser) {
     if (!file.startsWith(root + path.sep)) return route.abort();
     return route.fulfill({ path: file });
   });
-  const pics = {};
+  const pics = {hgm:'data:image/webp;base64,'+fs.readFileSync(path.join(root,'assets/hgm/diagnose-143.webp')).toString('base64')};
   async function grab(name, selector) {
     pics[name] = image(await page.locator(selector).screenshot({animations:'disabled'}));
   }

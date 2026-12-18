@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="content/trend.css">
   <link rel="stylesheet" href="content/ordner.css">
   <link rel="stylesheet" href="content/signale.css">
+  <link rel="stylesheet" href="content/hgm.css">
   <script src="content/elemente.js" defer></script>
   <script src="content/praxis.js" defer></script>
   <script src="content/spieler.js" defer></script>
@@ -20,8 +21,8 @@
   <script src="content/ordner.js" defer></script>
   <script src="content/signale.js" defer></script>
   <script src="content/werkstatt.js" defer></script>
-  <script src="content/kurs.js" defer></script>
-  <script src="app.js" defer></script>
+  <script src="content/kurs.js?v=hgm1" defer></script>
+  <script src="app.js?v=hgm1" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Zum Inhalt</a>
@@ -31,7 +32,7 @@
   <label for="search">Kurs durchsuchen</label>
   <div class="find"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="search" type="search" placeholder="Nummer, Text oder Element" autocomplete="off"></div>
   <nav id="chapters" aria-label="Kurskapitel"></nav>
-  <div class="sidefoot"><a href="docs/SiOneScreen-Schulung.pdf">Kurzpräsentation · PDF</a><br>SiOneScreen · Testversion 0.1.5<br>Alle Übungen laufen lokal.</div>
+  <div class="sidefoot"><a href="docs/SiOneScreen-Schulung.pdf">Kurzpräsentation · PDF</a><br>Grundkurs · Testversion 0.1.5<br>Alle Übungen laufen lokal.</div>
 </aside>
 <div id="workspace">
   <header id="top">
@@ -39,7 +40,7 @@
     <a class="brand" href="#/start" aria-label="SiOneScreen · zur Übersicht"><img src="assets/logo.svg" alt="" width="37" height="37"><span>SiOneScreen<small>Lernwerkstatt</small></span></a>
     <span id="crumb"></span>
     <button class="plain" id="present" aria-pressed="false" title="Präsentation starten · Folien mit den Pfeiltasten wechseln"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M2 4h20M4 4v13h16V4M12 17v4M8 21h8M9 8l5 2.5L9 13Z"/></svg><span>Präsentation</span></button>
-    <a class="plain" id="slides" href="docs/SiOneScreen-Schulung.pdf" title="Kurzpräsentation · 10 Folien" aria-label="Kurzpräsentation als PDF öffnen">PDF</a>
+    <a class="plain" id="slides" href="docs/SiOneScreen-Schulung.pdf" title="Kurzpräsentation · 11 Folien" aria-label="Kurzpräsentation als PDF öffnen">PDF</a>
     <button class="plain" id="print" title="Diese Seite drucken oder als PDF speichern"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H2V9h20v8h-4M6 14h12v7H6Z"/></svg>Drucken</button>
     <span class="version">Stand 0.1.5</span>
   </header>
@@ -47,5 +48,115 @@
   <nav id="pager" aria-label="Seite wechseln"></nav>
 </div>
 <dialog id="zoom"><form method="dialog"><div class="row"><span id="caption"></span><button>Schließen ×</button></div><img id="large" alt=""></form></dialog>
+<!-- Kapitel 12: Alle Aufnahmen zeigen das lokale Lernmodell. -->
+<template id="hgm">
+  <div class="hgm">
+    <section class="hg-view" aria-label="Hintergrundmagazin im Twin">
+      <nav class="hg-select" aria-label="Ansicht im Kapitel">
+        <a href="#/hgm" data-view="film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8Z"/></svg>Kurzfilm <small>0:19</small></a>
+        <a href="#/hgm/fahrt" data-view="fahrt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg>3D-Fahrt</a>
+        <a href="#/hgm/diagnose" data-view="diagnose"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 21h20ZM12 10v4m0 3v.2"/></svg>Fehler testen</a>
+        <span>Twin · ohne PLC</span>
+      </nav>
+      <div class="hg-stage"></div>
+    </section>
+    <div class="hg-note">SiOneScreen 0.1.9 Preview · Aufnahmen mit lokalen Testwerten · Keine Verbindung zur Maschine</div>
+    <section class="hg-story" aria-labelledby="hg-history">
+      <h2 id="hg-history">Wie die Ansicht an einem Tag entstand</h2>
+      <ol>
+        <li>
+          <div>
+            <h3>Acht Bilder im COM-Skript</h3>
+            <p>In der Servicemaske wählte eine Zahl eines von acht Greiferbildern aus. So ließ sich erkennen, welche Seite ein Werkzeug trug. Was zwischen zwei Zuständen passierte, blieb offen.</p>
+            <p>Für den ersten Versuch zeichneten wir 101 Bilder. Ein Regler von 0 bis 100 machte die halbe Drehung des Doppelgreifers sichtbar.</p>
+          </div>
+          <figure>
+            <video muted playsinline controls preload="none" poster="assets/hgm/greifer.webp" src="assets/hgm/greifer.mp4" width="1440" height="720" aria-label="Ein Werkzeug durchläuft die 101 Bilder des Doppelgreifers"></video>
+            <figcaption>Erste Bildfolge · 180° in 101 Bildern</figcaption>
+          </figure>
+        </li>
+        <li>
+          <div>
+            <h3>Der Greifer bekommt eine Linearachse</h3>
+            <p>Die ersten Fotos zeigten den entscheidenden Unterschied. Der Greifer fährt zwischen den Magazinen. Auf dem Schlitten hebt und dreht er sich.</p>
+            <p>Im Handbetrieb ließen sich die drei Bewegungen einzeln prüfen. Im Film wechselt auch die kleine Sperrklinke zwischen offen und geschlossen.</p>
+          </div>
+          <figure>
+            <video muted playsinline controls preload="none" poster="assets/hgm/manuell.webp" src="assets/hgm/manuell.mp4" width="1198" height="864" aria-label="Handbetrieb mit drei Reglern und einer Sperrklinke"></video>
+            <figcaption>Handbetrieb · Fahrt, Hub und Drehung</figcaption>
+          </figure>
+        </li>
+        <li>
+          <div>
+            <h3>Ein Foto korrigiert das 3D-Modell</h3>
+            <p>Im ersten Blender-Entwurf stand auch das Hauptmagazin senkrecht. Auf dem Foto hingen die Werkzeuge jedoch nach unten. Die Kette läuft dort waagerecht. Nur am Hintergrundmagazin kippt der Köcher zur Übergabe um 90°.</p>
+            <p>Beim Ausbau auf zwei oder drei HGM bleibt der Abstand zum ersten Magazin gleich. Vergleichen Sie die linke Seite der beiden Ansichten.</p>
+          </div>
+          <figure class="hg-comparison">
+            <fieldset>
+              <legend class="hg-sr">Hauptmagazin vergleichen</legend>
+              <input id="hg-old" type="radio" name="hg-model"><label for="hg-old">Erster Entwurf</label>
+              <input id="hg-new" type="radio" name="hg-model" checked><label for="hg-new">Korrektur</label>
+              <a href="assets/hgm/entwurf.webp" target="_blank" rel="noopener" aria-label="Ersten Entwurf mit stehendem Hauptmagazin vergrößern"><img src="assets/hgm/entwurf.webp" loading="lazy" alt="Links steht im ersten Entwurf auch das Hauptmagazin senkrecht."></a>
+              <a href="assets/hgm/horizontal.webp" target="_blank" rel="noopener" aria-label="Korrektur mit waagerechtem Hauptmagazin vergrößern"><img src="assets/hgm/horizontal.webp" loading="lazy" alt="Das Hauptmagazin links ist waagerecht. Daneben stehen drei HGM."></a>
+            </fieldset>
+            <figcaption>Ansicht wechseln · Zum Vergrößern Bild antippen</figcaption>
+          </figure>
+        </li>
+        <li>
+          <div>
+            <h3>Eine Störung bekommt einen Ort</h3>
+            <p>Die Beladetür sitzt in diesem Modell am letzten HGM. Hinter der Tür liegen fünf Wechselplätze. Für jeden Platz zeigt der Twin den zugehörigen Zylinder.</p>
+            <p>Bei Fehler 143 melden beide Endlagen des dritten Zylinders gleichzeitig. Die rote Markierung zeigt den Prüfpunkt. Die Ursache bleibt vor Ort zu klären.</p>
+            <a class="go" href="#/hgm/diagnose">Fehler 143 selbst ausprobieren →</a>
+          </div>
+          <figure>
+            <video muted playsinline controls preload="none" poster="assets/hgm/sensoren.webp" src="assets/hgm/sensoren.mp4" width="1198" height="864" aria-label="Im Lernmodell wechseln die Markierungen zwischen Magazin, Greifer und Beladeplatz"></video>
+            <figcaption>Sensorversuche · Markierungen im 3D-Modell</figcaption>
+          </figure>
+        </li>
+      </ol>
+    </section>
+  </div>
+</template>
+<template id="hg-film">
+  <video controls playsinline muted preload="none" poster="assets/hgm/fahrt.webp" src="assets/hgm/film.mp4" width="1280" height="720" aria-label="Werkzeug vom Hauptmagazin zum HGM 1 und anschließender Test von Fehler 143"></video>
+  <div class="hg-strip"><span>Hauptmagazin → HGM 1</span><span>ab 0:09 · Fehler 143 im Twin</span></div>
+</template>
+<template id="hg-fahrt">
+  <video controls playsinline muted preload="none" poster="assets/hgm/fahrt.webp" src="assets/hgm/fahrt.mp4" width="1440" height="752" aria-label="Beschleunigte Aufnahme der gesamten Werkzeugübergabe mit drei Hintergrundmagazinen"></video>
+  <div class="hg-strip"><span>Aufnehmen → Drehen → Übergeben</span><span>Zum Prüfen die Zeitleiste ziehen</span></div>
+</template>
+<template id="hg-diagnose">
+  <fieldset class="hg-diag">
+    <legend class="hg-sr">Fehler am Beladeplatz simulieren</legend>
+    <div class="hg-keys">
+      <h2>Beladeplatz</h2>
+      <p>Wählen Sie einen Fehlercode. Welcher Zylinder ist betroffen?</p>
+      <div class="hg-options">
+        <input type="radio" name="hg-fault" id="hg-141"><label for="hg-141">141</label>
+        <input type="radio" name="hg-fault" id="hg-142"><label for="hg-142">142</label>
+        <input type="radio" name="hg-fault" id="hg-143"><label for="hg-143">143</label>
+        <input type="radio" name="hg-fault" id="hg-144"><label for="hg-144">144</label>
+        <input type="radio" name="hg-fault" id="hg-145"><label for="hg-145">145</label>
+        <input type="radio" name="hg-fault" id="hg-off" checked><label for="hg-off">Reset</label>
+      </div>
+      <div class="hg-answer" aria-live="polite">
+        <span>Startbild · Wert unbekannt</span>
+        <strong>Zylinder 1</strong><strong>Zylinder 2</strong><strong>Zylinder 3</strong><strong>Zylinder 4</strong><strong>Zylinder 5</strong>
+        <span>Beide Endlagen aktiv</span>
+      </div>
+    </div>
+    <div class="hg-frames">
+      <img src="assets/hgm/diagnose-0.webp" alt="Fünf Zylinder ohne Markierung. Es liegt kein Testwert vor.">
+      <img src="assets/hgm/diagnose-141.webp" alt="Fehler 141 markiert Zylinder 1 und die Beladetür am dritten HGM.">
+      <img src="assets/hgm/diagnose-142.webp" alt="Fehler 142 markiert Zylinder 2 und die Beladetür am dritten HGM.">
+      <img src="assets/hgm/diagnose-143.webp" alt="Fehler 143 markiert Zylinder 3 und die Beladetür am dritten HGM.">
+      <img src="assets/hgm/diagnose-144.webp" alt="Fehler 144 markiert Zylinder 4 und die Beladetür am dritten HGM.">
+      <img src="assets/hgm/diagnose-145.webp" alt="Fehler 145 markiert Zylinder 5 und die Beladetür am dritten HGM.">
+    </div>
+  </fieldset>
+  <div class="hg-strip"><span>Beladetür am HGM 3</span><span>Die Auswahl wechselt zwischen Aufnahmen aus dem Twin.</span></div>
+</template>
 <noscript>Bitte JavaScript aktivieren. <a href="README.md">Hinweise zur Schulung</a></noscript>
 </body></html>
